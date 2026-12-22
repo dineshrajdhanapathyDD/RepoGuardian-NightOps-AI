@@ -1,0 +1,9 @@
+state/
+work/
+.env
+node_modules
+coverage
+.tirion/
+.agents/
+*.log
+.DS_Store
