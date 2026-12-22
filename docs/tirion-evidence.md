@@ -5,8 +5,10 @@ Every code task is built with Tirion (model: Bedrock us.amazon.ergo-1.0). Eviden
 | Task | Tirion session id | Date (IST) | Commit | Gate result | Notes |
 |---|---|---|---|---|---|
 | 0.4 | sess_0f71cd85ec875ed6 | 2026-12-22 | 26ec878 | pending | scaffold; deps installed by hand because npm is blocked in the Tirion sandbox |
+| 0.6 | sess_42cf48e159aece34 | 2026-12-22 | ad45f81 | pending | evidence log and API register |
+| S-1 | sess_53993e92b319675a | 2026-12-22 | see git log | pending | Omega spike scripts; run by hand, results in docs/verified-apis.md |
 
 ## Failed or superseded sessions
 
-- sess_98c1b2f359047814, sess_416f7f47ca4cade2, sess_b938cb05ea4adb4a, sess_3f2bf1d7d9efd7e2 — Nova Pro attempts; npm network denied or incomplete.
-- sess_ca5070309da8fa19 — Nova Pro apply_patch failure repeated.
+- sess_98c1b2f359047814, sess_416f7f47ca4cade2, sess_b938cb05ea4adb4a, sess_3f2bf1d7d9efd7e2 â€” Nova Pro attempts; npm network denied or incomplete.
+- sess_ca5070309da8fa19 â€” Nova Pro apply_patch failure repeated.

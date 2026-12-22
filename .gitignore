@@ -7,3 +7,5 @@ coverage
 .agents/
 *.log
 .DS_Store
+spikes/omega/reference/
+spikes/omega/out/
