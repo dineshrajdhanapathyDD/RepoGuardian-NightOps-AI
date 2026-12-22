@@ -41,6 +41,8 @@ import {
   ensureClone,
   findCommitByTrailer,
   headSha as readHeadSha,
+  lsRemote,
+  runGit,
   NothingToCommitError,
   push,
   resetWorktree,
@@ -374,6 +376,58 @@ interface TerminalPayload {
 
 function terminalOutput(payload: TerminalPayload): JsonValue {
   return commandOutput(payload);
+}
+
+/** Raised when the remote NightOps branch holds different content than the verified commit. */
+export class BranchAlreadyPublishedError extends Error {
+  constructor(branch: string) {
+    super(
+      `remote branch ${branch} already holds a different tree than the verified commit; refusing to push or force-push`,
+    );
+    this.name = "BranchAlreadyPublishedError";
+  }
+}
+
+/**
+ * Decide which commit the pull request should carry. A missing remote branch,
+ * or one already at the local head, means "push the local head". A remote
+ * branch from an earlier attempt is adopted only when its tree is
+ * byte-identical to the verified local commit (so the test run that just
+ * passed applies to it); anything else stops the attempt. Never force-pushes.
+ */
+export async function reconcileRemoteBranch(options: {
+  worktree: string;
+  branch: string;
+  localHead: string;
+  env: NodeJS.ProcessEnv;
+  redact: Redact;
+}): Promise<string> {
+  const remoteHead = await lsRemote({
+    dir: options.worktree,
+    ref: `refs/heads/${options.branch}`,
+    env: options.env,
+    redact: options.redact,
+  });
+  if (remoteHead === undefined || remoteHead === options.localHead) return options.localHead;
+  await runGit(["fetch", "--no-tags", "origin", `refs/heads/${options.branch}`], {
+    cwd: options.worktree,
+    env: options.env,
+    redact: options.redact,
+  });
+  const treeOf = async (ref: string): Promise<string> =>
+    (
+      await runGit(["rev-parse", "--verify", "--end-of-options", `${ref}^{tree}`], {
+        cwd: options.worktree,
+        env: options.env,
+        redact: options.redact,
+      })
+    ).stdout.trim();
+  const [localTree, remoteTree] = await Promise.all([
+    treeOf(options.localHead),
+    treeOf(remoteHead),
+  ]);
+  if (localTree !== remoteTree) throw new BranchAlreadyPublishedError(options.branch);
+  return remoteHead;
 }
 
 export function buildRepairTaskWorkflow(deps: RepairTaskDeps): RepairTaskBundle {
@@ -851,13 +905,22 @@ export function buildRepairTaskWorkflow(deps: RepairTaskDeps): RepairTaskBundle 
           if (head === undefined) throw error;
         }
       }
-      const headShaValue = head ?? (await readHeadSha(input.worktree, "HEAD", gitEnv));
-      await push({
+      const localHead = head ?? (await readHeadSha(input.worktree, "HEAD", gitEnv));
+      const headShaValue = await reconcileRemoteBranch({
         worktree: input.worktree,
         branch: input.branchName,
+        localHead,
         env: gitEnv,
         redact: deps.redact,
       });
+      if (headShaValue === localHead) {
+        await push({
+          worktree: input.worktree,
+          branch: input.branchName,
+          env: gitEnv,
+          redact: deps.redact,
+        });
+      }
 
       const title = deps.task.title ?? `NightOps: ${deps.ruleName}`;
       const body = buildPullRequestBody({
