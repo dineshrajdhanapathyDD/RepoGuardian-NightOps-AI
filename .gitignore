@@ -1,0 +1,11 @@
+state/
+work/
+.env
+node_modules
+coverage
+.tirion/
+.agents/
+*.log
+.DS_Store
+spikes/omega/reference/
+spikes/omega/out/
