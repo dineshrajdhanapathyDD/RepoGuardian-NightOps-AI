@@ -1,0 +1,200 @@
+{
+    "total":  1876,
+    "p":  1,
+    "ps":  1,
+    "paging":  {
+                   "pageIndex":  1,
+                   "pageSize":  1,
+                   "total":  1876
+               },
+    "effortTotal":  9734,
+    "debtTotal":  9734,
+    "issues":  [
+                   {
+                       "key":  "AaKdDMwfvdg4iIux-QaW",
+                       "rule":  "githubactions:S7637",
+                       "severity":  "MAJOR",
+                       "component":  "dineshrajdhanapathyDD_async:.github/workflows/ci.yml",
+                       "project":  "dineshrajdhanapathyDD_async",
+                       "line":  89,
+                       "hash":  "3eeb76c913f0830a4347ee90ae1d595f",
+                       "textRange":  {
+                                         "startLine":  89,
+                                         "endLine":  89,
+                                         "startOffset":  14,
+                                         "endOffset":  47
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Use full commit SHA hash for this dependency.",
+                       "effort":  "30min",
+                       "debt":  "30min",
+                       "author":  "redacted@example.invalid",
+                       "tags":  [
+                                    "cwe",
+                                    "former-hotspot"
+                                ],
+                       "creationDate":  "2026-09-28T20:13:30+0000",
+                       "updateDate":  "2026-12-22T09:18:58+0000",
+                       "type":  "VULNERABILITY",
+                       "organization":  "dineshrajdhanapathydd",
+                       "codeVariants":  [
+
+                                        ],
+                       "cleanCodeAttribute":  "TRUSTWORTHY",
+                       "cleanCodeAttributeCategory":  "RESPONSIBLE",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "SECURITY",
+                                           "severity":  "HIGH"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "async",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "79e1aee9-c639-416d-b713-3311735aca47",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   }
+               ],
+    "components":  [
+                       {
+                           "organization":  "dineshrajdhanapathydd",
+                           "key":  "dineshrajdhanapathyDD_async:.github/workflows/ci.yml",
+                           "uuid":  "AaKdDMUnvdg4iIux-P8-",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "ci.yml",
+                           "longName":  ".github/workflows/ci.yml",
+                           "path":  ".github/workflows/ci.yml"
+                       },
+                       {
+                           "organization":  "dineshrajdhanapathydd",
+                           "key":  "dineshrajdhanapathyDD_async",
+                           "uuid":  "AaKdCsHoefOcOpzr12RP",
+                           "enabled":  true,
+                           "qualifier":  "TRK",
+                           "name":  "async",
+                           "longName":  "async"
+                       }
+                   ],
+    "organizations":  [
+                          {
+                              "key":  "dineshrajdhanapathydd",
+                              "name":  "Dineshraj Dhanapathy"
+                          }
+                      ],
+    "facets":  [
+                   {
+                       "property":  "severities",
+                       "values":  [
+                                      {
+                                          "val":  "MINOR",
+                                          "count":  1017
+                                      },
+                                      {
+                                          "val":  "MAJOR",
+                                          "count":  843
+                                      },
+                                      {
+                                          "val":  "CRITICAL",
+                                          "count":  9
+                                      },
+                                      {
+                                          "val":  "BLOCKER",
+                                          "count":  7
+                                      },
+                                      {
+                                          "val":  "INFO",
+                                          "count":  0
+                                      }
+                                  ]
+                   },
+                   {
+                       "property":  "directories",
+                       "values":  [
+                                      {
+                                          "val":  "docs/v2",
+                                          "count":  851
+                                      },
+                                      {
+                                          "val":  "docs/v3",
+                                          "count":  841
+                                      },
+                                      {
+                                          "val":  "test",
+                                          "count":  129
+                                      },
+                                      {
+                                          "val":  "test/es2017",
+                                          "count":  20
+                                      },
+                                      {
+                                          "val":  "docs/v2/scripts",
+                                          "count":  9
+                                      },
+                                      {
+                                          "val":  ".github/workflows",
+                                          "count":  4
+                                      },
+                                      {
+                                          "val":  "docs/v3/scripts",
+                                          "count":  3
+                                      },
+                                      {
+                                          "val":  "lib",
+                                          "count":  3
+                                      },
+                                      {
+                                          "val":  "lib/internal",
+                                          "count":  3
+                                      },
+                                      {
+                                          "val":  "perf",
+                                          "count":  3
+                                      },
+                                      {
+                                          "val":  "support",
+                                          "count":  3
+                                      },
+                                      {
+                                          "val":  "docs/v2/styles",
+                                          "count":  2
+                                      },
+                                      {
+                                          "val":  "docs/v3/styles",
+                                          "count":  2
+                                      },
+                                      {
+                                          "val":  "support/jsdoc/theme/static/styles",
+                                          "count":  2
+                                      },
+                                      {
+                                          "val":  "support/jsdoc/theme",
+                                          "count":  1
+                                      }
+                                  ]
+                   },
+                   {
+                       "property":  "types",
+                       "values":  [
+                                      {
+                                          "val":  "VULNERABILITY",
+                                          "count":  1022
+                                      },
+                                      {
+                                          "val":  "CODE_SMELL",
+                                          "count":  526
+                                      },
+                                      {
+                                          "val":  "BUG",
+                                          "count":  328
+                                      }
+                                  ]
+                   }
+               ]
+}

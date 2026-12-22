@@ -1,0 +1,75 @@
+{
+    "rule":  {
+                 "key":  "javascript:S6861",
+                 "repo":  "javascript",
+                 "name":  "Mutable variables should not be exported",
+                 "createdAt":  "2024-01-17T08:34:18+0000",
+                 "htmlDesc":  "\u003ch2\u003eWhy is this an issue?\u003c/h2\u003e\n\u003cp\u003eIn JavaScript, a mutable variable is one whose value can be changed after it has been initially set. This is in contrast to immutable variables,\nwhose values cannot be changed once they are set.\u003c/p\u003e\n\u003cp\u003eExporting mutable variables can lead to unpredictable behavior and bugs in your code. This is because any module that imports the variable can\nchange its value. If multiple modules import and change the value of the same variable, it can become difficult to track what the current value of the\nvariable is and which module changed it last.\u003c/p\u003e\n\u003ch2\u003eHow to fix it\u003c/h2\u003e\n\u003cp\u003eIf the value of the variable does not need to change, you can declare it as a constant using the \u003ccode\u003econst\u003c/code\u003e keyword. Alternatively, if you\nhave a group of related variables that need to be mutable, consider using a class to encapsulate them. You can then export an instance of the class,\nor a factory function that creates instances of the class.\u003c/p\u003e\n\u003ch3\u003eCode examples\u003c/h3\u003e\n\u003ch4\u003eNoncompliant code example\u003c/h4\u003e\n\u003cpre\u003e\nlet mutableVar = \"initial value\";\n\nexport { mutableVar }; // Noncompliant\n\u003c/pre\u003e\n\u003ch4\u003eCompliant solution\u003c/h4\u003e\n\u003cpre\u003e\nconst immutableVar = \"constant value\";\nexport { immutableVar };\n\u003c/pre\u003e\n\u003cp\u003eor\u003c/p\u003e\n\u003cpre\u003e\nclass MyClass {\n  constructor() {\n    this.mutableVar = \"initial value\";\n  }\n}\n\nexport function createMyClass() {\n  return new MyClass();\n}\n\u003c/pre\u003e\n\u003ch2\u003eResources\u003c/h2\u003e\n\u003ch3\u003eDocumentation\u003c/h3\u003e\n\u003cul\u003e\n  \u003cli\u003e\u003ca href=\"https://github.com/import-js/eslint-plugin-import\"\u003eeslint-plugin-import\u003c/a\u003e - Rule \u003ca\n  href=\"https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/no-mutable-exports.md\"\u003eno-mutable-exports\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003eMDN web docs - \u003ca href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let\"\u003elet\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003eMDN web docs - \u003ca href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const\"\u003econst\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003eMDN web docs - \u003ca href=\"https://developer.mozilla.org/en-US/docs/Glossary/Mutable\"\u003eMutable\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003eMDN web docs - \u003ca href=\"https://developer.mozilla.org/en-US/docs/Glossary/Immutable\"\u003eImmutable\u003c/a\u003e\u003c/li\u003e\n\u003c/ul\u003e",
+                 "mdDesc":  "\u003ch2\u003eWhy is this an issue?\u003c/h2\u003e\n\u003cp\u003eIn JavaScript, a mutable variable is one whose value can be changed after it has been initially set. This is in contrast to immutable variables,\nwhose values cannot be changed once they are set.\u003c/p\u003e\n\u003cp\u003eExporting mutable variables can lead to unpredictable behavior and bugs in your code. This is because any module that imports the variable can\nchange its value. If multiple modules import and change the value of the same variable, it can become difficult to track what the current value of the\nvariable is and which module changed it last.\u003c/p\u003e\n\u003ch2\u003eHow to fix it\u003c/h2\u003e\n\u003cp\u003eIf the value of the variable does not need to change, you can declare it as a constant using the \u003ccode\u003econst\u003c/code\u003e keyword. Alternatively, if you\nhave a group of related variables that need to be mutable, consider using a class to encapsulate them. You can then export an instance of the class,\nor a factory function that creates instances of the class.\u003c/p\u003e\n\u003ch3\u003eCode examples\u003c/h3\u003e\n\u003ch4\u003eNoncompliant code example\u003c/h4\u003e\n\u003cpre\u003e\nlet mutableVar = \"initial value\";\n\nexport { mutableVar }; // Noncompliant\n\u003c/pre\u003e\n\u003ch4\u003eCompliant solution\u003c/h4\u003e\n\u003cpre\u003e\nconst immutableVar = \"constant value\";\nexport { immutableVar };\n\u003c/pre\u003e\n\u003cp\u003eor\u003c/p\u003e\n\u003cpre\u003e\nclass MyClass {\n  constructor() {\n    this.mutableVar = \"initial value\";\n  }\n}\n\nexport function createMyClass() {\n  return new MyClass();\n}\n\u003c/pre\u003e\n\u003ch2\u003eResources\u003c/h2\u003e\n\u003ch3\u003eDocumentation\u003c/h3\u003e\n\u003cul\u003e\n  \u003cli\u003e\u003ca href=\"https://github.com/import-js/eslint-plugin-import\"\u003eeslint-plugin-import\u003c/a\u003e - Rule \u003ca\n  href=\"https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/no-mutable-exports.md\"\u003eno-mutable-exports\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003eMDN web docs - \u003ca href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let\"\u003elet\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003eMDN web docs - \u003ca href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const\"\u003econst\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003eMDN web docs - \u003ca href=\"https://developer.mozilla.org/en-US/docs/Glossary/Mutable\"\u003eMutable\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003eMDN web docs - \u003ca href=\"https://developer.mozilla.org/en-US/docs/Glossary/Immutable\"\u003eImmutable\u003c/a\u003e\u003c/li\u003e\n\u003c/ul\u003e",
+                 "severity":  "CRITICAL",
+                 "status":  "READY",
+                 "isTemplate":  false,
+                 "tags":  [
+
+                          ],
+                 "sysTags":  [
+
+                             ],
+                 "lang":  "js",
+                 "langName":  "JavaScript",
+                 "params":  [
+
+                            ],
+                 "defaultDebtRemFnType":  "CONSTANT_ISSUE",
+                 "defaultDebtRemFnOffset":  "5min",
+                 "debtOverloaded":  false,
+                 "debtRemFnType":  "CONSTANT_ISSUE",
+                 "debtRemFnOffset":  "5min",
+                 "type":  "CODE_SMELL",
+                 "defaultRemFnType":  "CONSTANT_ISSUE",
+                 "defaultRemFnBaseEffort":  "5min",
+                 "remFnType":  "CONSTANT_ISSUE",
+                 "remFnBaseEffort":  "5min",
+                 "remFnOverloaded":  false,
+                 "scope":  "MAIN",
+                 "isExternal":  false,
+                 "descriptionSections":  [
+                                             {
+                                                 "key":  "resources",
+                                                 "content":  "\u003ch3\u003eDocumentation\u003c/h3\u003e\n\u003cul\u003e\n  \u003cli\u003e\u003ca href=\"https://github.com/import-js/eslint-plugin-import\"\u003eeslint-plugin-import\u003c/a\u003e - Rule \u003ca\n  href=\"https://github.com/import-js/eslint-plugin-import/blob/HEAD/docs/rules/no-mutable-exports.md\"\u003eno-mutable-exports\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003eMDN web docs - \u003ca href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let\"\u003elet\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003eMDN web docs - \u003ca href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const\"\u003econst\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003eMDN web docs - \u003ca href=\"https://developer.mozilla.org/en-US/docs/Glossary/Mutable\"\u003eMutable\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003eMDN web docs - \u003ca href=\"https://developer.mozilla.org/en-US/docs/Glossary/Immutable\"\u003eImmutable\u003c/a\u003e\u003c/li\u003e\n\u003c/ul\u003e"
+                                             },
+                                             {
+                                                 "key":  "how_to_fix",
+                                                 "content":  "\u003cp\u003eIf the value of the variable does not need to change, you can declare it as a constant using the \u003ccode\u003econst\u003c/code\u003e keyword. Alternatively, if you\nhave a group of related variables that need to be mutable, consider using a class to encapsulate them. You can then export an instance of the class,\nor a factory function that creates instances of the class.\u003c/p\u003e\n\n\u003ch4\u003eNoncompliant code example\u003c/h4\u003e\n\u003cpre\u003e\nlet mutableVar = \"initial value\";\n\nexport { mutableVar }; // Noncompliant\n\u003c/pre\u003e\n\u003ch4\u003eCompliant solution\u003c/h4\u003e\n\u003cpre\u003e\nconst immutableVar = \"constant value\";\nexport { immutableVar };\n\u003c/pre\u003e\n\u003cp\u003eor\u003c/p\u003e\n\u003cpre\u003e\nclass MyClass {\n  constructor() {\n    this.mutableVar = \"initial value\";\n  }\n}\n\nexport function createMyClass() {\n  return new MyClass();\n}\n\u003c/pre\u003e"
+                                             },
+                                             {
+                                                 "key":  "root_cause",
+                                                 "content":  "\u003cp\u003eIn JavaScript, a mutable variable is one whose value can be changed after it has been initially set. This is in contrast to immutable variables,\nwhose values cannot be changed once they are set.\u003c/p\u003e\n\u003cp\u003eExporting mutable variables can lead to unpredictable behavior and bugs in your code. This is because any module that imports the variable can\nchange its value. If multiple modules import and change the value of the same variable, it can become difficult to track what the current value of the\nvariable is and which module changed it last.\u003c/p\u003e"
+                                             }
+                                         ],
+                 "educationPrinciples":  [
+
+                                         ],
+                 "cleanCodeAttribute":  "MODULAR",
+                 "cleanCodeAttributeCategory":  "ADAPTABLE",
+                 "impacts":  [
+                                 {
+                                     "softwareQuality":  "MAINTAINABILITY",
+                                     "severity":  "HIGH"
+                                 },
+                                 {
+                                     "softwareQuality":  "RELIABILITY",
+                                     "severity":  "MEDIUM"
+                                 }
+                             ],
+                 "securityStandards":  [
+
+                                       ],
+                 "requiredEntitlements":  [
+
+                                          ]
+             },
+    "actives":  [
+
+                ]
+}

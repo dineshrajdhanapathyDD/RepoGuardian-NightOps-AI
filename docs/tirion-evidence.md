@@ -19,6 +19,8 @@ Every code task is built with Tirion (model: Bedrock us.amazon.ergo-1.0). Eviden
 | 3.2 | sess_5d8e9da155766a72 | 2026-12-22 | see git log | not yet analysed (feat/m2-offline, no PR yet) | guards |
 | 2.7 | sess_58ca442937756eb7 | 2026-12-22 | see git log | not yet analysed (feat/m2-offline, no PR yet) | tirion.ts |
 | S-4 | sess_ab4ce036718b3149 | 2026-12-22 | see git log | not yet analysed (feat/m2-core, no PR yet) | GitHub spike scripts; run by hand, real draft PR on the async fork, closed and cleaned up |
+| 2.2 + 3.3 | sess_e03b8cef27584778 | 2026-12-22 | see git log | not yet analysed (feat/m2-core, no PR yet) | github.ts and github-body.ts; Tirion session tools-github |
+| 2.3 + 3.4 | sess_cbb523af66bd573a | 2026-12-22 | see git log | not yet analysed (feat/m2-core, no PR yet) | sonar.ts and sonar-gate.ts; Tirion session tools-sonar |
 
 ## Failed or superseded sessions
 

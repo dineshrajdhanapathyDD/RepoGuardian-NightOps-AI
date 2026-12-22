@@ -1,0 +1,38 @@
+{
+    "pullRequests":  [
+                         {
+                             "key":  "1",
+                             "title":  "NightOps spike 20261222114357",
+                             "branch":  "nightops/spike-20261222114357",
+                             "base":  "master",
+                             "status":  {
+                                            "qualityGateStatus":  "OK",
+                                            "bugs":  0,
+                                            "vulnerabilities":  0,
+                                            "codeSmells":  0
+                                        },
+                             "analysisDate":  "2026-12-22T11:44:19+0000",
+                             "url":  "https://github.com/dineshrajdhanapathyDD/async/pull/1",
+                             "target":  "master",
+                             "commit":  {
+                                            "sha":  "10d7530bdd12274533f0493566a49323acbf57f3",
+                                            "author":  {
+                                                           "name":  "Dineshraj Dhanapathy",
+                                                           "login":  "dineshrajdhanapathyDD-KuIev@github",
+                                                           "avatar":  "31916432b98114c9c6f5830af242a83e"
+                                                       },
+                                            "date":  "2026-12-22T11:44:00+0000",
+                                            "message":  "NightOps spike 20261222114357"
+                                        },
+                             "contributors":  [
+                                                  {
+                                                      "name":  "Dineshraj Dhanapathy",
+                                                      "login":  "dineshrajdhanapathyDD-KuIev@github",
+                                                      "avatar":  "31916432b98114c9c6f5830af242a83e"
+                                                  }
+                                              ],
+                             "pullRequestUuidV1":  "AaKdkOixsuQXSieiMC2F",
+                             "pullRequestId":  "4ff5681f-b010-418d-ad7f-2c9f75e74e83"
+                         }
+                     ]
+}

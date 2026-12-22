@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { compareCodeUnits } from "../config.ts";
 
 export type FindingType = "BUG" | "VULNERABILITY" | "CODE_SMELL";
 
@@ -221,7 +222,7 @@ export function groupKey(finding: Finding): string {
 
 /** Stable task idempotency key: sha256(repo + sorted finding keys). */
 export function taskIdemKey(repo: string, findingKeys: readonly string[]): string {
-  const sortedKeys = [...findingKeys].sort();
+  const sortedKeys = [...findingKeys].sort(compareCodeUnits);
   return createHash("sha256")
     .update(`${repo}\n${sortedKeys.join(",")}`, "utf8")
     .digest("hex");

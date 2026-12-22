@@ -1,0 +1,848 @@
+npm notice run async@3.2.6 test
+npm notice run npm run lint && npm run mocha-node-test
+npm notice run async@3.2.6 lint
+npm notice run eslint --fix .
+npm notice
+npm notice New patch version of npm available! 12.2.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm notice run async@3.2.6 mocha-node-test
+npm notice run mocha
+
+
+  concat
+    ΓêÜ apply
+
+  applyEach
+    ΓêÜ applyEach
+    ΓêÜ applyEach canceled
+    ΓêÜ applyEachSeries
+    ΓêÜ applyEachSeries canceled
+
+  async function support
+    ΓêÜ should asyncify async functions
+    ΓêÜ should handle errors in async functions
+    ΓêÜ should handle async functions in each
+    ΓêÜ should handle async functions in eachLimit
+    ΓêÜ should handle async functions in eachSeries
+    ΓêÜ should handle async functions in eachOf
+    ΓêÜ should handle async functions in eachOfLimit
+    ΓêÜ should handle async functions in eachOfSeries
+    ΓêÜ should handle async functions in map
+    ΓêÜ should handle async functions in mapLimit
+    ΓêÜ should handle async functions in mapSeries
+    ΓêÜ should handle async functions in mapValues
+    ΓêÜ should handle async functions in mapValuesLimit
+    ΓêÜ should handle async functions in mapValuesSeries
+    ΓêÜ should handle async functions in filter
+    ΓêÜ should handle async functions in filterLimit
+    ΓêÜ should handle async functions in filterSeries
+    ΓêÜ should handle async functions in reject
+    ΓêÜ should handle async functions in rejectLimit
+    ΓêÜ should handle async functions in rejectSeries
+    ΓêÜ should handle async functions in every
+    ΓêÜ should handle async functions in everyLimit
+    ΓêÜ should handle async functions in everySeries
+    ΓêÜ should handle async functions in some
+    ΓêÜ should handle async functions in someLimit
+    ΓêÜ should handle async functions in someSeries
+    ΓêÜ should handle async functions in groupBy
+    ΓêÜ should handle async functions in groupByLimit
+    ΓêÜ should handle async functions in groupBySeries
+    ΓêÜ should handle async functions in concat
+    ΓêÜ should handle async functions in concatLimit
+    ΓêÜ should handle async functions in concatSeries
+    ΓêÜ should handle async functions in reduce
+    ΓêÜ should handle async functions in reduceRight
+    ΓêÜ should handle async functions in sortBy
+    ΓêÜ should handle async functions in transform
+    ΓêÜ should handle async functions in applyEach
+    ΓêÜ should handle async functions in applyEachSeries
+    ΓêÜ should handle async functions in auto
+    ΓêÜ should handle async functions in autoInject
+    ΓêÜ should handle async functions in autoInject (shorthand)
+    ΓêÜ should handle async functions in cargo
+    ΓêÜ should handle async functions in queue
+    ΓêÜ should handle async functions in priorityQueue
+    ΓêÜ should handle async functions in compose
+    ΓêÜ should handle async functions in seq
+    ΓêÜ should handle async functions in whilst
+    ΓêÜ should handle async functions in doWhilst
+    ΓêÜ should handle async functions in until
+    ΓêÜ should handle async functions in doUntil
+    ΓêÜ should handle async functions in forever
+    ΓêÜ should handle async functions in parallel
+    ΓêÜ should handle async functions in parallel (object)
+    ΓêÜ should handle async functions in parallelLimit
+    ΓêÜ should handle async functions in parallelLimit (object)
+    ΓêÜ should handle async functions in series
+    ΓêÜ should handle async functions in series (object)
+    ΓêÜ should handle async functions in race
+    ΓêÜ should handle async functions in retry
+    ΓêÜ should handle async functions in retryable
+    ΓêÜ should handle async functions in times
+    ΓêÜ should handle async functions in timesLimit
+    ΓêÜ should handle async functions in timesSeries
+    ΓêÜ should handle async functions in waterfall
+    ΓêÜ should handle async functons in tryEach
+'foo'
+    ΓêÜ should handle async functions in dir
+foo
+    ΓêÜ should handle async functions in log
+    ΓêÜ should handle async functions in ensureAsync
+    ΓêÜ should handle async functions in memoize
+    ΓêÜ should handle async functions in reflect
+    ΓêÜ should handle async functions in reflect (error case)
+    ΓêÜ should handle async functions in timeout
+    ΓêÜ should handle async functions in timeout (error case)
+    ΓêÜ should reject tryEach when the async generator fails before yielding a task
+    ΓêÜ should report tryEach iterator errors after a failed task
+    ΓêÜ should stop tryEach reading an async generator after a successful task
+    ΓêÜ should handle async generators in each (61ms)
+    ΓêÜ should handle async generators in eachLimit (54ms)
+    ΓêÜ should handle async generators in eachSeries (97ms)
+    ΓêÜ should handle async iterables in each (48ms)
+    ΓêÜ should handle async iterables in each (errors)
+    ΓêÜ should handle async iterables in each (cancelled)
+    awaitable functions
+      ΓêÜ asyncify should not add an additional level of wrapping
+      ΓêÜ should throw as expected (async)
+      ΓêÜ should throw as expected (callback)
+      ΓêÜ should throw as expected (callback, try/catch)
+      ΓêÜ should return a Promise: each
+      ΓêÜ should return a Promise: eachSeries
+      ΓêÜ should return a Promise: eachLimit
+      ΓêÜ should return a Promise: eachOf
+      ΓêÜ should return a Promise: eachOfSeries
+      ΓêÜ should return a Promise: eachOfLimit
+      ΓêÜ should return a Promise: concat
+      ΓêÜ should return a Promise: concatSeries
+      ΓêÜ should return a Promise: concatLimit
+      ΓêÜ should return a Promise: detect
+      ΓêÜ should return a Promise: detectSeries
+      ΓêÜ should return a Promise: detectLimit
+      ΓêÜ should return a Promise: every
+      ΓêÜ should return a Promise: everySeries
+      ΓêÜ should return a Promise: everyLimit
+      ΓêÜ should return a Promise: filter
+      ΓêÜ should return a Promise: filterSeries
+      ΓêÜ should return a Promise: filterLimit
+      ΓêÜ should return a Promise: groupBy
+      ΓêÜ should return a Promise: groupBySeries
+      ΓêÜ should return a Promise: groupByLimit
+      ΓêÜ should return a Promise: map
+      ΓêÜ should return a Promise: mapSeries
+      ΓêÜ should return a Promise: mapLimit
+      ΓêÜ should return a Promise: mapValues
+      ΓêÜ should return a Promise: mapValuesSeries
+      ΓêÜ should return a Promise: mapValuesLimit
+      ΓêÜ should return a Promise: reduce
+      ΓêÜ should return a Promise: reduceRight
+      ΓêÜ should return a Promise: reject
+      ΓêÜ should return a Promise: rejectSeries
+      ΓêÜ should return a Promise: rejectLimit
+      ΓêÜ should return a Promise: some
+      ΓêÜ should return a Promise: someSeries
+      ΓêÜ should return a Promise: someLimit
+      ΓêÜ should return a Promise: sortBy
+      ΓêÜ should return a Promise: times
+      ΓêÜ should return a Promise: timesSeries
+      ΓêÜ should return a Promise: timesLimit
+      ΓêÜ should return a Promise: transform
+      ΓêÜ should return a Promise: transform (2 args)
+      ΓêÜ should return a Promise: applyEach
+      ΓêÜ should return a Promise: applyEachSeries
+      ΓêÜ should return a Promise: auto
+      ΓêÜ should return a Promise: autoInject
+      ΓêÜ should return a Promise: compose
+      ΓêÜ should return a Promise: seq
+      ΓêÜ should return a Promise: whilst
+      ΓêÜ should return a Promise: until
+      ΓêÜ should return a Promise: doWhilst
+      ΓêÜ should return a Promise: doUntil
+      ΓêÜ should return a Promise: forever
+      ΓêÜ should return a Promise: parallel
+      ΓêÜ should return a Promise: parallelLimit
+      ΓêÜ should return a Promise: series
+      ΓêÜ should return a Promise: race
+      ΓêÜ should return a Promise: retryable
+      ΓêÜ should return a Promise: retryable (arity 0)
+      ΓêÜ should return a Promise: retry
+      ΓêÜ should return a Promise: retry (multiple cb args)
+      ΓêÜ should return a Promise: tryEach
+      ΓêÜ should return a Promise: waterfall
+      ΓêÜ should work with queues (40ms)
+      ΓêÜ should work with priorityQueues (42ms)
+
+  asyncify
+    ΓêÜ asyncify
+    ΓêÜ asyncify null
+    ΓêÜ variable numbers of arguments
+    ΓêÜ catch errors
+    ΓêÜ dont catch errors in the callback
+    ΓêÜ propagates error with empty message without modification
+    promisified
+      native-promise-only
+        ΓêÜ resolve
+        ΓêÜ reject
+        ΓêÜ reject without reason
+        ΓêÜ callback error @nodeonly
+        ΓêÜ dont catch errors in the callback @nodeonly
+      bluebird
+        ΓêÜ resolve
+        ΓêÜ reject
+        ΓêÜ reject without reason
+        ΓêÜ callback error @nodeonly
+        ΓêÜ dont catch errors in the callback @nodeonly
+      es6-promise
+        ΓêÜ resolve
+        ΓêÜ reject
+        ΓêÜ reject without reason
+        ΓêÜ callback error @nodeonly
+        ΓêÜ dont catch errors in the callback @nodeonly
+      rsvp
+        ΓêÜ resolve
+        ΓêÜ reject
+        ΓêÜ reject without reason
+        ΓêÜ callback error @nodeonly
+        ΓêÜ dont catch errors in the callback @nodeonly
+
+  auto
+    ΓêÜ basics (90ms)
+    ΓêÜ auto concurrency (42ms)
+    ΓêÜ auto petrify (316ms)
+    ΓêÜ auto results (97ms)
+    ΓêÜ auto empty object
+    ΓêÜ auto error (103ms)
+    ΓêÜ auto canceled
+    ΓêÜ does not start other tasks when it has been canceled
+    ΓêÜ auto no callback
+    ΓêÜ auto concurrency no callback
+    ΓêÜ auto error should pass partial results
+    ΓêÜ auto removeListener has side effect on loop iteratee
+    ΓêÜ auto calls callback multiple times
+    ΓêÜ auto calls callback multiple times with parallel functions
+    ΓêÜ auto modifying results causes final callback to run early (105ms)
+    ΓêÜ auto prevent dead-locks due to inexistant dependencies
+    ΓêÜ auto prevent dead-locks due to cyclic dependencies
+    ΓêÜ extended cycle detection
+    ΓêÜ auto stops running tasks on error
+    ΓêÜ ignores results after an error (64ms)
+    ΓêÜ does not allow calling callbacks twice
+    ΓêÜ should handle array tasks with just a function
+    ΓêÜ should avoid unncecessary deferrals
+    ΓêÜ should report errors when a task name is an array method (39ms)
+    ΓêÜ should report errors when a task name is an obj prototype method
+
+  autoInject
+    ΓêÜ basics (82ms)
+    ΓêÜ should work with array tasks
+    ΓêÜ should handle array tasks with just a function
+    ΓêÜ should throw error for function without explicit parameters
+    ΓêÜ should work with es6 arrow syntax
+    ΓêÜ should work with es6 default param syntax
+    ΓêÜ should be cancelable
+    ΓêÜ should work with complicated functions
+    ΓêÜ should work with functions with args on multiple lines
+    ΓêÜ should work with methods with args on multiple lines
+    ΓêÜ should work with arrow functions with args on multiple lines
+    ΓêÜ should not be subject to ReDoS (43ms)
+    ΓêÜ should properly strip comments in argument definitions
+
+  cargo
+    ΓêÜ cargo (114ms)
+    ΓêÜ without callback (185ms)
+    ΓêÜ bulk task (210ms)
+    ΓêÜ drain once (56ms)
+    ΓêÜ drain twice
+    ΓêÜ events
+    ΓêÜ expose payload (59ms)
+    ΓêÜ workersList
+    ΓêÜ running
+
+  cargoQueue
+    ΓêÜ cargoQueue (113ms)
+    ΓêÜ without callback
+    ΓêÜ bulk task (205ms)
+    ΓêÜ drain once (55ms)
+    ΓêÜ drain twice
+    ΓêÜ events
+    ΓêÜ expose payload (64ms)
+    ΓêÜ expose concurrency (55ms)
+    ΓêÜ workersList
+    ΓêÜ running
+
+  compose
+    ΓêÜ calls each function with the binding of the composed function
+    ΓêÜ should be cancelable
+    all functions succeed
+      ΓêÜ yields the result of the composition of the functions
+    a function errors
+      ΓêÜ yields the error and does not call later functions
+
+  concat
+    concat
+      ΓêÜ basics (83ms)
+      ΓêÜ error
+      ΓêÜ canceled
+      ΓêÜ original untouched
+      ΓêÜ empty results
+      ΓêÜ empty arrays
+      ΓêÜ handles empty object
+      ΓêÜ variadic
+      ΓêÜ flattens arrays
+      ΓêÜ handles fasly values
+      ΓêÜ handles objects
+      ΓêÜ main callback optional
+      ΓêÜ iteratee callback is only called once
+      ΓêÜ preserves order
+      ΓêÜ handles Map
+      ΓêÜ handles sparse results
+    concatLimit
+      ΓêÜ basics
+      ΓêÜ error
+      ΓêÜ canceled (53ms)
+      ΓêÜ handles objects
+      ΓêÜ handles empty object
+      ΓêÜ handles undefined
+      ΓêÜ limit exceeds size (82ms)
+      ΓêÜ limit equal size (86ms)
+      ΓêÜ zero limit
+      ΓêÜ does not continue replenishing after error
+    concatSeries
+      ΓêÜ basics (81ms)
+      ΓêÜ error
+      ΓêÜ canceled (61ms)
+      ΓêÜ handles objects
+      ΓêÜ handles empty object
+      ΓêÜ handles undefined
+
+  console functions
+    ΓêÜ log
+    ΓêÜ log with multiple result params
+    ΓêÜ dir
+    ΓêÜ dir with multiple result params
+
+  constant
+    ΓêÜ basic usage
+    ΓêÜ called with multiple arguments
+
+  detect
+    ΓêÜ detect
+    ΓêÜ detect - multiple matches
+    ΓêÜ detect error
+    ΓêÜ detect canceled
+    ΓêÜ detectSeries
+    ΓêÜ detectSeries - multiple matches (39ms)
+    ΓêÜ detect no callback
+    ΓêÜ detectSeries - ensure stop
+    ΓêÜ detectSeries canceled (64ms)
+    ΓêÜ detectLimit (54ms)
+    ΓêÜ detectLimit - multiple matches (54ms)
+    ΓêÜ detectLimit - ensure stop
+    ΓêÜ detectLimit canceled (55ms)
+    ΓêÜ detectSeries doesn't cause stack overflow (#1293)
+    ΓêÜ detectLimit doesn't cause stack overflow (#1293)
+    ΓêÜ find alias
+    ΓêÜ findLimit alias
+    ΓêÜ findSeries alias
+
+  each
+    ΓêÜ each (82ms)
+    ΓêÜ each extra callback
+    ΓêÜ each empty array
+    ΓêÜ each empty array, with other property on the array
+    ΓêÜ each error (55ms)
+    ΓêÜ each canceled
+    ΓêÜ each no callback
+    ΓêÜ each no callback
+    ΓêÜ eachSeries (218ms)
+    ΓêÜ eachSeries empty array
+    ΓêÜ eachSeries array modification (64ms)
+    ΓêÜ eachSeries single item
+    ΓêÜ eachSeries single item
+    ΓêÜ eachSeries error (63ms)
+    ΓêÜ eachSeries canceled (62ms)
+    ΓêÜ eachSeries no callback
+    ΓêÜ eachLimit (158ms)
+    ΓêÜ eachLimit empty array
+    ΓêÜ eachLimit limit exceeds size (236ms)
+    ΓêÜ eachLimit limit equal size (235ms)
+    ΓêÜ eachLimit zero limit
+    ΓêÜ eachLimit error (39ms)
+    ΓêÜ eachLimit canceled (55ms)
+    ΓêÜ eachLimit no callback
+    ΓêÜ eachLimit synchronous
+    ΓêÜ eachLimit does not continue replenishing after error (107ms)
+    ΓêÜ forEach alias
+    ΓêÜ forEachSeries alias
+    ΓêÜ forEachLimit alias
+
+  eachOf
+    ΓêÜ eachOf alias
+    ΓêÜ eachOfLimit alias
+    ΓêÜ eachOfSeries alias
+    ΓêÜ forEachOf (56ms)
+    ΓêÜ forEachOf no call stack size exceed error
+    ΓêÜ forEachOf - instant resolver
+    ΓêÜ forEachOf empty object
+    ΓêÜ forEachOf empty array
+    ΓêÜ forEachOf error (62ms)
+    ΓêÜ forEachOf no callback
+    ΓêÜ forEachOf with array
+    ΓêÜ forEachOf with Set (iterators)
+    ΓêÜ forEachOf with Map (iterators)
+    ΓêÜ forEachOfSeries (82ms)
+    ΓêÜ forEachOfSeries no call stack size exceed error
+    ΓêÜ forEachOfSeries empty object
+    ΓêÜ forEachOfSeries error (54ms)
+    ΓêÜ forEachOfSeries no callback
+    ΓêÜ forEachOfSeries with array
+    ΓêÜ forEachOfSeries with Set (iterators)
+    ΓêÜ forEachOfSeries with Map (iterators)
+    ΓêÜ forEachOfLimit (41ms)
+    ΓêÜ forEachOfLimit empty object
+    ΓêÜ forEachOfLimit limit exceeds size (140ms)
+    ΓêÜ forEachOfLimit limit equal size (126ms)
+    ΓêÜ forEachOfLimit zero limit
+    ΓêÜ forEachOfLimit no limit
+    ΓêÜ forEachOfLimit no call stack size exceed error (57ms)
+    ΓêÜ forEachOfLimit error
+    ΓêÜ forEachOfLimit no callback
+    ΓêÜ forEachOfLimit synchronous (64ms)
+    ΓêÜ forEachOfLimit with array
+    ΓêÜ forEachOfLimit with Set (iterators)
+    ΓêÜ forEachOfLimit with Map (iterators)
+    ΓêÜ forEachOfLimit canceled
+    ΓêÜ forEachOfLimit canceled (async)
+    ΓêÜ eachOfLimit canceled (async, array)
+    ΓêÜ eachOf canceled (async, array)
+    ΓêÜ forEachOfLimit canceled (async, w/ error)
+
+  ensureAsync
+    ΓêÜ defer sync functions
+    ΓêÜ do not defer async functions
+    ΓêÜ double wrapping
+    ΓêÜ should propely bind context to the wrapped function
+    ΓêÜ should not override the bound context of a function when wrapping
+
+  every
+    ΓêÜ everyLimit true
+    ΓêÜ everyLimit false
+    ΓêÜ everyLimit short-circuit
+    ΓêÜ true
+    ΓêÜ false
+    ΓêÜ early return
+    ΓêÜ error
+    ΓêÜ canceled
+    ΓêÜ everySeries doesn't cause stack overflow (#1293)
+    ΓêÜ everySeries canceled (52ms)
+    ΓêÜ everyLimit doesn't cause stack overflow (#1293)
+    ΓêÜ everyLimit canceled (55ms)
+    ΓêÜ all alias
+    ΓêÜ allLimit alias
+    ΓêÜ allSeries alias
+
+  filter
+    ΓêÜ filter
+    ΓêÜ filter original untouched
+    ΓêÜ filter collection
+    ΓêÜ filter iterator (507ms)
+    ΓêÜ filter error
+    ΓêÜ filter canceled (42ms)
+    ΓêÜ filterSeries (59ms)
+    ΓêÜ filterSeries canceled (65ms)
+    ΓêÜ select alias
+    ΓêÜ selectSeries alias
+    ΓêÜ filterLimit
+    ΓêÜ filterLimit canceled (60ms)
+
+  reject
+    ΓêÜ reject
+    ΓêÜ reject original untouched
+    ΓêÜ reject error
+    ΓêÜ reject canceled
+    ΓêÜ rejectSeries (59ms)
+    ΓêÜ rejectSeries canceled (61ms)
+    ΓêÜ rejectLimit
+    ΓêÜ rejectLimit canceled (55ms)
+    ΓêÜ filter fails
+
+  forever
+    function is asynchronous
+      ΓêÜ executes the function over and over until it yields an error
+    function is synchronous
+      ΓêÜ does not cause a stack overflow @nodeonly
+      ΓêÜ should cancel
+
+  groupBy
+    groupBy
+      ΓêÜ basics (78ms)
+      ΓêÜ error
+      ΓêÜ canceled
+      ΓêÜ original untouched
+      ΓêÜ handles multiple matches (83ms)
+      ΓêÜ handles objects
+      ΓêÜ handles undefined
+      ΓêÜ handles empty object
+      ΓêÜ main callback optional
+      ΓêÜ iteratee callback is only called once
+      ΓêÜ handles Map
+      ΓêÜ handles sparse results
+    groupByLimit
+      ΓêÜ basics
+      ΓêÜ error
+      ΓêÜ canceled (52ms)
+      ΓêÜ handles empty object
+      ΓêÜ handles undefined
+      ΓêÜ limit exceeds size (81ms)
+      ΓêÜ limit equal size (82ms)
+      ΓêÜ zero limit
+      ΓêÜ does not continue replenishing after error (109ms)
+    groupBySeries
+      ΓêÜ basics
+      ΓêÜ error
+      ΓêÜ canceled (53ms)
+      ΓêÜ handles arrays
+      ΓêÜ handles empty object
+      ΓêÜ handles undefined
+
+  Heap
+    ΓêÜ push
+    ΓêÜ toArray
+    ΓêÜ remove
+    ΓêÜ remove (head)
+    ΓêÜ remove (tail)
+    ΓêÜ remove (all)
+    ΓêÜ empty
+
+  DoublyLinkedList
+    ΓêÜ toArray
+    ΓêÜ remove
+    ΓêÜ remove (head)
+    ΓêÜ remove (tail)
+    ΓêÜ remove (all)
+    ΓêÜ empty
+
+  map
+    ΓêÜ basic (90ms)
+    ΓêÜ with reflect (83ms)
+    ΓêÜ error with reflect (83ms)
+    ΓêÜ map original untouched
+    ΓêÜ map without main callback
+    ΓêÜ map error (53ms)
+    ΓêÜ map canceled
+    ΓêÜ map undefined array (54ms)
+    ΓêÜ map object
+    ΓêÜ mapSeries (164ms)
+    ΓêÜ mapSeries error (61ms)
+    ΓêÜ mapSeries canceled (62ms)
+    ΓêÜ mapSeries undefined array (64ms)
+    ΓêÜ mapSeries object
+    ΓêÜ mapLimit (129ms)
+    ΓêÜ mapLimit empty array
+    ΓêÜ mapLimit undefined array (54ms)
+    ΓêÜ mapLimit limit exceeds size (234ms)
+    ΓêÜ mapLimit limit equal size (228ms)
+    ΓêÜ mapLimit zero limit
+    ΓêÜ mapLimit error
+    ΓêÜ mapLimit canceled (54ms)
+    ΓêÜ mapLimit does not continue replenishing after error (104ms)
+    ΓêÜ map with Map
+    ΓêÜ map main callback is called only once
+
+  mapValues
+    mapValuesLimit
+      ΓêÜ basics
+      ΓêÜ error
+      ΓêÜ canceled (60ms)
+      ΓêÜ prototype pollution
+    mapValues
+      ΓêÜ basics
+      ΓêÜ canceled
+    mapValuesSeries
+      ΓêÜ basics
+      ΓêÜ canceled (53ms)
+
+  memoize
+    ΓêÜ memoize
+    ΓêÜ maintains asynchrony
+    ΓêÜ unmemoize
+    ΓêÜ unmemoize a not memoized function
+    ΓêÜ error
+    ΓêÜ should not memoize result if error occurs
+    ΓêÜ multiple calls
+    ΓêÜ custom hash function
+    ΓêÜ manually added memo value
+    ΓêÜ avoid constructor key return undefined (103ms)
+    ΓêÜ avoid __proto__ key return undefined (104ms)
+    ΓêÜ allow hasOwnProperty as key (103ms)
+
+  nextTick
+    ΓêÜ basics (62ms)
+    ΓêÜ nextTick in the browser @nodeonly (63ms)
+    ΓêÜ extra args
+
+  parallel
+    ΓêÜ parallel (102ms)
+    ΓêÜ parallel empty array
+    ΓêÜ parallel error (103ms)
+    ΓêÜ parallel canceled
+    ΓêÜ parallel no callback
+    ΓêÜ parallel object (352ms)
+    ΓêÜ paralel falsy return values
+    ΓêÜ parallel limit (186ms)
+    ΓêÜ parallel limit empty array
+    ΓêÜ parallel limit error (102ms)
+    ΓêÜ parallel limit no callback
+    ΓêÜ parallel limit object (352ms)
+    ΓêÜ parallel limit canceled
+    ΓêÜ parallel call in another context @nycinvalid @nodeonly
+    ΓêÜ parallel error with reflect
+    ΓêÜ parallel object with reflect all (values and errors) (205ms)
+    ΓêÜ parallel empty object with reflect all
+    ΓêÜ parallel array with reflect all (errors)
+    ΓêÜ parallel empty object with reflect all (values)
+    ΓêÜ parallel does not continue replenishing after error (94ms)
+
+  priorityQueue
+    ΓêÜ priorityQueue
+    ΓêÜ concurrency (226ms)
+    ΓêÜ pushAsync
+    ΓêÜ pause in worker with concurrency (70ms)
+    ΓêÜ kill (55ms)
+    ΓêÜ should call the drain callback if receives an empty push
+    ΓêÜ should not call the drain callback if receives empty push and tasks are still pending
+    ΓêÜ should be iterable
+    ΓêÜ should error when calling unshift
+    ΓêÜ should error when calling unshiftAsync
+    ΓêÜ should error when the callback is called more than once
+    q.workersList():
+      ΓêÜ should be the same length as running()
+      ΓêÜ should contain the items being processed
+    q.saturated(): 
+      ΓêÜ should call the saturated callback if tasks length is concurrency (61ms)
+    q.unsaturated(): 
+      ΓêÜ should have a default buffer property that equals 25% of the concurrenct rate
+      ΓêÜ should allow a user to change the buffer property
+      ΓêÜ should call the unsaturated callback if tasks length is less than concurrency minus buffer (69ms)
+
+  queue
+    ΓêÜ basics (208ms)
+    ΓêÜ waits for subsequent work after push of an empty array
+    ΓêÜ waits for subsequent work after unshift of an empty array
+    ΓêÜ waits for subsequent work after pushAsync of an empty array
+    ΓêÜ waits for subsequent work after unshiftAsync of an empty array
+    ΓêÜ default concurrency (271ms)
+    ΓêÜ zero concurrency
+    ΓêÜ error propagation
+    ΓêÜ pushAsync
+    ΓêÜ unshiftAsync
+    ΓêÜ global error handler
+    ΓêÜ changing concurrency (243ms)
+    ΓêÜ push without callback (203ms)
+    ΓêÜ push with non-function
+    ΓêÜ push with arrays
+    ΓêÜ unshift (109ms)
+    ΓêÜ too many callbacks
+    ΓêÜ bulk task (207ms)
+    ΓêÜ idle
+    ΓêÜ pause (81ms)
+    ΓêÜ pause in worker with concurrency (69ms)
+    ΓêÜ start paused (103ms)
+    ΓêÜ kill (48ms)
+    ΓêÜ events (41ms)
+    ΓêÜ empty
+    ΓêÜ empty and not idle()
+    ΓêÜ saturated
+    ΓêÜ started
+    ΓêÜ remove
+    ΓêÜ should be iterable
+    ΓêÜ should error when re-assigning event methods
+    q.saturated(): 
+      ΓêÜ should call the saturated callback if tasks length is concurrency (58ms)
+    q.unsaturated(): 
+      ΓêÜ should have a default buffer property that equals 25% of the concurrenct rate
+      ΓêÜ should allow a user to change the buffer property
+      ΓêÜ should call the unsaturated callback if tasks length is less than concurrency minus buffer (61ms)
+    workersList
+      ΓêÜ should be the same length as running()
+      ΓêÜ should contain the items being processed
+
+  race
+    ΓêÜ should call each function in parallel and callback with first result
+    ΓêÜ should callback with the first error (46ms)
+    ΓêÜ should callback when task is empty
+    ΓêÜ should callback in error the task arg is not an Array
+
+  reduce
+    ΓêÜ reduce
+    ΓêÜ reduce async with non-reference memo (149ms)
+    ΓêÜ reduce error (55ms)
+    ΓêÜ reduce canceled
+    ΓêÜ inject alias
+    ΓêÜ foldl alias
+    ΓêÜ reduceRight
+    ΓêÜ reduceRight canceled
+    ΓêÜ foldr alias
+
+  retry
+    ΓêÜ retry when attempt succeeds
+    ΓêÜ retry when all attempts fail
+    ΓêÜ retry fails with invalid arguments
+    ΓêÜ retry with interval when all attempts fail (113ms)
+    ΓêÜ retry with custom interval when all attempts fail (320ms)
+    ΓêÜ should not require a callback
+    ΓêÜ should not require a callback and use the default times (106ms)
+    ΓêÜ should be cancelable
+    ΓêÜ retry does not precompute the intervals (#1226) (325ms)
+    ΓêÜ retry passes all resolve arguments to callback
+    ΓêÜ retry calls fn immediately and will call callback if successful
+    ΓêÜ retry when all attempts fail and error continue test returns true
+    ΓêÜ retry when some attempts fail and error test returns false at some invokation
+    ΓêÜ retry with interval when some attempts fail and error test returns false at some invokation (112ms)
+    ΓêÜ retry when first attempt succeeds and error test should not be called
+
+  retryable
+    ΓêÜ basics
+    ΓêÜ success
+    ΓêÜ basics with error test function
+    ΓêÜ should work as an embedded task
+    ΓêÜ should work as an embedded task with interval (96ms)
+    ΓêÜ should be cancelable
+
+  seq
+    ΓêÜ seq (179ms)
+    ΓêÜ seq error (78ms)
+    ΓêÜ seq canceled
+    ΓêÜ seq binding (82ms)
+    ΓêÜ seq without callback (84ms)
+
+  series
+    ΓêÜ series (114ms)
+    ΓêÜ with reflect (111ms)
+    ΓêÜ empty array
+    ΓêÜ error (103ms)
+    ΓêÜ canceled
+    ΓêÜ error with reflect
+    ΓêÜ no callback
+    ΓêÜ object (561ms)
+    ΓêÜ call in another context @nycinvalid @nodeonly
+    ΓêÜ falsy return values
+
+  setImmediate
+    ΓêÜ basics
+    ΓêÜ extra args
+
+  some
+    ΓêÜ some true
+    ΓêÜ some false
+    ΓêÜ some early return
+    ΓêÜ some error
+    ΓêÜ some canceled
+    ΓêÜ some no callback
+    ΓêÜ someLimit true
+    ΓêÜ someLimit false
+    ΓêÜ someLimit canceled (55ms)
+    ΓêÜ someSeries canceled (55ms)
+    ΓêÜ someLimit short-circuit
+    ΓêÜ someSeries doesn't cause stack overflow (#1293)
+    ΓêÜ someLimit doesn't cause stack overflow (#1293)
+    ΓêÜ any alias
+    ΓêÜ anyLimit alias
+    ΓêÜ anySeries alias
+
+  sortBy
+    ΓêÜ sortBy
+    ΓêÜ sortBy inverted
+    ΓêÜ sortBy error
+    ΓêÜ sortBy canceled
+
+  timeout
+    ΓêÜ clears the timeout when the final callback throws
+    ΓêÜ timeout with series (84ms)
+    ΓêÜ timeout with series and info (82ms)
+    ΓêÜ preserves timeout info 0
+    ΓêÜ preserves timeout info false
+    ΓêÜ preserves timeout info ""
+    ΓêÜ preserves timeout info null
+    ΓêÜ omits unspecified timeout info
+    ΓêÜ timeout with parallel
+    ΓêÜ timeout with multiple calls (#1418)
+
+  times
+    ΓêÜ times
+    ΓêÜ times 3
+    ΓêÜ times 0
+    ΓêÜ times error
+    ΓêÜ times canceled
+    ΓêÜ timesSeries (60ms)
+    ΓêÜ timesSeries error
+    ΓêÜ timesSeries canceled
+    ΓêÜ timesLimit (48ms)
+    ΓêÜ timesLimit canceled
+
+  transform
+    ΓêÜ transform implictly determines memo if not provided
+    ΓêÜ transform async with object memo
+    ΓêÜ transform iterating object
+    ΓêÜ transform error
+    ΓêÜ transform canceled
+    ΓêÜ transform with two arguments
+
+  tryEach
+    ΓêÜ no callback
+    ΓêÜ empty
+    ΓêÜ one task, multiple results
+    ΓêÜ one task
+    ΓêÜ two tasks, one failing
+    ΓêÜ two tasks, both failing
+    ΓêÜ two tasks, non failing
+    ΓêÜ canceled
+
+  until
+    ΓêÜ until
+    ΓêÜ until canceling
+    ΓêÜ doUntil
+    ΓêÜ doUntil callback params
+    ΓêÜ doUntil canceling
+
+  waterfall
+    ΓêÜ basics (48ms)
+    ΓêÜ empty array
+    ΓêÜ non-array
+    ΓêÜ no callback
+    ΓêÜ async
+    ΓêÜ error
+    ΓêÜ canceled
+    ΓêÜ multiple callback calls
+    ΓêÜ multiple callback calls (trickier) @nodeonly
+    ΓêÜ call in another context @nycinvalid @nodeonly
+    ΓêÜ should not use unnecessary deferrals
+
+  whilst
+    ΓêÜ whilst
+    ΓêÜ errors
+    ΓêÜ errors (iteratee)
+    ΓêÜ whilst optional callback
+    ΓêÜ whilst canceling
+    ΓêÜ should not error when test is false on first iteration
+    ΓêÜ doWhilst
+    ΓêÜ doWhilst callback params
+    ΓêÜ doWhilst - error
+    ΓêÜ doWhilst canceling
+
+
+  703 passing (19s)
+
+npm notice
+npm notice New patch version of npm available! 12.2.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm notice
+npm notice New patch version of npm available! 12.2.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

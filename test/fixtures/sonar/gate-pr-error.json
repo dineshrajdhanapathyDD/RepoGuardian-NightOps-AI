@@ -1,0 +1,18 @@
+{
+  "_provenance": "Real SonarQube Cloud response captured 2026-12-22 for pull request 1 of dineshrajdhanapathyDD_RepoGuardian-NightOps-AI at commit 2c1ed8ea46ffc0e554adff851c8690d5f5490344 (GitHub Actions run 51033353788), before the S2871 and coverage fixes. Only the component id was removed.",
+  "component": {
+    "key": "dineshrajdhanapathyDD_RepoGuardian-NightOps-AI",
+    "name": "RepoGuardian-NightOps-AI",
+    "qualifier": "TRK",
+    "measures": [
+      {
+        "metric": "quality_gate_details",
+        "value": "{\"level\":\"ERROR\",\"conditions\":[{\"metric\":\"new_reliability_rating\",\"op\":\"GT\",\"period\":1,\"error\":\"1\",\"actual\":\"4\",\"level\":\"ERROR\"},{\"metric\":\"new_security_rating\",\"op\":\"GT\",\"period\":1,\"error\":\"1\",\"actual\":\"1\",\"level\":\"OK\"},{\"metric\":\"new_maintainability_rating\",\"op\":\"GT\",\"period\":1,\"error\":\"1\",\"actual\":\"1\",\"level\":\"OK\"},{\"metric\":\"new_coverage\",\"op\":\"LT\",\"period\":1,\"error\":\"80\",\"actual\":\"76.8\",\"level\":\"ERROR\"},{\"metric\":\"new_duplicated_lines_density\",\"op\":\"GT\",\"period\":1,\"error\":\"3\",\"actual\":\"0.0\",\"level\":\"OK\"},{\"metric\":\"new_security_hotspots_reviewed\",\"op\":\"LT\",\"period\":1,\"error\":\"100\",\"actual\":\"100.0\",\"level\":\"OK\"}],\"ignoredConditions\":false}"
+      },
+      { "metric": "alert_status", "value": "ERROR" },
+      { "metric": "coverage", "value": "76.8" },
+      { "metric": "bugs", "value": "1" }
+    ],
+    "pullRequest": "1"
+  }
+}
