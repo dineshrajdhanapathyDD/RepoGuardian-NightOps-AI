@@ -12,6 +12,11 @@ Every code task is built with Tirion (model: Bedrock us.amazon.ergo-1.0). Eviden
 | 1.3 | sess_ad42f9b8c9f25027 | 2026-12-22 | 60ff1d8 | pending | Omega runtime wrapper, checkpoints |
 | 1.4 | sess_fa9c791073fb0843 | 2026-12-22 | 60ff1d8 | pending | conductor, lock, heartbeat, CLI; Tirion stopped early on a bad vitest flag, work verified by hand |
 | 1.5 | sess_0f46f0e48f82e5d1 | 2026-12-22 | see git log | pending | recovery core and crash test; crash test failed once in 10 runs (not reproduced), harden in 5.4 |
+| 0.5 | sess_43afdf9d499348db | 2026-12-22 | 0d688a6 | pending | SonarQube CI workflow; project key case corrected by hand |
+| 2.1 | sess_b3a366b31ad19079 | 2026-12-22 | see git log | pending | git.ts; ran in parallel with 2.4, 3.2, 2.7 and reported incomplete because of cross-session churn; verified together |
+| 2.4 | sess_f509ae08264a6b0e | 2026-12-22 | see git log | pending | prefilter |
+| 3.2 | sess_5d8e9da155766a72 | 2026-12-22 | see git log | pending | guards |
+| 2.7 | sess_58ca442937756eb7 | 2026-12-22 | see git log | pending | tirion.ts |
 
 ## Failed or superseded sessions
 
