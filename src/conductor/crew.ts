@@ -1,3 +1,4 @@
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ConfigError } from "../config.ts";
 import type { ShiftConfig } from "../config.ts";
@@ -28,6 +29,12 @@ const DEFAULT_SCAN_FINDINGS_LIMIT = 500;
 export interface CrewDeps {
   config: ShiftConfig;
   stateDir: string;
+  /**
+   * Root for the target-repo clone and task worktrees. It must live OUTSIDE the
+   * NightOps repository: tools in the target repo (eslint, prettier) otherwise
+   * walk up into NightOps' own ignore files. Defaults to <tmp>/nightops-work.
+   */
+  workDir?: string;
   db: Db;
   ledger: Pick<Ledger, "write">;
   clock: () => Date;
@@ -198,12 +205,14 @@ export function createCrew(deps: CrewDeps): Crew {
   });
 
   const gitGroupFor = (task: TaskRow): RepairGitGroup => {
-    const worktreeRoot = join(deps.stateDir, "work");
-    const cacheDir = join(deps.stateDir, "cache", "repo");
+    const workDir = deps.workDir ?? join(tmpdir(), "nightops-work");
+    const worktreeRoot = join(workDir, "worktrees");
+    const cacheDir = join(workDir, "cache", "repo");
     const branchName = branchNameFor(slugFor(task), shortIdFor(task.id));
     const group: RepairGitGroup = {
       worktreeRoot,
       cacheDir,
+      remoteUrl: `https://github.com/${deps.config.targetRepo}.git`,
       baseSha: task.base_sha ?? "",
       branchName,
       env: authEnv(deps.config.githubToken, deps.env ?? process.env),

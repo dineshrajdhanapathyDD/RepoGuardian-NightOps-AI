@@ -357,6 +357,9 @@ export async function runShiftCommand(
       crew = crewModule.createCrew({
         config,
         stateDir,
+        ...(env.NIGHTOPS_WORK_DIR?.trim()
+          ? { workDir: resolveFrom(cwd, env.NIGHTOPS_WORK_DIR, 'work') }
+          : {}),
         db,
         ledger,
         clock,

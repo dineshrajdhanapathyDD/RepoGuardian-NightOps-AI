@@ -50,10 +50,11 @@ const SEVERITY_PRIORITY: Readonly<Record<Severity, number>> = {
 };
 
 const TRIAGE_INSTRUCTIONS = [
-  "Rank every supplied finding and assign low, medium, or high risk.",
-  "Cover every finding key exactly once.",
-  'Return exactly {"ranked":[{"key":"finding key","risk":"low|medium|high","priority":1}],"notes":"optional"}.',
-  "Priority is an integer from 1 (first) to 100; 1 is the highest priority.",
+  "Give every finding a risk and a priority.",
+  "Risk is how likely the fix could break behaviour, never severity: CRITICAL can be low.",
+  "Low: small mechanical fix, 15 minutes or less. Medium: 16 to 30 minutes or control-flow change. High: security, concurrency or algorithm change, or over 30 minutes.",
+  'Cover each key once. Return exactly {"ranked":[{"key":"k","risk":"low|medium|high","priority":1}],"notes":"optional"}.',
+  "Priority is 1 to 100; 1 is first.",
 ].join(" ");
 
 export function buildTriageAgentSpec(model: string): AgentSpec {

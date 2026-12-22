@@ -170,3 +170,21 @@ describe("createCrew", () => {
     ).toEqual({ count: 1 });
   });
 });
+
+describe("production git group", () => {
+  it("clones from the configured target repository over https", () => {
+    const { db } = createTempDb();
+    const crew = createCrew({
+      config,
+      db,
+      ledger: ledger as Ledger,
+      clock: () => new Date("2026-12-22T00:00:00.000Z"),
+      redact: (value) => value,
+      stateDir: "state-test",
+    } as Parameters<typeof createCrew>[0]);
+    const group = crew.gitGroupFor(task());
+    expect(group.remoteUrl).toBe("https://github.com/octo/repo.git");
+    expect(group.cacheDir).toContain("cache");
+    expect(group.remoteUrl).not.toContain("test-token-not-real");
+  });
+});

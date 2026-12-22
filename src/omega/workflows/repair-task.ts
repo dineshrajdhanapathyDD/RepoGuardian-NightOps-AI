@@ -38,6 +38,7 @@ import {
   createWorktree,
   diffNumstat,
   diffPatch,
+  ensureClone,
   findCommitByTrailer,
   headSha as readHeadSha,
   NothingToCommitError,
@@ -73,6 +74,8 @@ import {
 export interface RepairGitGroup {
   worktreeRoot: string;
   cacheDir: string;
+  /** HTTPS remote used to clone or fetch the cache before worktrees are created. */
+  remoteUrl?: string;
   baseSha: string;
   branchName: string;
   env?: NodeJS.ProcessEnv;
@@ -407,6 +410,14 @@ export function buildRepairTaskWorkflow(deps: RepairTaskDeps): RepairTaskBundle 
           throw new Error(`base branch ${baseBranch} has no head SHA`);
         }
         baseSha = resolved;
+      }
+
+      if (gitGroup.remoteUrl !== undefined) {
+        await ensureClone({
+          remoteUrl: gitGroup.remoteUrl,
+          cacheDir: gitGroup.cacheDir,
+          env: gitEnv,
+        });
       }
 
       const worktree = resolve(gitGroup.worktreeRoot, deps.task.id);
