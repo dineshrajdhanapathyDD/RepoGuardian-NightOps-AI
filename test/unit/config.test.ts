@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ConfigError,
+  compareCodeUnits,
   loadServeConfig,
   loadShiftConfig,
   secretValues,
@@ -26,6 +27,15 @@ function captureConfigError(env: NodeJS.ProcessEnv): ConfigError {
   }
   throw new Error('expected loadShiftConfig to throw');
 }
+
+describe('compareCodeUnits', () => {
+  it('returns -1, 0, or 1 from direct code-unit comparisons', () => {
+    expect(compareCodeUnits('A', 'B')).toBe(-1);
+    expect(compareCodeUnits('A', 'A')).toBe(0);
+    expect(compareCodeUnits('B', 'A')).toBe(1);
+    expect(compareCodeUnits('a', 'A')).toBe(1);
+  });
+});
 
 describe('loadShiftConfig', () => {
   it('applies defaults from .env.example', () => {
@@ -84,6 +94,45 @@ describe('loadShiftConfig', () => {
       expect(error.message).toContain(name);
     }
     expect(error.variables).toHaveLength(Object.keys(REQUIRED_ENV).length);
+  });
+
+  it('orders variables by code units regardless of issue order', () => {
+    const error = captureConfigError({});
+    const expected = Object.keys(REQUIRED_ENV).sort(compareCodeUnits);
+
+    expect(error.variables).toEqual(expected);
+
+    const reversed = new ConfigError([...expected].reverse());
+    expect(reversed.variables).toEqual(expected);
+    expect(reversed.message).toBe(error.message);
+  });
+
+  it('orders NIGHTOPS_GIT_EMAIL before NIGHT_MODEL by code units', () => {
+    const error = captureConfigError({});
+
+    expect(error.variables).toContain('NIGHTOPS_GIT_EMAIL');
+    expect(error.variables).toContain('NIGHT_MODEL');
+    expect(error.variables.indexOf('NIGHTOPS_GIT_EMAIL')).toBeLessThan(
+      error.variables.indexOf('NIGHT_MODEL'),
+    );
+  });
+
+  it('lists variable names in the message without leaking values', () => {
+    const secret = 'secret-value-that-must-not-appear';
+    const error = captureConfigError({
+      ...REQUIRED_ENV,
+      TARGET_REPO: `invalid ${secret}`,
+      GITHUB_TOKEN: '',
+    });
+
+    expect(error.message).toContain('TARGET_REPO');
+    expect(error.message).toContain('GITHUB_TOKEN');
+    expect(error.message).not.toContain(secret);
+
+    const empty = captureConfigError({});
+    for (const name of Object.keys(REQUIRED_ENV)) {
+      expect(empty.message).toContain(name);
+    }
   });
 
   it('lists invalid values by variable name without leaking values', () => {

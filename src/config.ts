@@ -88,13 +88,24 @@ export interface ServeConfig {
   dashboardPort: number;
 }
 
+export function compareCodeUnits(a: string, b: string): number {
+  if (a < b) {
+    return -1;
+  }
+  if (a > b) {
+    return 1;
+  }
+  return 0;
+}
+
 export class ConfigError extends Error {
   readonly variables: readonly string[];
 
   constructor(variables: readonly string[]) {
-    super(`Missing or invalid environment variables: ${variables.join(', ')}`);
+    const sorted = [...variables].sort(compareCodeUnits);
+    super(`Missing or invalid environment variables: ${sorted.join(', ')}`);
     this.name = 'ConfigError';
-    this.variables = variables;
+    this.variables = sorted;
   }
 }
 
@@ -106,7 +117,7 @@ function toConfigError(issues: readonly { path: readonly PropertyKey[] }[]): Con
       names.add(key);
     }
   }
-  return new ConfigError([...names].sort());
+  return new ConfigError([...names].sort(compareCodeUnits));
 }
 
 function pickEnv(

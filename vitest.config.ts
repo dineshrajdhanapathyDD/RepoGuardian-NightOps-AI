@@ -7,6 +7,8 @@ export default defineConfig({
     exclude: ["test/crash/**", "**/node_modules/**", "**/dist/**"],
     coverage: {
       provider: "v8",
+      include: ["src/**/*.ts"],
+      exclude: ["src/**/*.d.ts"],
       reporter: ["text", "lcov"],
       thresholds: {
         lines: 80,
