@@ -7,6 +7,11 @@ Every code task is built with Tirion (model: Bedrock us.amazon.ergo-1.0). Eviden
 | 0.4 | sess_0f71cd85ec875ed6 | 2026-12-22 | 26ec878 | pending | scaffold; deps installed by hand because npm is blocked in the Tirion sandbox |
 | 0.6 | sess_42cf48e159aece34 | 2026-12-22 | ad45f81 | pending | evidence log and API register |
 | S-1 | sess_53993e92b319675a | 2026-12-22 | see git log | pending | Omega spike scripts; run by hand, results in docs/verified-apis.md |
+| 1.1 | sess_72b75cd125750f8a | 2026-12-22 | 5a17e56 | pending | config, redaction, ledger |
+| 1.2 | sess_353741f739cf1911 | 2026-12-22 | 5a17e56 | pending | SQLite store |
+| 1.3 | sess_ad42f9b8c9f25027 | 2026-12-22 | 60ff1d8 | pending | Omega runtime wrapper, checkpoints |
+| 1.4 | sess_fa9c791073fb0843 | 2026-12-22 | 60ff1d8 | pending | conductor, lock, heartbeat, CLI; Tirion stopped early on a bad vitest flag, work verified by hand |
+| 1.5 | sess_0f46f0e48f82e5d1 | 2026-12-22 | see git log | pending | recovery core and crash test; crash test failed once in 10 runs (not reproduced), harden in 5.4 |
 
 ## Failed or superseded sessions
 

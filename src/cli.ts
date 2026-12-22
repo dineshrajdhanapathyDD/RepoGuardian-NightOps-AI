@@ -5,12 +5,16 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ConfigError, loadShiftConfig, secretValues } from './config.ts';
 import type { ShiftConfig } from './config.ts';
-import { plannedShiftId, runShift } from './conductor/conductor.ts';
+import type { WorkflowBundle } from './conductor/attempt.ts';
+import { plannedShiftId, runNextTask, runShift } from './conductor/conductor.ts';
 import { startHeartbeat } from './conductor/heartbeat.ts';
 import { acquireLock, readLock, releaseLock } from './conductor/lease.ts';
+import { recover } from './conductor/recovery.ts';
 import { createRedactor } from './guards/redact.ts';
+import { createOmegaApp } from './omega/runtime.ts';
 import { migrate, openDb } from './store/db.ts';
 import { createLedger } from './store/ledger.ts';
+import type { TaskRow } from './store/repos.ts';
 
 export const LOCK_FRESH_MS = 3 * 60_000;
 export const HEARTBEAT_INTERVAL_MS = 60_000;
@@ -32,6 +36,25 @@ export interface ShiftCommandOptions {
   processId?: string;
   log?: (line: string) => void;
   errorLog?: (line: string) => void;
+}
+
+export type WorkflowProvider = (task: TaskRow) => WorkflowBundle;
+
+function resolveFrom(cwd: string, value: string | undefined, fallback: string): string {
+  const trimmed = value?.trim();
+  return resolve(cwd, trimmed === undefined || trimmed === '' ? fallback : trimmed);
+}
+
+async function loadWorkflowProvider(
+  modulePath: string,
+  cwd: string,
+): Promise<WorkflowProvider> {
+  const moduleUrl = pathToFileURL(resolve(cwd, modulePath)).href;
+  const loaded = (await import(moduleUrl)) as { workflowFor?: unknown };
+  if (typeof loaded.workflowFor !== 'function') {
+    throw new Error(`module ${modulePath} does not export workflowFor(task)`);
+  }
+  return loaded.workflowFor as WorkflowProvider;
 }
 
 export interface DoctorOptions {
@@ -90,6 +113,14 @@ export async function runShiftCommand(
   const log = options.log ?? ((line: string) => console.log(line));
   const errorLog = options.errorLog ?? ((line: string) => console.error(line));
 
+  const workflowModule = env.NIGHTOPS_WORKFLOW_MODULE?.trim();
+  if (workflowModule && env.NIGHTOPS_ENV !== 'test') {
+    errorLog(
+      'nightops shift: NIGHTOPS_WORKFLOW_MODULE is only allowed when NIGHTOPS_ENV=test',
+    );
+    return 1;
+  }
+
   let config: ShiftConfig;
   try {
     if (!options.env) {
@@ -101,7 +132,20 @@ export async function runShiftCommand(
     return 1;
   }
 
-  const stateDir = join(cwd, 'state');
+  let workflowFor: WorkflowProvider | undefined;
+  if (workflowModule) {
+    try {
+      workflowFor = await loadWorkflowProvider(workflowModule, cwd);
+    } catch (error) {
+      errorLog(
+        `nightops shift: could not load NIGHTOPS_WORKFLOW_MODULE: ${describeError(error)}`,
+      );
+      return 1;
+    }
+  }
+
+  const stateDir = resolveFrom(cwd, env.NIGHTOPS_STATE_DIR, 'state');
+  const runsDir = resolveFrom(cwd, env.NIGHTOPS_RUNS_DIR, 'runs');
   const dbPath = join(stateDir, 'nightops.db');
   const lockFile = join(stateDir, 'nightops.lock');
   const db = openDb(dbPath);
@@ -115,6 +159,7 @@ export async function runShiftCommand(
   }
 
   const now = clock();
+  const previousLock = readLock(lockFile);
   const lock = acquireLock({
     file: lockFile,
     now,
@@ -140,11 +185,27 @@ export async function runShiftCommand(
   const shiftId = plannedShiftId(db, now);
   const processId = options.processId ?? `proc_${randomUUID()}`;
   const ledger = createLedger({
-    file: join(cwd, 'runs', `${shiftId}.jsonl`),
+    file: join(runsDir, `${shiftId}.jsonl`),
     shiftId,
     redact: createRedactor(secretValues(config)),
     clock,
   });
+  const attemptDeps = {
+    db,
+    ledger,
+    clock,
+    dirsFor: (taskId: string, attemptN: number) =>
+      join(stateDir, 'tasks', taskId, String(attemptN)),
+    workflowFor:
+      workflowFor ??
+      ((): never => {
+        throw new Error('no workflow module configured');
+      }),
+    runtimeFactory: () => createOmegaApp(config.nightModel).runtime,
+    leaseOwner: processId,
+  };
+  const runNext =
+    workflowFor === undefined ? (): boolean => false : () => runNextTask(attemptDeps);
 
   let stopRequested = false;
   const onSignal = (): void => {
@@ -167,11 +228,9 @@ export async function runShiftCommand(
   const placeholderScan = (): void => {
     ledger.write({ agent: 'Conductor', event: 'scan.placeholder', level: 'info' });
   };
-  const placeholderRunNextTask = (): boolean => {
-    return false;
-  };
 
   try {
+    await recover({ ...attemptDeps, previousLock });
     const summary = await runShift({
       config,
       db,
@@ -180,7 +239,7 @@ export async function runShiftCommand(
       sleep,
       shouldStop: () => stopRequested || externalShouldStop(),
       scan: placeholderScan,
-      runNextTask: placeholderRunNextTask,
+      runNextTask: runNext,
       shiftId,
       processId,
     });

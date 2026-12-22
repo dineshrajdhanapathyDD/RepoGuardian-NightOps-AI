@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "vitest run",
+    "test:crash": "vitest run --config vitest.crash.config.ts",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

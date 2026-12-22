@@ -9,7 +9,7 @@ import type { Db } from "../store/sqlite.ts";
 
 export interface StepMirrorOptions {
   db: Db;
-  ledger: Ledger;
+  ledger: Pick<Ledger, "write">;
   attemptId: string;
   agentForNode: (nodeId: string) => string;
 }

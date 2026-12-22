@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { hostname } from 'node:os';
 import type { Ledger } from '../store/ledger.ts';
+import { runAttempt } from './attempt.ts';
+import type { AttemptDeps } from './attempt.ts';
 import {
   createShift,
   getShift,
@@ -8,6 +10,7 @@ import {
   latestShift,
   markProcessExited,
   setShiftStatus,
+  tasks,
 } from '../store/repos.ts';
 import type { ShiftRow } from '../store/repos.ts';
 import type { Db } from '../store/sqlite.ts';
@@ -16,6 +19,21 @@ export interface RunShiftConfig {
   shiftDurationHours: number;
   scanIntervalMin: number;
   targetRepo?: string;
+}
+
+export type RunNextTaskDeps = Omit<AttemptDeps, 'task'>;
+
+/**
+ * Picks the next queued task and runs one attempt. Returns false when the
+ * queue is empty or the task lease is held by another live owner.
+ */
+export async function runNextTask(deps: RunNextTaskDeps): Promise<boolean> {
+  const task = tasks.nextQueued(deps.db);
+  if (!task) {
+    return false;
+  }
+  const result = await runAttempt({ ...deps, task });
+  return result.status !== 'skipped';
 }
 
 export interface RunShiftDeps {

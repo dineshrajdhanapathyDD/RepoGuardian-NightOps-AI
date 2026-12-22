@@ -12,7 +12,7 @@ import type { Db } from "../store/sqlite.ts";
 export interface CheckpointHandlerOptions {
   dir: string;
   db: Db;
-  ledger: Ledger;
+  ledger: Pick<Ledger, "write">;
   attemptId: string;
 }
 

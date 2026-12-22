@@ -502,6 +502,23 @@ export function finishAttempt(db: Db, id: string, outcome: string, endedAt: stri
   db.prepare("UPDATE attempts SET outcome = ?, ended_at = ? WHERE id = ?").run(outcome, endedAt, id);
 }
 
+export function countAttemptsForTask(db: Db, taskId: string): number {
+  const row = one<{ count: number }>(
+    db,
+    "SELECT COUNT(*) AS count FROM attempts WHERE task_id = ?",
+    [taskId],
+  );
+  return row?.count ?? 0;
+}
+
+export function listAttemptsForTask(db: Db, taskId: string): AttemptRow[] {
+  return all<AttemptRow>(
+    db,
+    "SELECT * FROM attempts WHERE task_id = ? ORDER BY n ASC, rowid ASC",
+    [taskId],
+  );
+}
+
 export function setAttemptTirion(
   db: Db,
   id: string,
@@ -656,6 +673,8 @@ export const attempts = {
   create: createAttempt,
   finish: finishAttempt,
   setTirion: setAttemptTirion,
+  countForTask: countAttemptsForTask,
+  listForTask: listAttemptsForTask,
 };
 
 export const steps = {
