@@ -13,6 +13,11 @@ Every code task is built with Tirion (model: Bedrock us.amazon.ergo-1.0). Eviden
 | 1.4 | sess_fa9c791073fb0843 | 2026-12-22 | 60ff1d8 | PR #1 gate OK at a47ca36 | conductor, lock, heartbeat, CLI; Tirion stopped early on a bad vitest flag, work verified by hand |
 | 1.5 | sess_0f46f0e48f82e5d1 | 2026-12-22 | see git log | PR #1 gate OK at a47ca36 | recovery core and crash test; crash test failed once in 10 runs (not reproduced), harden in 5.4 |
 | gate-fix | sess_99dd4042014fe1e0 | 2026-12-22 | a47ca36 | OK at a47ca36 | S2871 comparator and cli.ts coverage; 111 tests, 91.16 percent |
+| 0.5 | sess_43afdf9d499348db | 2026-12-22 | 0d688a6 | PR #1 gate OK at a47ca36 | SonarQube CI workflow; project key case corrected by hand |
+| 2.1 | sess_b3a366b31ad19079 | 2026-12-22 | see git log | not yet analysed (feat/m2-offline, no PR yet) | git.ts; ran in parallel with 2.4, 3.2, 2.7 and reported incomplete because of cross-session churn; verified together |
+| 2.4 | sess_f509ae08264a6b0e | 2026-12-22 | see git log | not yet analysed (feat/m2-offline, no PR yet) | prefilter |
+| 3.2 | sess_5d8e9da155766a72 | 2026-12-22 | see git log | not yet analysed (feat/m2-offline, no PR yet) | guards |
+| 2.7 | sess_58ca442937756eb7 | 2026-12-22 | see git log | not yet analysed (feat/m2-offline, no PR yet) | tirion.ts |
 
 ## Failed or superseded sessions
 

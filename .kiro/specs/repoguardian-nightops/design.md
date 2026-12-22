@@ -546,3 +546,14 @@ Validated with zod at start; missing values fail fast with the exact variable na
 - **Crash tests:** a parent test spawns the real `nightops` process against a fixture repo, hard-kills it at each step in the matrix, restarts, and asserts one commit/branch/PR/comment and no repeated completed steps.
 - **System:** 1-hour soak, then the 7-hour run, then `verify-run`.
 - No mocks of GitHub, SonarQube, Tirion or Omega in the production path. Recorded real responses may be used as unit-test fixtures.
+
+---
+
+## 18. Target repository (decision D-1, verified 2026-12-22)
+
+- **Repo:** `dineshrajdhanapathyDD/async`, the user's fork of `caolan/async` (MIT, JavaScript). Default branch `master`. SonarQube Cloud project key `dineshrajdhanapathyDD_async`, organization `dineshrajdhanapathydd`.
+- **Why:** upstream tests pass locally (`npm test` = lint + mocha, 48 s, 50 test files); 123 source files in about 8,000 lines.
+- **What SonarQube reports (read through `api/issues/search`, unresolved):** 1,876 issues in total. 1,692 are in generated docs (`docs/v2`, `docs/v3`). About 161 are in real code: 140 `javascript:S9383` (promises must be awaited) in `test/**`, 5 `S2137`, 3 `S1523`, 3 `S6861` (including `lib/internal/setImmediate.js`), 2 `S2189`, 2 `S7773`, and a few singletons.
+- **Consequences for the prefilter:** `docs/**` stays on the deny list, and the fork's own SonarQube analysis excludes `docs/**` so the gate measures real code. `lib/**` findings get priority over `test/**`. Fixes in test files must only add awaits or error handling, never remove assertions (guard `assertions_removed`).
+- **Test command:** `TEST_CMD` is `npm.cmd test` on Windows, run in the worktree root; at 48 s it fits the 20-minute step timeout. A baseline per base SHA is cached.
+- **Risk:** about 87 % of fixable findings share one rule, so the night crew is repetitive. If the 7-hour queue runs dry, the report says so.
