@@ -29,3 +29,9 @@ npm test
 npm run typecheck
 npm run lint
 ```
+
+## Quality
+
+This project is analyzed by SonarQube Cloud on every push and pull request through `.github/workflows/sonar.yml`. The SonarQube Cloud project key is `dineshrajdhanapathyDD_RepoGuardian-NightOps-AI`.
+
+The quality gate must pass on `main`. The coverage threshold is 80% for `src`. A repository secret named `SONAR_TOKEN` is required for the analysis workflow.
