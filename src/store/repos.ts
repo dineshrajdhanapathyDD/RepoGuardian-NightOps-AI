@@ -307,6 +307,13 @@ export function markProcessCrashed(db: Db, id: string, exitReason: string | null
   );
 }
 
+export function markProcessExited(db: Db, id: string, exitReason: string | null = null): void {
+  db.prepare("UPDATE processes SET status = 'exited', exit_reason = ? WHERE id = ?").run(
+    exitReason,
+    id,
+  );
+}
+
 export function findRunningProcesses(db: Db, shiftId?: string): ProcessRow[] {
   if (shiftId !== undefined) {
     return all<ProcessRow>(db, "SELECT * FROM processes WHERE status = 'running' AND shift_id = ?", [
@@ -625,6 +632,7 @@ export const processes = {
   insert: insertProcess,
   heartbeat: heartbeatProcess,
   markCrashed: markProcessCrashed,
+  markExited: markProcessExited,
   findRunning: findRunningProcesses,
 };
 
