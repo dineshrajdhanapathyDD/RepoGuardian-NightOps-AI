@@ -47,6 +47,7 @@ export interface ScanTriageDeps {
   maxAttemptsPerTask?: number;
   prefilterConfig?: PrefilterConfig;
   openPrFindingKeys?: ReadonlySet<string>;
+  openPrFiles?: ReadonlySet<string>;
   abandonedCounts?: ReadonlyMap<string, number>;
 }
 
@@ -305,6 +306,7 @@ export function buildScanTriageWorkflow(deps: ScanTriageDeps): ScanTriageBundle 
       const findings = parseCandidates(findingsJson);
       const result = prefilter(findings, prefilterConfig, {
         openPrFindingKeys: new Set(deps.openPrFindingKeys ?? []),
+        openPrFiles: new Set(deps.openPrFiles ?? []),
         abandonedCounts: new Map(deps.abandonedCounts ?? []),
         maxAbandoned: 2,
       });

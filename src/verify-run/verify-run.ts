@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { compareCodeUnits } from '../config.ts';
 import { latestGateResultForTask } from '../store/repos.ts';
 import type { Db } from '../store/sqlite.ts';
 
@@ -140,7 +141,7 @@ function tasksByFinalState(db: Db, shiftId: string): Record<string, number> {
     counts.set(state, (counts.get(state) ?? 0) + 1);
   }
   const result: Record<string, number> = {};
-  for (const state of [...counts.keys()].sort()) {
+  for (const state of [...counts.keys()].sort(compareCodeUnits)) {
     result[state] = counts.get(state) ?? 0;
   }
   return result;
@@ -282,7 +283,7 @@ export function verifyRun(options: VerifyRunOptions): VerifyRunResult {
 }
 
 function formatCounts(counts: Record<string, number>): string {
-  const keys = Object.keys(counts).sort();
+  const keys = Object.keys(counts).sort(compareCodeUnits);
   if (keys.length === 0) {
     return 'none';
   }

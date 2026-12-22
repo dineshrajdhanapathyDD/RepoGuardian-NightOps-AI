@@ -201,6 +201,14 @@ describe("prefilter skip reasons", () => {
     expect(result.skipped).toEqual([{ key: "finding-1", reason: "in_open_pr" }]);
   });
 
+  it("skips findings in a file that already has an open PR", () => {
+    const context = makeContext({ openPrFiles: new Set(["src/each.ts"]) });
+    const result = runSingle(makeFinding(), defaultPrefilterConfig(), context);
+    expect(result.skipped).toEqual([{ key: "finding-1", reason: "file_in_open_pr" }]);
+    const other = runSingle(makeFinding({ file: "src/other.ts" }), defaultPrefilterConfig(), context);
+    expect(other.skipped).toEqual([]);
+  });
+
   it("skips findings abandoned at least maxAbandoned times", () => {
     const context = makeContext({
       abandonedCounts: new Map([

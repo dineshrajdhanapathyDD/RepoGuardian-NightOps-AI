@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { trimEndChars } from '../text.ts';
 import { assertNightopsRef } from '../guards/branch-policy.ts';
 import type { Redact } from '../guards/redact.ts';
 import { claim, complete } from '../store/effects.ts';
@@ -326,7 +327,7 @@ export function createGithubClient(options: GithubClientOptions): GithubClient {
   const sleep = options.sleep ?? defaultSleep;
   const maxRetries = options.maxRetries ?? DEFAULT_MAX_RETRIES;
   const ledger = options.effects;
-  const apiBase = (options.apiBase ?? DEFAULT_API_BASE).replace(/\/+$/, '');
+  const apiBase = trimEndChars(options.apiBase ?? DEFAULT_API_BASE, '/');
   const { owner, name } = parseRepo(options.repo);
   const repoRoot = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`;
 

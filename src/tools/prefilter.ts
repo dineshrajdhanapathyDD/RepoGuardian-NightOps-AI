@@ -30,6 +30,8 @@ export type PrefilterConfig = {
 
 export type PrefilterContext = {
   openPrFindingKeys: Set<string>;
+  /** Files already changed by an open NightOps PR; one PR per file avoids overlapping edits. */
+  openPrFiles?: Set<string>;
   abandonedCounts: Map<string, number>;
   maxAbandoned: number;
 };
@@ -42,6 +44,7 @@ export type PrefilterSkipReason =
   | "path_not_allowed"
   | "rule_denied"
   | "in_open_pr"
+  | "file_in_open_pr"
   | "abandoned_too_often"
   | "duplicate";
 
@@ -182,6 +185,7 @@ function skipReasonFor(
     return "rule_denied";
   }
   if (context.openPrFindingKeys.has(finding.key)) return "in_open_pr";
+  if (context.openPrFiles?.has(finding.file)) return "file_in_open_pr";
   if (wasAbandonedTooOften(finding.key, context)) return "abandoned_too_often";
   return undefined;
 }

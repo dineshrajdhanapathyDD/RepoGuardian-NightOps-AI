@@ -14,6 +14,7 @@ import { defaultPrefilterConfig, type Finding } from "../tools/prefilter.ts";
 import { createSonarClient } from "../tools/sonar.ts";
 import type { SonarClient, SonarFetch } from "../tools/sonar.ts";
 import { isTestCommandSafe } from "../tools/tests.ts";
+import { trimChars } from "../text.ts";
 import {
   buildScanTriageWorkflow,
   type ScanTriageBundle,
@@ -132,11 +133,15 @@ export function loadFindingsForTask(db: Db, task: TaskRow): Finding[] {
   });
 }
 
-function openPrFindingKeys(db: Db): Set<string> {
+/**
+ * Finding keys of every task that published a PR and was not abandoned.
+ * A failed task whose PR is still open counts: its PR stays on GitHub.
+ */
+export function openPrFindingKeys(db: Db): Set<string> {
   const rows = db
     .prepare(
       `SELECT finding_keys FROM tasks
-       WHERE pr_number IS NOT NULL AND state NOT IN ('abandoned', 'failed')`,
+       WHERE pr_number IS NOT NULL AND state <> 'abandoned'`,
     )
     .all() as { finding_keys: string | null }[];
   const keys = new Set<string>();
@@ -144,6 +149,21 @@ function openPrFindingKeys(db: Db): Set<string> {
     for (const key of parseFindingKeys(row.finding_keys)) keys.add(key);
   }
   return keys;
+}
+
+/** Files touched by findings of tasks that have an open NightOps PR. */
+export function openPrFiles(db: Db): Set<string> {
+  const keys = [...openPrFindingKeys(db)];
+  const files = new Set<string>();
+  if (keys.length === 0) return files;
+  const rows = db
+    .prepare(
+      `SELECT DISTINCT file FROM findings
+       WHERE file IS NOT NULL AND key IN (${keys.map(() => "?").join(",")})`,
+    )
+    .all(...keys) as { file: string }[];
+  for (const row of rows) files.add(row.file);
+  return files;
 }
 
 function abandonedFindingCounts(db: Db): Map<string, number> {
@@ -161,11 +181,10 @@ function abandonedFindingCounts(db: Db): Map<string, number> {
 
 function slugFor(task: TaskRow): string {
   const source = task.title ?? task.id;
-  const slug = source
+  const cleaned = source
     .toLowerCase()
-    .replace(/[^a-z0-9._-]+/g, "-")
-    .replace(/^[-.]+|[-.]+$/g, "")
-    .slice(0, 60);
+    .replace(/[^a-z0-9._-]+/g, "-");
+  const slug = trimChars(cleaned, "-.").slice(0, 60);
   return slug.length > 0 ? slug : "task";
 }
 
@@ -239,6 +258,7 @@ export function createCrew(deps: CrewDeps): Crew {
       maxTasksPerShift: deps.config.maxTasksPerShift,
       maxAttemptsPerTask: deps.config.maxAttemptsPerTask,
       openPrFindingKeys: openPrFindingKeys(deps.db),
+      openPrFiles: openPrFiles(deps.db),
       abandonedCounts: abandonedFindingCounts(deps.db),
     });
 

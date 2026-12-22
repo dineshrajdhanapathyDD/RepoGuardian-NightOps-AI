@@ -82,9 +82,33 @@ export interface GitProcess {
  * The only place a git process is started. Tests may spy on this wrapper to
  * prove which argument arrays reach git.
  */
+const GIT_CANDIDATES =
+  process.platform === 'win32'
+    ? ['C:\\Program Files\\Git\\cmd\\git.exe', 'C:\\Program Files\\Git\\bin\\git.exe']
+    : ['/usr/bin/git', '/usr/local/bin/git', '/opt/homebrew/bin/git'];
+
+/**
+ * Absolute path of the git binary: NIGHTOPS_GIT_BIN when it is an existing
+ * absolute path, else the first standard install location. Falls back to a
+ * PATH lookup only when no fixed location exists.
+ */
+export function resolveGitBinary(
+  env: NodeJS.ProcessEnv = process.env,
+  exists: (path: string) => boolean = existsSync,
+): string {
+  const configured = env.NIGHTOPS_GIT_BIN;
+  if (configured !== undefined && isAbsolute(configured) && exists(configured)) {
+    return configured;
+  }
+  return GIT_CANDIDATES.find((candidate) => exists(candidate)) ?? 'git';
+}
+
+let gitBinary: string | undefined;
+
 export const gitProcess: GitProcess = {
   spawn(args, options) {
-    return spawn('git', [...args], {
+    gitBinary ??= resolveGitBinary();
+    return spawn(gitBinary, [...args], {
       cwd: options.cwd,
       env: options.env,
       shell: false,
@@ -538,7 +562,7 @@ export async function commitAll(options: CommitAllOptions): Promise<string> {
     throw new NothingToCommitError(options.worktree);
   }
 
-  const message = options.message.replace(/\s+$/u, '');
+  const message = options.message.trimEnd();
   const trailers = `NightOps-Task: ${options.taskId}\nNightOps-Attempt: ${options.attempt}`;
   const fullMessage = `${message}\n\n${trailers}\n`;
   try {

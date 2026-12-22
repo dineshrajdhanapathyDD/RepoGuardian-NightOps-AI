@@ -274,8 +274,9 @@ function parseMochaSummary(lines: readonly string[]): string | undefined {
 }
 
 function numberedName(line: string): string | undefined {
-  const match = /^\s*\d+\)\s+(.+?)\s*$/.exec(line);
-  return match?.[1];
+  const match = /^\d+\)\s(.*)$/.exec(line.trim());
+  const name = match?.[1]?.trim();
+  return name === undefined || name === "" ? undefined : name;
 }
 
 function mochaNamesBeforeSummary(
@@ -340,20 +341,25 @@ export function parseMochaFailures(text: string): ParsedFailures {
 }
 
 function stripDuration(name: string): string {
-  return name.replace(/\s+\(\d+(?:\.\d+)?\s*m?s\)\s*$/, "").trim();
+  const trimmed = name.trim();
+  const match = /\(\d+(?:\.\d+)?\s*m?s\)$/.exec(trimmed);
+  if (match === null || match.index === 0) return trimmed;
+  const before = trimmed.slice(0, match.index);
+  return before.trimEnd() === before ? trimmed : before.trim();
 }
 
 function genericName(line: string): string | undefined {
-  const fail = /^\s*FAIL\s+(.+?)\s*$/.exec(line);
-  if (fail?.[1] !== undefined) return fail[1];
-  const marked = /^\s*[✕×✗✘✖]\s+(.+?)\s*$/.exec(line);
-  if (marked?.[1] !== undefined) return stripDuration(marked[1]);
+  const trimmedLine = line.trim();
+  const fail = /^FAIL\s(.*)$/.exec(trimmedLine)?.[1]?.trim();
+  if (fail !== undefined && fail !== "") return fail;
+  const marked = /^\s*[✕×✗✘✖]\s(.*)$/.exec(trimmedLine)?.[1]?.trim();
+  if (marked !== undefined && marked !== "") return stripDuration(marked);
   return undefined;
 }
 
 function genericSummary(lines: readonly string[]): string | undefined {
   const tests = lines.find((line) =>
-    /^\s*Tests(?::|\s)\s*.*\b(?:passed|failed|total)\b/.test(line),
+    /^Tests[:\s]/.test(line.trimStart()) && /\b(?:passed|failed|total)\b/.test(line),
   );
   if (tests !== undefined) return tests.trim();
   const files = lines.find((line) => /^\s*Test Files?\s+/.test(line));

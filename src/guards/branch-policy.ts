@@ -1,3 +1,4 @@
+import { trimChars, trimEndChars } from '../text.ts';
 export const NIGHTOPS_REF_PATTERN = /^nightops\/[a-z0-9._-]{3,80}$/;
 
 const MAX_SUFFIX_LENGTH = 80;
@@ -28,10 +29,7 @@ export function assertNightopsRef(ref: string): void {
 }
 
 function normalizeSegment(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9._-]+/g, '-')
-    .replace(/^[-.]+|[-.]+$/g, '');
+  return trimChars(value.toLowerCase().replace(/[^a-z0-9._-]+/g, '-'), '-.');
 }
 
 export function branchNameFor(taskSlug: string, shortId: string): string {
@@ -39,10 +37,10 @@ export function branchNameFor(taskSlug: string, shortId: string): string {
   const id = normalizeSegment(shortId).slice(0, MAX_SUFFIX_LENGTH);
   const separatorLength = slug.length > 0 && id.length > 0 ? 1 : 0;
   const slugBudget = MAX_SUFFIX_LENGTH - id.length - separatorLength;
-  const slugPart = slugBudget > 0 ? slug.slice(0, slugBudget).replace(/[-.]+$/g, '') : '';
+  const slugPart = slugBudget > 0 ? trimEndChars(slug.slice(0, slugBudget), '-.') : '';
   const combined = [slugPart, id].filter((part) => part.length > 0).join('-');
-  const truncated = combined.slice(0, MAX_SUFFIX_LENGTH).replace(/[-.]+$/g, '');
+  const truncated = trimEndChars(combined.slice(0, MAX_SUFFIX_LENGTH), '-.');
   const base = truncated.length >= MIN_SUFFIX_LENGTH ? truncated : `${FALLBACK_SLUG}-${truncated}`;
-  const suffix = base.slice(0, MAX_SUFFIX_LENGTH).replace(/[-.]+$/g, '');
+  const suffix = trimEndChars(base.slice(0, MAX_SUFFIX_LENGTH), '-.');
   return `nightops/${suffix}`;
 }

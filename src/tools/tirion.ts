@@ -283,7 +283,7 @@ async function execFileToString(file: string, args: readonly string[]): Promise<
   return new Promise((resolvePromise, rejectPromise) => {
     nodeExecFile(file, [...args], { windowsHide: true }, (error, stdout) => {
       if (error) {
-        rejectPromise(error);
+        rejectPromise(error instanceof Error ? error : new Error(String(error)));
         return;
       }
       resolvePromise(stdout);

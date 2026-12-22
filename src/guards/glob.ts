@@ -23,7 +23,8 @@ function globToRegExp(glob: string): RegExp {
   const normalized = glob.replace(/\\/g, '/');
   let source = '^';
 
-  for (let index = 0; index < normalized.length; index += 1) {
+  let index = 0;
+  while (index < normalized.length) {
     const char = normalized[index];
     if (char === '*') {
       const star = consumeStars(normalized, index);
@@ -36,6 +37,7 @@ function globToRegExp(glob: string): RegExp {
     } else {
       source += char;
     }
+    index += 1;
   }
 
   return new RegExp(`${source}$`);

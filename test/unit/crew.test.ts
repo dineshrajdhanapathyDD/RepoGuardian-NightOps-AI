@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { ConfigError } from "../../src/config.ts";
 import type { ShiftConfig } from "../../src/config.ts";
-import { createCrew, loadFindingsForTask } from "../../src/conductor/crew.ts";
+import {
+  createCrew,
+  loadFindingsForTask,
+  openPrFiles,
+  openPrFindingKeys,
+} from "../../src/conductor/crew.ts";
 import type { Ledger } from "../../src/store/ledger.ts";
 import { insertTaskIfAbsent } from "../../src/store/repos.ts";
 import type { TaskRow } from "../../src/store/repos.ts";
@@ -108,6 +113,37 @@ describe("createCrew", () => {
     const found = loadFindingsForTask(db, task());
     expect(found).toHaveLength(1);
     expect(found[0]).toMatchObject({ key: "issue-1", file: "lib/a.ts" });
+  });
+
+  it("treats a failed task with a PR as open and lists its files", () => {
+    const { db } = createTempDb();
+    const insertFinding = db.prepare(
+      `INSERT INTO findings(key, shift_id, rule, type, severity, file, line, message, effort_min, status)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    );
+    insertFinding.run("issue-1", "shift_1", "r", "BUG", "MAJOR", "lib/a.ts", 3, "m", 5, "queued");
+    insertFinding.run("issue-2", "shift_1", "r", "BUG", "MAJOR", "lib/b.ts", 4, "m", 5, "queued");
+    insertFinding.run("issue-3", "shift_1", "r", "BUG", "MAJOR", "lib/c.ts", 5, "m", 5, "queued");
+    const rows: [string, string, number | null, string][] = [
+      ["t1", "failed", 2, "issue-1"],
+      ["t2", "abandoned", 3, "issue-2"],
+      ["t3", "queued", null, "issue-3"],
+    ];
+    for (const [id, state, pr, key] of rows) {
+      insertTaskIfAbsent(db, { id, idemKey: `${id}-idem`, shiftId: "shift_1", title: id, state });
+      db.prepare("UPDATE tasks SET pr_number = ?, finding_keys = ? WHERE id = ?").run(
+        pr,
+        JSON.stringify([key]),
+        id,
+      );
+    }
+    expect([...openPrFindingKeys(db)]).toEqual(["issue-1"]);
+    expect([...openPrFiles(db)]).toEqual(["lib/a.ts"]);
+  });
+
+  it("returns no open PR files on an empty store", () => {
+    const { db } = createTempDb();
+    expect(openPrFiles(db).size).toBe(0);
   });
 
   it("dedupes enqueued tasks through the scan bundle", async () => {

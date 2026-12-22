@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { stripTags, trimEndChars } from "../text.ts";
 import type { Redact } from "../guards/redact.ts";
 import { createRedactor } from "../guards/redact.ts";
 import type { Finding, FindingType, Severity } from "./prefilter.ts";
@@ -261,7 +262,7 @@ function toSeverity(value: string): Severity {
 
 /** Parse SonarQube effort notation (1d = 8h) into minutes. */
 export function parseEffortMinutes(effort: string): number | undefined {
-  const match = /^(?:(\d+)d)?\s*(?:(\d+)h)?\s*(?:(\d+)min)?$/.exec(effort.trim());
+  const match = /^(?:(\d+)d)?(?:(\d+)h)?(?:(\d+)min)?$/.exec(effort.replace(/\s/g, ""));
   if (match === null) return undefined;
   const [, days, hours, minutes] = match;
   if (days === undefined && hours === undefined && minutes === undefined) return undefined;
@@ -281,7 +282,7 @@ const ENTITY_PATTERN = /&lt;|&gt;|&amp;|&quot;|&#39;|&nbsp;/g;
 
 /** Convert an HTML rule description to bounded plain text. */
 export function htmlToPlainText(html: string): string {
-  const withoutTags = html.replace(/<[^>]*>/g, " ");
+  const withoutTags = stripTags(html);
   const decoded = withoutTags.replace(ENTITY_PATTERN, (entity) => ENTITY_MAP[entity] ?? entity);
   return decoded.replace(/\s+/g, " ").trim().slice(0, 4000);
 }
@@ -330,7 +331,7 @@ export function createSonarClient(options: SonarClientOptions): SonarClient {
   const token = options.token;
   const organization = options.organization;
   const projectKey = options.projectKey;
-  const host = options.host.replace(/\/+$/, "");
+  const host = trimEndChars(options.host, "/");
   const redact = options.redact ?? createRedactor([token]);
   const fetchImpl = options.fetch ?? (globalThis.fetch.bind(globalThis) as SonarFetch);
   const sleep = options.sleep ?? defaultSleep;
