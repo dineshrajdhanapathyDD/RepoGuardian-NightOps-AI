@@ -286,8 +286,11 @@ export function runDoctor(options: DoctorOptions = {}): number {
   const env = options.env ?? process.env;
   const cwd = options.cwd ?? process.cwd();
   const log = options.log ?? ((line: string) => console.log(line));
-  let allOk = true;
+  if (!options.env) {
+    loadEnvFileIfPresent(join(cwd, '.env'));
+  }
 
+  let allOk = true;
   const nodeVersion = options.nodeVersion ?? process.versions.node;
   const nodeOk = isNodeAtLeast(nodeVersion, 22, 18);
   log(
@@ -328,7 +331,10 @@ export function runDoctor(options: DoctorOptions = {}): number {
   });
   if (result.error) {
     allOk = false;
-    log(`fail tirion ${tirionBin}: ${result.error.message}`);
+    log(
+      `fail tirion ${tirionBin}: ${result.error.message}` +
+        `; set TIRION_BIN to the full tirion path or add Tirion to PATH`,
+    );
   } else if (result.status === 0) {
     const version = (result.stdout ?? '').trim();
     log(`ok tirion ${tirionBin}${version ? ` ${version}` : ''}`);
