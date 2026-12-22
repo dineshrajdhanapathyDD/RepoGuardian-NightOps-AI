@@ -14,6 +14,13 @@ import {
 } from '../store/repos.ts';
 import type { ShiftRow } from '../store/repos.ts';
 import type { Db } from '../store/sqlite.ts';
+import { createRedactor } from '../guards/redact.ts';
+import type { Redact } from '../guards/redact.ts';
+import { generateMorningReport } from '../report/index.ts';
+import type {
+  GeneratedMorningReport,
+  GenerateMorningReportOptions,
+} from '../report/index.ts';
 
 export interface RunShiftConfig {
   shiftDurationHours: number;
@@ -53,6 +60,9 @@ export interface RunShiftDeps {
   gitSha?: string;
   host?: string;
   idleSleepMs?: number;
+  runsFile?: string;
+  redact?: Redact;
+  reportGenerator?: ShiftReportGenerator;
 }
 
 export interface ShiftSummary {
@@ -72,6 +82,64 @@ const DEFAULT_IDLE_SLEEP_MS = 5_000;
 
 function describeError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+export type ShiftReportGenerator = (
+  options: GenerateMorningReportOptions,
+) => GeneratedMorningReport | Promise<GeneratedMorningReport>;
+
+function safeRedact(redact: Redact, value: string): string {
+  try {
+    return redact(value);
+  } catch {
+    return '[redaction failed]';
+  }
+}
+
+function reportFailure(
+  ledger: Pick<Ledger, 'write'>,
+  redact: Redact,
+  error: unknown,
+): void {
+  const message = safeRedact(redact, describeError(error));
+  try {
+    ledger.write({
+      agent: 'Conductor',
+      step: 'report',
+      event: 'report.failed',
+      level: 'error',
+      data: { error: message },
+    });
+  } catch (logError) {
+    console.error(
+      `[report.failed] ${safeRedact(redact, describeError(logError))}`,
+    );
+  }
+}
+
+async function generateShiftReport(
+  deps: RunShiftDeps,
+  shiftId: string,
+  reportGenerator: ShiftReportGenerator,
+  redact: Redact,
+): Promise<void> {
+  if (deps.runsFile === undefined) return;
+  try {
+    const result = await reportGenerator({
+      db: deps.db,
+      shiftId,
+      runsFile: deps.runsFile,
+    });
+    deps.ledger.write({
+      agent: 'Conductor',
+      step: 'report',
+      event: 'report.generated',
+      level: 'info',
+      data: { markdownPath: result.markdownPath },
+    });
+  } catch (error) {
+    reportFailure(deps.ledger, redact, error);
+  }
 }
 
 function countTaskStates(db: Db, shiftId: string): Record<string, number> {
@@ -256,7 +324,26 @@ export async function runShift(deps: RunShiftDeps): Promise<ShiftSummary> {
   const endedAt = clock().toISOString();
   const taskStates = countTaskStates(db, shiftId);
   const finalEvent = status === 'completed' ? 'shift.completed' : 'shift.stopped';
+  const summary: ShiftSummary = {
+    shiftId,
+    processId,
+    status,
+    resumed,
+    startedAt,
+    endsAt,
+    endedAt,
+    scans,
+    tasksRun,
+    taskStates,
+  };
+  const reportGenerator = deps.reportGenerator ?? generateMorningReport;
+  const redact = deps.redact ?? createRedactor([]);
+
   try {
+    setShiftStatus(db, shiftId, status);
+    if (deps.runsFile !== undefined) {
+      await generateShiftReport(deps, shiftId, reportGenerator, redact);
+    }
     ledger.write({
       agent: 'Conductor',
       step: 'shift',
@@ -269,16 +356,5 @@ export async function runShift(deps: RunShiftDeps): Promise<ShiftSummary> {
     setShiftStatus(db, shiftId, status);
   }
 
-  return {
-    shiftId,
-    processId,
-    status,
-    resumed,
-    startedAt,
-    endsAt,
-    endedAt,
-    scans,
-    tasksRun,
-    taskStates,
-  };
+  return summary;
 }

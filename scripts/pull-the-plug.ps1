@@ -21,7 +21,7 @@ if (-not (Test-Path $dbPath)) {
 
 $query = @'
 const { DatabaseSync } = require('node:sqlite');
-const db = new DatabaseSync(process.argv[1], { readOnly: true });
+const db = new DatabaseSync(process.argv[2], { readOnly: true });
 const rows = db.prepare(
   'SELECT s.node_id AS node, s.status AS status, s.started_at AS started FROM steps s ' +
   'JOIN attempts a ON a.id = s.attempt_id ORDER BY s.started_at DESC LIMIT 30'

@@ -18,8 +18,8 @@ import { createCheckpointHandler } from './omega/checkpoint.ts';
 import { composeHandlers, createStepMirror } from './omega/events.ts';
 import { createOmegaApp, createWorkflowRunner } from './omega/runtime.ts';
 import { migrate, openDb } from './store/db.ts';
-import { createLedger } from './store/ledger.ts';
-import { tasks } from './store/repos.ts';
+import { createLedger, type LedgerEvent } from './store/ledger.ts';
+import { insertEvent, tasks } from './store/repos.ts';
 import type { TaskRow } from './store/repos.ts';
 
 export const LOCK_FRESH_MS = 3 * 60_000;
@@ -227,6 +227,24 @@ export async function runShiftCommand(
     shiftId,
     redact: createRedactor(secretValues(config)),
     clock,
+    sinks: [
+      {
+        write: (entry: LedgerEvent): void => {
+          insertEvent(db, {
+            ts: entry.ts,
+            shiftId: entry.shiftId,
+            taskId: entry.taskId,
+            attempt: entry.attempt,
+            agent: entry.agent,
+            step: entry.step,
+            event: entry.event,
+            level: entry.level,
+            durationMs: entry.durationMs,
+            dataJson: entry.data === undefined ? null : JSON.stringify(entry.data),
+          });
+        },
+      },
+    ],
   });
   const moduleMode = workflowFor !== undefined;
   let crew: Crew | undefined;
