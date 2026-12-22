@@ -52,6 +52,11 @@ Not yet run.
 
 Not yet run.
 
+### CI analysis finding (partial, 2026-12-22)
+
+- First CI run of PR #1 (GitHub Actions run 51031486644): typecheck, lint and tests with coverage passed on `ubuntu-latest`. The `SonarSource/sonarqube-scan-action@v8.5.1` step then failed with scanner exit code 3 and the message "You are running CI analysis while Automatic Analysis is enabled. Please consider disabling one or the other."
+- A SonarQube Cloud project can use only one analysis method. Automatic Analysis was turned off for `RepoGuardian-NightOps-AI`, which needs CI analysis so that coverage is imported. It stays on for the target fork `async`, which has no CI workflow.
+
 ## S-4 GitHub
 
 ### Command run
