@@ -26,6 +26,7 @@ Every code task is built with Tirion (model: Bedrock us.amazon.ergo-1.0). Eviden
 | 2.6 + 3.6 | sess_2cf25eeb635ab3dd | 2026-12-22 | see git log | pending | scan-triage and repair-task production workflows, crew builder, full CLI wiring replacing placeholder callbacks; session hit its time wall during final verification, completed checks run by hand (527 tests, 90.03 percent, crash green) |
 | 4.x attempt | sess_022db8febb74a5ba | 2026-12-22 | none | n/a | report/verify-run session aborted: model stopped at max_tokens before writing any file; superseded by split sessions |
 | 4.1-4.3 | sess_361ff8bf7de75819 | 2026-12-23 | see git log | pending | morning report facts, verified template narrative, renderer with honest zero handling, atomic writes and the guarded conductor hook |
+| 5.2 | sess_e427470e2cd7c273 | 2026-12-23 | see git log | pending | verify-run module plus report and verify-run CLI commands; session flagged incomplete only because an ad-hoc two-file coverage command tripped the global threshold; hand verification: 562 tests, both commands exercised on real shift data |
 
 ## Failed or superseded sessions
 

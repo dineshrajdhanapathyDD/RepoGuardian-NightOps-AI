@@ -1,3 +1,0 @@
-{"agent":"Conductor","step":"recovery","event":"recovery.clean_start","level":"debug","ts":"2026-12-22T18:38:06.791Z","shiftId":"sh_20261222_1838"}
-{"agent":"Conductor","step":"shift","event":"shift.started","level":"info","data":{"shiftId":"sh_20261222_1838","endsAt":"2026-12-22T18:38:06.793Z"},"ts":"2026-12-22T18:38:06.799Z","shiftId":"sh_20261222_1838"}
-{"agent":"Conductor","step":"shift","event":"shift.completed","level":"info","data":{"shiftId":"sh_20261222_1838","status":"completed","scans":0,"tasksRun":0,"taskStates":{}},"ts":"2026-12-22T18:38:06.801Z","shiftId":"sh_20261222_1838"}

@@ -17,10 +17,13 @@ import { createRedactor } from './guards/redact.ts';
 import { createCheckpointHandler } from './omega/checkpoint.ts';
 import { composeHandlers, createStepMirror } from './omega/events.ts';
 import { createOmegaApp, createWorkflowRunner } from './omega/runtime.ts';
+import { generateMorningReport, ReportError } from './report/index.ts';
 import { migrate, openDb } from './store/db.ts';
 import { createLedger, type LedgerEvent } from './store/ledger.ts';
-import { insertEvent, tasks } from './store/repos.ts';
+import { insertEvent, latestShift, tasks } from './store/repos.ts';
 import type { TaskRow } from './store/repos.ts';
+import type { Db } from './store/sqlite.ts';
+import { formatVerifyRun, verifyRun } from './verify-run/verify-run.ts';
 
 export const LOCK_FRESH_MS = 3 * 60_000;
 export const HEARTBEAT_INTERVAL_MS = 60_000;
@@ -60,8 +63,10 @@ function ensureTypescriptTransform(): void {
 const USAGE = `Usage: nightops <command>
 
 Commands:
-  shift    Run a shift
-  doctor   Check Node, configuration, state directory and Tirion`;
+  shift      Run a shift
+  doctor     Check Node, configuration, state directory and Tirion
+  report     Write the morning report for a shift
+  verify-run Verify a shift ledger and its durable state`;
 
 export interface ShiftCommandOptions {
   cwd?: string;
@@ -478,13 +483,147 @@ export function runDoctor(options: DoctorOptions = {}): number {
   return allOk ? 0 : 1;
 }
 
+export interface ReportCommandOptions {
+  cwd?: string;
+  env?: NodeJS.ProcessEnv;
+  shiftId?: string;
+  log?: (line: string) => void;
+  errorLog?: (line: string) => void;
+}
+
+export interface VerifyRunCommandOptions {
+  cwd?: string;
+  env?: NodeJS.ProcessEnv;
+  shiftId?: string;
+  log?: (line: string) => void;
+  errorLog?: (line: string) => void;
+}
+
+function loadCommandEnv(
+  cwd: string,
+  env: NodeJS.ProcessEnv | undefined,
+): NodeJS.ProcessEnv {
+  if (!env) {
+    loadEnvFileIfPresent(join(cwd, '.env'));
+  }
+  return env ?? process.env;
+}
+
+function commandRedactor(env: NodeJS.ProcessEnv): ReturnType<typeof createRedactor> {
+  return createRedactor(
+    secretValues({
+      githubToken: env.GITHUB_TOKEN ?? '',
+      sonarToken: env.SONAR_TOKEN ?? '',
+      tirionVortexToken: env.TIRION_VORTEX_TOKEN,
+    }),
+  );
+}
+
+function requestedShiftId(
+  db: Db,
+  requested: string | undefined,
+): string | undefined {
+  const trimmed = requested?.trim();
+  if (trimmed !== undefined && trimmed !== '') {
+    return trimmed;
+  }
+  return latestShift(db)?.id;
+}
+
+function reportPaths(
+  cwd: string,
+  env: NodeJS.ProcessEnv,
+): { stateDir: string; runsDir: string } {
+  return {
+    stateDir: resolveFrom(cwd, env.NIGHTOPS_STATE_DIR, 'state'),
+    runsDir: resolveFrom(cwd, env.NIGHTOPS_RUNS_DIR, 'runs'),
+  };
+}
+
+export function runReportCommand(options: ReportCommandOptions = {}): number {
+  const cwd = options.cwd ?? process.cwd();
+  const env = loadCommandEnv(cwd, options.env);
+  const log = options.log ?? ((line: string) => console.log(line));
+  const errorLog = options.errorLog ?? ((line: string) => console.error(line));
+  const redact = commandRedactor(env);
+  const { stateDir, runsDir } = reportPaths(cwd, env);
+
+  let db: Db;
+  try {
+    db = openDb(join(stateDir, 'nightops.db'));
+  } catch (error) {
+    errorLog(`nightops report: ${redact(describeError(error))}`);
+    return 1;
+  }
+
+  try {
+    const shiftId = requestedShiftId(db, options.shiftId);
+    if (shiftId === undefined) {
+      errorLog(redact('nightops report: no shift found'));
+      return 1;
+    }
+    const runsFile = join(runsDir, `${shiftId}.jsonl`);
+    const report = generateMorningReport({ db, shiftId, runsFile });
+    log(redact(report.markdownPath));
+    return 0;
+  } catch (error) {
+    const message = error instanceof ReportError ? error.message : describeError(error);
+    errorLog(`nightops report: ${redact(message)}`);
+    return 1;
+  } finally {
+    db.close();
+  }
+}
+
+export function runVerifyRunCommand(
+  options: VerifyRunCommandOptions = {},
+): number {
+  const cwd = options.cwd ?? process.cwd();
+  const env = loadCommandEnv(cwd, options.env);
+  const log = options.log ?? ((line: string) => console.log(line));
+  const errorLog = options.errorLog ?? ((line: string) => console.error(line));
+  const redact = commandRedactor(env);
+  const { stateDir, runsDir } = reportPaths(cwd, env);
+
+  let db: Db;
+  try {
+    db = openDb(join(stateDir, 'nightops.db'), { readonly: true });
+  } catch (error) {
+    errorLog(`nightops verify-run: ${redact(describeError(error))}`);
+    return 1;
+  }
+
+  try {
+    const shiftId = requestedShiftId(db, options.shiftId);
+    if (shiftId === undefined) {
+      errorLog(redact('nightops verify-run: no shift found'));
+      return 1;
+    }
+    const runsFile = join(runsDir, `${shiftId}.jsonl`);
+    const result = verifyRun({ runsFile, db, shiftId });
+    log(redact(formatVerifyRun(result)));
+    return result.ok ? 0 : 1;
+  } catch (error) {
+    errorLog(`nightops verify-run: ${redact(describeError(error))}`);
+    return 1;
+  } finally {
+    db.close();
+  }
+}
+
 export async function main(argv: readonly string[] = process.argv): Promise<number> {
-  const { command } = parseArgs(argv);
+  const { command, args } = parseArgs(argv);
   if (command === 'shift') {
     return runShiftCommand();
   }
   if (command === 'doctor') {
     return runDoctor();
+  }
+  if (command === 'report') {
+    return runReportCommand({ shiftId: args[0] });
+  }
+  if (command === 'verify-run') {
+    return runVerifyRunCommand({ shiftId: args[0] });
   }
   console.error(USAGE);
   return 2;
