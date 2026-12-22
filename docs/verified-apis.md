@@ -40,33 +40,67 @@ The result file contains the session, outcome, exit, final-text, and usage field
 
 ## S-3 SonarQube
 
+Verified 2026-12-22 against SonarQube Cloud (EU, `sonarcloud.io`) with a user token sent as `Authorization: Bearer`. Projects: `dineshrajdhanapathyDD_RepoGuardian-NightOps-AI` (CI analysis) and `dineshrajdhanapathyDD_async` (Automatic Analysis, the target).
+
 ### Command run
 
-Not yet run.
+`GET /api/measures/component`, `/api/qualitygates/project_status`, `/api/project_pull_requests/list`, `/api/issues/search` (with facets), `/api/organizations/search`, plus `spikes/github/03-checks.ts` which polls the GitHub commit checks and the SonarQube pull request endpoints after a push.
 
 ### Real output (redacted)
 
-Not yet run.
+- `GET /api/organizations/search?organizations=dineshrajdhanapathydd` -> 200, one organization.
+- `GET /api/measures/component?component=<key>&pullRequest=1&metricKeys=quality_gate_details,alert_status,coverage,...` -> 200. `quality_gate_details` is a JSON string `{"level":"OK|ERROR","conditions":[{"metric","op","period","error","actual","level"}],"ignoredConditions":false}`. For PR #1 of the NightOps repo at commit `2c1ed8e` it returned level ERROR with `new_reliability_rating` actual 4 and `new_coverage` actual 76.8; at commit `a47ca36` it returned OK with `new_coverage` 87.7.
+- `GET /api/qualitygates/project_status?projectKey=<key>&pullRequest=1` (deprecated) -> 200, same conditions with `status`, `actualValue`, `errorThreshold`, `comparator`. It still answered on 2026-12-22.
+- `GET /api/project_pull_requests/list?project=<key>` -> 200. Each entry has `key`, `branch`, `commit.sha`, `analysisDate`, `status.qualityGateStatus`. For PR #1 the `commit.sha` equalled the pushed head commit (`a47ca36bbd320cbfcc65c557638723c6bfec2ea9`, then `badb0b0f7018c184750ebbd05ca83e6be3c03ba3`).
+- `GET /api/issues/search?componentKeys=<key>&organization=<org>&resolved=false&ps=500&facets=directories,types,severities,rules` -> 200 with `total`, `issues[]` (`rule`, `type`, `severity`, `component`, `line`, `message`) and `facets`; `pullRequest=<n>` and `directories=<a,b>` filters work. On the NightOps PR it returned the one bug `typescript:S2871` with file and line.
+- GitHub shows a check run named `SonarCloud Code Analysis` on the head commit (`completed/success` or `completed/failure`, with a details URL to the SonarQube pull request page).
+- Automatic Analysis on the `async` fork analyzed a pull request **39 seconds** after the branch was pushed (push 11:44:03Z, analysis 11:44:19Z, check run observed at 39 s). Its gate conditions did not include a coverage condition (no coverage data on Automatic Analysis).
 
 ### Conclusion
 
-Not yet run.
+- **SHA binding is solved**: `project_pull_requests/list` returns the analyzed `commit.sha` together with the gate status, and GitHub carries the check run on the exact commit. The product requires both to agree with the pull request head SHA fetched from GitHub (design section 6.2).
+- Primary gate read: `measures/component` with `metricKeys=quality_gate_details` and `pullRequest`. Fallback: `project_status`. Revision source: `project_pull_requests/list`.
+- Findings source: `issues/search` with `organization`, `componentKeys`, `resolved=false`, `directories`, paging (`ps`, `p`).
+- Latency: 39 s for Automatic Analysis on the fork; about 65 s for the CI job on the NightOps repo (job started 11:05:47Z, scan finished 11:06:51Z). `SONAR_WAIT_MIN=20` is generous.
+- Not yet verified: the rule description endpoint (`api/rules/show`) and `api/hotspots/search`.
 
-### CI analysis finding (partial, 2026-12-22)
+### CI analysis finding (2026-12-22)
 
 - First CI run of PR #1 (GitHub Actions run 51031486644): typecheck, lint and tests with coverage passed on `ubuntu-latest`. The `SonarSource/sonarqube-scan-action@v8.5.1` step then failed with scanner exit code 3 and the message "You are running CI analysis while Automatic Analysis is enabled. Please consider disabling one or the other."
 - A SonarQube Cloud project can use only one analysis method. Automatic Analysis was turned off for `RepoGuardian-NightOps-AI`, which needs CI analysis so that coverage is imported. It stays on for the target fork `async`, which has no CI workflow.
+- Coverage: a file that no test imports is missing from the LCOV report, and SonarQube counts its lines as uncovered. The fix was `coverage.include: ["src/**/*.ts"]` in `vitest.config.ts` (new_coverage went from 76.8 to 87.7).
 
 ## S-4 GitHub
 
+Verified 2026-12-22 with `spikes/github/01..04` against the fork `dineshrajdhanapathyDD/async` (default branch `master`), fine-grained token limited to this repository and the NightOps repository. 19 calls recorded in `spikes/github/out/calls.jsonl` (git-ignored). Scripts were written by Tirion session `sess_ab4ce036718b3149`.
+
 ### Command run
 
-Not yet run.
+`node spikes/github/01-push-and-pr.ts`, `02-ready-comment.ts`, `03-checks.ts`, `04-cleanup.ts` (each printed `RESULT: PASS`).
 
 ### Real output (redacted)
 
-Not yet run.
+| Operation | Call | Status | Permission reported by `X-Accepted-GitHub-Permissions` |
+|---|---|---|---|
+| Read repo | `GET /repos/{o}/{r}` | 200 | metadata=read |
+| Push branch | `git push` over HTTPS, token only in `GIT_CONFIG_*` env, credential helper disabled | ok; `git ls-remote` sha equalled the local sha | contents=write |
+| Create draft PR | `POST /repos/{o}/{r}/pulls` with `draft: true` | 201 | pull_requests=write |
+| Find PR by branch | `GET /repos/{o}/{r}/pulls?head={o}:{branch}&state=all` | 200, exactly one match | pull_requests=read |
+| Mark ready for review | `POST /graphql` mutation `markPullRequestReadyForReview` | 200; PR `draft` became false | (none reported) |
+| Comment with marker | `POST /repos/{o}/{r}/issues/{n}/comments` | 201 | issues=write; pull_requests=write |
+| List comments, find marker | `GET /repos/{o}/{r}/issues/{n}/comments` | 200; second ensure found the marker and posted nothing, one marked comment total | issues=read; pull_requests=read |
+| Add label | `POST /repos/{o}/{r}/issues/{n}/labels` | 200 (the label `nightops` was created on the fork) | issues=write; pull_requests=write |
+| Read PR | `GET /repos/{o}/{r}/pulls/{n}` | 200 (`mergeable` true, `mergeable_state` unstable while checks ran) | pull_requests=read; contents=read |
+| Check runs / status | `GET /repos/{o}/{r}/commits/{sha}/check-runs`, `.../status` | 200 | checks=read; statuses=read |
+| Close PR | `PATCH /repos/{o}/{r}/pulls/{n}` `state: closed` | 200 | pull_requests=write |
+| Delete spike branch | `DELETE /repos/{o}/{r}/git/refs/heads/{branch}` | 204 | contents=write |
+
+The merge endpoint was never called. Spike branch `nightops/spike-20261222114357`, PR #1 on the fork: closed, branch deleted.
 
 ### Conclusion
 
-Not yet run.
+- **Minimum fine-grained token permissions:** Contents read and write, Pull requests read and write, Issues read and write (needed for comments and labels), Checks read, Commit statuses read, Metadata read. The permission headers show that comments and labels need Issues write even on pull requests.
+- The GraphQL mutation `markPullRequestReadyForReview` works with this token, so the product can convert a draft to ready for review (risk R-5 closed).
+- Comment idempotency by hidden marker works: list, find marker, post only if absent.
+- `git push` with the token in `GIT_CONFIG_COUNT/KEY/VALUE` environment variables works on Windows without the credential manager (design 7).
+- The product never deletes branches; branch deletion exists only in this spike script, guarded to `nightops/spike-*`.
