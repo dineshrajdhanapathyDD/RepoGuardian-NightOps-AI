@@ -45,6 +45,7 @@ export type PrefilterSkipReason =
   | "rule_denied"
   | "in_open_pr"
   | "file_in_open_pr"
+  | "file_in_batch"
   | "abandoned_too_often"
   | "duplicate";
 
@@ -224,6 +225,26 @@ export function prefilter(
     }
   }
 
+  skipped.sort(compareSkips);
+  return { candidates, skipped };
+}
+
+/**
+ * Keep the first (highest-ranked) candidate per file, so two NightOps PRs
+ * never edit the same file. The rest are skipped as `file_in_batch`.
+ */
+export function onePerFile(result: PrefilterResult): PrefilterResult {
+  const candidates: Finding[] = [];
+  const skipped = [...result.skipped];
+  const seenFiles = new Set<string>();
+  for (const finding of result.candidates) {
+    if (seenFiles.has(finding.file)) {
+      skipped.push({ key: finding.key, reason: "file_in_batch" });
+    } else {
+      seenFiles.add(finding.file);
+      candidates.push(finding);
+    }
+  }
   skipped.sort(compareSkips);
   return { candidates, skipped };
 }

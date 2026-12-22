@@ -4,6 +4,7 @@ import {
   defaultPrefilterConfig,
   groupKey,
   matchesGlob,
+  onePerFile,
   prefilter,
   taskIdemKey,
 } from "../../src/tools/prefilter.ts";
@@ -236,6 +237,18 @@ describe("prefilter skip reasons", () => {
     const result = prefilter(findings, defaultPrefilterConfig(), makeContext());
     expect(result.candidates.map((finding) => finding.file)).toEqual(["src/a.ts"]);
     expect(result.skipped).toEqual([{ key: "dup", reason: "duplicate" }]);
+  });
+
+  it("keeps one candidate per file in a batch", () => {
+    const findings = [
+      makeFinding({ key: "a1", file: "src/a.ts", line: 9 }),
+      makeFinding({ key: "a2", file: "src/a.ts", line: 3 }),
+      makeFinding({ key: "b1", file: "src/b.ts", line: 1 }),
+    ];
+    const result = onePerFile(prefilter(findings, defaultPrefilterConfig(), makeContext()));
+    expect(result.candidates.map((finding) => finding.key)).toEqual(["a2", "b1"]);
+    expect(result.skipped).toHaveLength(1);
+    expect(result.skipped[0]?.reason).toBe("file_in_batch");
   });
 
   it("reports the first matching reason when several apply", () => {

@@ -35,12 +35,28 @@ export type RunNextTaskDeps = Omit<AttemptDeps, 'task'>;
  * queue is empty or the task lease is held by another live owner.
  */
 export async function runNextTask(deps: RunNextTaskDeps): Promise<boolean> {
-  const task = tasks.nextQueued(deps.db);
-  if (!task) {
-    return false;
+  for (;;) {
+    const task = tasks.nextQueued(deps.db);
+    if (!task) {
+      return false;
+    }
+    const busy = tasks.busyFiles(deps.db, { exceptTaskId: task.id });
+    const clash = [...tasks.files(deps.db, task)].find((file) => busy.has(file));
+    if (clash === undefined) {
+      const result = await runAttempt({ ...deps, task });
+      return result.status !== 'skipped';
+    }
+    // One NightOps PR per file: overlapping edits would conflict on review.
+    tasks.setState(deps.db, task.id, 'deferred', deps.clock().toISOString(), `file_in_open_pr: ${clash}`);
+    deps.ledger.write({
+      agent: 'Conductor',
+      step: 'dispatch',
+      event: 'task.deferred',
+      level: 'info',
+      taskId: task.id,
+      data: { reason: 'file_in_open_pr', file: clash },
+    });
   }
-  const result = await runAttempt({ ...deps, task });
-  return result.status !== 'skipped';
 }
 
 export interface RunShiftDeps {

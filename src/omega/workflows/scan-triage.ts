@@ -15,6 +15,7 @@ import { findings as findingsRepo, tasks } from "../../store/repos.ts";
 import type { Db } from "../../store/sqlite.ts";
 import {
   defaultPrefilterConfig,
+  onePerFile,
   prefilter,
   taskIdemKey,
   type Finding,
@@ -304,12 +305,14 @@ export function buildScanTriageWorkflow(deps: ScanTriageDeps): ScanTriageBundle 
     inputSchema: { findingsJson: "string", total: "number", truncated: "boolean" },
     execute: ({ findingsJson }) => {
       const findings = parseCandidates(findingsJson);
-      const result = prefilter(findings, prefilterConfig, {
-        openPrFindingKeys: new Set(deps.openPrFindingKeys ?? []),
-        openPrFiles: new Set(deps.openPrFiles ?? []),
-        abandonedCounts: new Map(deps.abandonedCounts ?? []),
-        maxAbandoned: 2,
-      });
+      const result = onePerFile(
+        prefilter(findings, prefilterConfig, {
+          openPrFindingKeys: new Set(deps.openPrFindingKeys ?? []),
+          openPrFiles: new Set(deps.openPrFiles ?? []),
+          abandonedCounts: new Map(deps.abandonedCounts ?? []),
+          maxAbandoned: 2,
+        }),
+      );
       const candidates = libBeforeTest(result.candidates);
       return {
         candidatesJson: JSON.stringify(candidates),

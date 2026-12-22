@@ -5,6 +5,7 @@ import type { ShiftConfig } from "../config.ts";
 import { branchNameFor } from "../guards/branch-policy.ts";
 import type { Redact } from "../guards/redact.ts";
 import type { Ledger } from "../store/ledger.ts";
+import { busyTaskFiles } from "../store/repos.ts";
 import type { FindingRow, TaskRow } from "../store/repos.ts";
 import type { Db } from "../store/sqlite.ts";
 import { authEnv } from "../tools/git.ts";
@@ -151,19 +152,9 @@ export function openPrFindingKeys(db: Db): Set<string> {
   return keys;
 }
 
-/** Files touched by findings of tasks that have an open NightOps PR. */
+/** Files already held by an open NightOps PR or by a queued or in-flight task. */
 export function openPrFiles(db: Db): Set<string> {
-  const keys = [...openPrFindingKeys(db)];
-  const files = new Set<string>();
-  if (keys.length === 0) return files;
-  const rows = db
-    .prepare(
-      `SELECT DISTINCT file FROM findings
-       WHERE file IS NOT NULL AND key IN (${keys.map(() => "?").join(",")})`,
-    )
-    .all(...keys) as { file: string }[];
-  for (const row of rows) files.add(row.file);
-  return files;
+  return busyTaskFiles(db, { includeQueued: true });
 }
 
 function abandonedFindingCounts(db: Db): Map<string, number> {

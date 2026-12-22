@@ -138,7 +138,7 @@ describe("createCrew", () => {
       );
     }
     expect([...openPrFindingKeys(db)]).toEqual(["issue-1"]);
-    expect([...openPrFiles(db)]).toEqual(["lib/a.ts"]);
+    expect([...openPrFiles(db)].sort()).toEqual(["lib/a.ts", "lib/c.ts"]);
   });
 
   it("returns no open PR files on an empty store", () => {
