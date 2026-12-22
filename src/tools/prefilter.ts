@@ -23,6 +23,8 @@ export type PrefilterConfig = {
   allowGlobs: string[];
   denyGlobs: string[];
   deniedRules: string[];
+  /** When non-empty, only findings of these rules pass (operator allow-list). */
+  onlyRules?: string[];
   maxFindingsPerTask: number;
 };
 
@@ -172,6 +174,13 @@ function skipReasonFor(
     return "path_not_allowed";
   }
   if (config.deniedRules.includes(finding.rule)) return "rule_denied";
+  if (
+    config.onlyRules !== undefined &&
+    config.onlyRules.length > 0 &&
+    !config.onlyRules.includes(finding.rule)
+  ) {
+    return "rule_denied";
+  }
   if (context.openPrFindingKeys.has(finding.key)) return "in_open_pr";
   if (wasAbandonedTooOften(finding.key, context)) return "abandoned_too_often";
   return undefined;

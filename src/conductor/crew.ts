@@ -9,7 +9,7 @@ import type { Db } from "../store/sqlite.ts";
 import { authEnv } from "../tools/git.ts";
 import { createGithubClient } from "../tools/github.ts";
 import type { GithubClient } from "../tools/github.ts";
-import type { Finding } from "../tools/prefilter.ts";
+import { defaultPrefilterConfig, type Finding } from "../tools/prefilter.ts";
 import { createSonarClient } from "../tools/sonar.ts";
 import type { SonarClient, SonarFetch } from "../tools/sonar.ts";
 import { isTestCommandSafe } from "../tools/tests.ts";
@@ -215,6 +215,11 @@ export function createCrew(deps: CrewDeps): Crew {
   const scanWorkflowFor = (shiftId: string): ScanTriageBundle =>
     buildScanTriageWorkflow({
       model: deps.config.nightModel,
+      prefilterConfig: {
+        ...defaultPrefilterConfig(),
+        deniedRules: deps.config.prefilterDeniedRules,
+        onlyRules: deps.config.prefilterOnlyRules,
+      },
       findingsLimit: deps.findingsLimit ?? defaultFindingsLimit(deps.config),
       listIssues: (options) => sonar.listIssues(options),
       db: deps.db,
@@ -247,6 +252,7 @@ export function createCrew(deps: CrewDeps): Crew {
       tirionTimeoutS: deps.config.tirionTimeoutS,
       tirionMaxRequests: deps.config.tirionMaxRequests,
       testCommand: deps.config.testCmd,
+      installCommand: deps.config.installCmd,
       ...(deps.testTimeoutMs !== undefined ? { testTimeoutMs: deps.testTimeoutMs } : {}),
       ...(deps.baseBranch !== undefined ? { baseBranch: deps.baseBranch } : {}),
       clients: {

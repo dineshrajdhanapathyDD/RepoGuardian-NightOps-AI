@@ -123,6 +123,8 @@ export interface RepairTaskDeps {
   tirionTimeoutS: number;
   tirionMaxRequests: number;
   testCommand: string;
+  /** Dependency install run once in a fresh worktree, e.g. `npm ci`. Skipped when empty. */
+  installCommand?: string;
   testTimeoutMs?: number;
   gitAuthorName?: string;
   gitAuthorEmail?: string;
@@ -427,6 +429,25 @@ export function buildRepairTaskWorkflow(deps: RepairTaskDeps): RepairTaskBundle 
           env: gitEnv,
           redact: deps.redact,
         });
+      }
+
+      if (
+        deps.installCommand !== undefined &&
+        deps.installCommand.trim() !== "" &&
+        !existsSync(join(worktree, "node_modules"))
+      ) {
+        const install = await runTests({
+          cwd: worktree,
+          command: deps.installCommand,
+          timeoutMs: testTimeoutMs,
+          env: process.env,
+          redact: deps.redact,
+        });
+        if (!install.passed) {
+          throw new Error(
+            `dependency install failed (exit ${install.exitCode}, timedOut ${install.timedOut}): ${install.stderrTail.slice(-300)}`,
+          );
+        }
       }
 
       const output = {

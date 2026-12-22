@@ -387,8 +387,79 @@ function delay(ms: number): Promise<void> {
   });
 }
 
+const TEST_ENV_ALLOW_LIST: readonly string[] = [
+  "PATH",
+  "Path",
+  "PATHEXT",
+  "SystemRoot",
+  "SYSTEMROOT",
+  "SystemDrive",
+  "ComSpec",
+  "WINDIR",
+  "TEMP",
+  "TMP",
+  "TMPDIR",
+  "HOME",
+  "USERPROFILE",
+  "HOMEDRIVE",
+  "HOMEPATH",
+  "APPDATA",
+  "LOCALAPPDATA",
+  "ProgramFiles",
+  "ProgramFiles(x86)",
+  "ProgramData",
+  "NUMBER_OF_PROCESSORS",
+  "PROCESSOR_ARCHITECTURE",
+  "OS",
+  "LANG",
+  "LC_ALL",
+];
+
+/**
+ * Environment for repository test and install commands. Repository code (and
+ * anything an agent adds to it) runs in this process, so it receives an
+ * allow-list only: no GitHub, SonarQube, AWS or git-auth variables.
+ */
+export function buildTestEnv(parentEnv: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = {};
+  for (const name of TEST_ENV_ALLOW_LIST) {
+    const value = parentEnv[name];
+    if (value !== undefined) env[name] = value;
+  }
+  env.npm_config_update_notifier = "false";
+  env.npm_config_fund = "false";
+  env.npm_config_audit = "false";
+  return env;
+}
+
+const WINDOWS_SCRIPT_RUNNERS = new Set(["npm", "npx", "yarn", "pnpm"]);
+
+function executableBase(file: string): string {
+  const name = file.split(/[\\/]/).pop() ?? file;
+  return name.replace(WINDOWS_EXECUTABLE_SUFFIX, "").toLowerCase();
+}
+
+/**
+ * Node refuses to spawn .cmd/.bat files with shell:false on Windows (EINVAL) and
+ * cannot find the extensionless npm shim (ENOENT). Route those through cmd.exe
+ * with an explicit argument array; the command was already validated by
+ * isTestCommandSafe, so no shell metacharacters can reach cmd.exe.
+ */
+export function windowsLaunch(
+  file: string,
+  args: readonly string[],
+  platform: NodeJS.Platform = process.platform,
+): { file: string; args: string[] } {
+  if (platform !== "win32") return { file, args: [...args] };
+  const isScript = /\.(?:cmd|bat)$/i.test(file) || WINDOWS_SCRIPT_RUNNERS.has(executableBase(file));
+  if (!isScript) return { file, args: [...args] };
+  const script = /\.(?:cmd|bat)$/i.test(file) ? file : `${file}.cmd`;
+  return { file: "cmd.exe", args: ["/d", "/s", "/c", script, ...args] };
+}
+
 function defaultSpawn(file: string, args: readonly string[], options: TestSpawnOptions): TestChildProcess {
-  return spawn(file, [...args], options) as unknown as TestChildProcess;
+  const launch = windowsLaunch(file, args);
+  return spawn(launch.file, launch.args, options) as unknown as TestChildProcess;
 }
 
 interface OutcomeInput {
@@ -458,7 +529,7 @@ export async function runTests(options: RunTestsOptions): Promise<TestRunOutcome
   try {
     child = spawnImpl(file, args, {
       cwd: options.cwd,
-      env: options.env ?? process.env,
+      env: buildTestEnv(options.env ?? process.env),
       shell: false,
       windowsHide: true,
     });
