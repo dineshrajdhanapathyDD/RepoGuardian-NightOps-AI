@@ -10,3 +10,5 @@ coverage
 spikes/omega/reference/
 spikes/omega/out/
 spikes/github/out/
+.env.*
+!.env.example

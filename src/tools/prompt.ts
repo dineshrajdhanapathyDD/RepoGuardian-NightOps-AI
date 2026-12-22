@@ -82,6 +82,7 @@ export function buildRepairPrompt(input: RepairPromptInput): string {
     "- Do not delete or skip tests, and do not remove assertions.",
     "- Do not add suppression comments (NOSONAR, eslint-disable, @ts-ignore, istanbul ignore).",
     "- Keep the existing tests passing.",
+    "- Do not run the test suite, linters, npm or npx: NightOps runs the repository tests itself after your change.",
     "- Do not run git commit or git push.",
     "- Stop after the change.",
   ];

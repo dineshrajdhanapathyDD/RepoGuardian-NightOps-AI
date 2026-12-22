@@ -1281,11 +1281,11 @@ export function buildRepairTaskWorkflow(deps: RepairTaskDeps): RepairTaskBundle 
       decisionStep("decide", { inputFrom: "nodes.guardian_rule.content" }),
       toolStep("mark_ready", "mark_ready", {
         arguments: {
-          prNumber: "{{nodes.decide.content.prNumber}}",
-          headSha: "{{nodes.decide.content.headSha}}",
-          gateStatus: "{{nodes.decide.content.gateStatus}}",
-          conditionsJson: "{{nodes.decide.content.conditionsJson}}",
-          newIssuesCount: "{{nodes.decide.content.newIssuesCount}}",
+          prNumber: "{{nodes.guardian_rule.content.prNumber}}",
+          headSha: "{{nodes.guardian_rule.content.headSha}}",
+          gateStatus: "{{nodes.guardian_rule.content.gateStatus}}",
+          conditionsJson: "{{nodes.guardian_rule.content.conditionsJson}}",
+          newIssuesCount: "{{nodes.guardian_rule.content.newIssuesCount}}",
         },
         config: { timeout: FIVE_MINUTES_MS },
         retry: NO_RETRY,

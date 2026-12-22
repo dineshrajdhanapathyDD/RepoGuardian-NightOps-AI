@@ -195,6 +195,20 @@ function facts(overrides: Partial<GuardianFacts> = {}): GuardianFacts {
 }
 
 describe("repair-task workflow", () => {
+  it("never templates through .content of a decision node (decision output is unwrapped)", () => {
+    const bundle = buildRepairTaskWorkflow(makeDeps());
+    const decisionIds = bundle.workflow.nodes
+      .filter((node) => node.kind === "decision")
+      .map((node) => node.id);
+    expect(decisionIds).toEqual(expect.arrayContaining(["route", "decide"]));
+    const serialized = JSON.stringify(bundle.workflow.nodes);
+    for (const id of decisionIds) {
+      expect(serialized).not.toContain(`nodes.${id}.content`);
+    }
+    const markReady = bundle.workflow.nodes.find((node) => node.id === "mark_ready");
+    expect(JSON.stringify(markReady)).toContain("nodes.guardian_rule.content.prNumber");
+  });
+
   it("has the required graph, branches, timeouts, and one valid output node", () => {
     const bundle = buildRepairTaskWorkflow(makeDeps());
     const ids = bundle.workflow.nodes.map((node) => node.id);
