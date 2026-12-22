@@ -65,12 +65,26 @@ export interface ShiftSummary {
   endedAt: string;
   scans: number;
   tasksRun: number;
+  taskStates: Record<string, number>;
 }
 
 const DEFAULT_IDLE_SLEEP_MS = 5_000;
 
 function describeError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+function countTaskStates(db: Db, shiftId: string): Record<string, number> {
+  const rows = db
+    .prepare(
+      "SELECT state, COUNT(*) AS count FROM tasks WHERE shift_id = ? GROUP BY state",
+    )
+    .all(shiftId) as { state: string | null; count: number }[];
+  const counts: Record<string, number> = {};
+  for (const row of rows) {
+    counts[row.state ?? "unknown"] = row.count;
+  }
+  return counts;
 }
 
 export function formatShiftId(now: Date): string {
@@ -240,6 +254,7 @@ export async function runShift(deps: RunShiftDeps): Promise<ShiftSummary> {
   }
 
   const endedAt = clock().toISOString();
+  const taskStates = countTaskStates(db, shiftId);
   const finalEvent = status === 'completed' ? 'shift.completed' : 'shift.stopped';
   try {
     ledger.write({
@@ -247,7 +262,7 @@ export async function runShift(deps: RunShiftDeps): Promise<ShiftSummary> {
       step: 'shift',
       event: finalEvent,
       level: 'info',
-      data: { shiftId, status, scans, tasksRun },
+      data: { shiftId, status, scans, tasksRun, taskStates },
     });
   } finally {
     markProcessExited(db, processId, status === 'stopped' ? 'stopped' : null);
@@ -264,5 +279,6 @@ export async function runShift(deps: RunShiftDeps): Promise<ShiftSummary> {
     endedAt,
     scans,
     tasksRun,
+    taskStates,
   };
 }

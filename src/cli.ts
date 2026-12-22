@@ -1,23 +1,61 @@
 import { spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { registerHooks, stripTypeScriptTypes } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ConfigError, loadShiftConfig, secretValues } from './config.ts';
 import type { ShiftConfig } from './config.ts';
+import { runAttempt } from './conductor/attempt.ts';
 import type { WorkflowBundle } from './conductor/attempt.ts';
 import { plannedShiftId, runNextTask, runShift } from './conductor/conductor.ts';
+import type { Crew } from './conductor/crew.ts';
 import { startHeartbeat } from './conductor/heartbeat.ts';
 import { acquireLock, readLock, releaseLock } from './conductor/lease.ts';
 import { recover } from './conductor/recovery.ts';
 import { createRedactor } from './guards/redact.ts';
-import { createOmegaApp } from './omega/runtime.ts';
+import { createCheckpointHandler } from './omega/checkpoint.ts';
+import { composeHandlers, createStepMirror } from './omega/events.ts';
+import { createOmegaApp, createWorkflowRunner } from './omega/runtime.ts';
 import { migrate, openDb } from './store/db.ts';
 import { createLedger } from './store/ledger.ts';
+import { tasks } from './store/repos.ts';
 import type { TaskRow } from './store/repos.ts';
 
 export const LOCK_FRESH_MS = 3 * 60_000;
 export const HEARTBEAT_INTERVAL_MS = 60_000;
+
+let typescriptTransformRegistered = false;
+
+/**
+ * The production repair path imports src/tools/tests.ts, which uses a TypeScript
+ * parameter property. Node's default strip-only loader cannot load it, so register
+ * a transform-mode loader before the production crew module is imported. The
+ * crash-test module hook never takes this path.
+ */
+function ensureTypescriptTransform(): void {
+  if (typescriptTransformRegistered) {
+    return;
+  }
+  typescriptTransformRegistered = true;
+  const transformTypes = stripTypeScriptTypes as unknown as (
+    code: string,
+    options: { mode: 'transform' },
+  ) => string;
+  registerHooks({
+    load(url, context, nextLoad) {
+      if (!url.endsWith('.ts')) {
+        return nextLoad(url, context);
+      }
+      const source = readFileSync(new URL(url), 'utf8');
+      return {
+        format: 'module',
+        source: transformTypes(source, { mode: 'transform' }),
+        shortCircuit: true,
+      };
+    },
+  });
+}
 
 const USAGE = `Usage: nightops <command>
 
@@ -190,6 +228,22 @@ export async function runShiftCommand(
     redact: createRedactor(secretValues(config)),
     clock,
   });
+  const moduleMode = workflowFor !== undefined;
+  let crew: Crew | undefined;
+  let crewModule: typeof import('./conductor/crew.ts') | undefined;
+  const requireCrewModule = (): typeof import('./conductor/crew.ts') => {
+    if (crewModule === undefined) {
+      throw new Error('production crew module is not initialized');
+    }
+    return crewModule;
+  };
+  const requireCrew = (): Crew => {
+    if (crew === undefined) {
+      throw new Error('production crew is not initialized');
+    }
+    return crew;
+  };
+
   const attemptDeps = {
     db,
     ledger,
@@ -198,14 +252,10 @@ export async function runShiftCommand(
       join(stateDir, 'tasks', taskId, String(attemptN)),
     workflowFor:
       workflowFor ??
-      ((): never => {
-        throw new Error('no workflow module configured');
-      }),
+      ((task: TaskRow): WorkflowBundle => requireCrew().repairWorkflowFor(task)),
     runtimeFactory: () => createOmegaApp(config.nightModel).runtime,
     leaseOwner: processId,
   };
-  const runNext =
-    workflowFor === undefined ? (): boolean => false : () => runNextTask(attemptDeps);
 
   let stopRequested = false;
   const onSignal = (): void => {
@@ -225,11 +275,71 @@ export async function runShiftCommand(
   });
 
   const externalShouldStop = options.shouldStop ?? (() => false);
-  const placeholderScan = (): void => {
-    ledger.write({ agent: 'Conductor', event: 'scan.placeholder', level: 'info' });
+  const scan = async (): Promise<void> => {
+    if (moduleMode) {
+      return;
+    }
+    const active = requireCrew();
+    const bundle = active.scanWorkflowFor(shiftId);
+    const scanAttemptId = 'scan';
+    const onEvent = composeHandlers(
+      createCheckpointHandler({
+        dir: join(stateDir, 'scan', shiftId),
+        db,
+        ledger,
+        attemptId: scanAttemptId,
+      }),
+      createStepMirror({
+        db,
+        ledger,
+        attemptId: scanAttemptId,
+        agentForNode: bundle.agentForNode ?? (() => 'Scout'),
+      }),
+    );
+    const runner = createWorkflowRunner({
+      runtime: createOmegaApp(config.nightModel).runtime,
+      agents: bundle.agents,
+      tools: bundle.tools,
+      onEvent,
+    });
+    const result = await runner.run(bundle.workflow, { input: bundle.input });
+    if (result.status !== 'succeeded') {
+      throw new Error(`scan workflow ${result.status}`);
+    }
+  };
+
+  const runNext = async (): Promise<boolean> => {
+    if (moduleMode) {
+      return workflowFor === undefined ? false : runNextTask(attemptDeps);
+    }
+    const active = requireCrew();
+    const task = tasks.nextQueued(db);
+    if (!task) {
+      return false;
+    }
+    const findings = requireCrewModule().loadFindingsForTask(db, task);
+    const bundle = active.repairWorkflowFor(task, findings);
+    const result = await runAttempt({
+      ...attemptDeps,
+      task,
+      workflowFor: () => bundle,
+    });
+    return result.status !== 'skipped';
   };
 
   try {
+    if (!moduleMode) {
+      ensureTypescriptTransform();
+      crewModule = await import('./conductor/crew.ts');
+      crew = crewModule.createCrew({
+        config,
+        stateDir,
+        db,
+        ledger,
+        clock,
+        redact: createRedactor(secretValues(config)),
+      });
+    }
     await recover({ ...attemptDeps, previousLock });
     const summary = await runShift({
       config,
@@ -238,7 +348,7 @@ export async function runShiftCommand(
       clock,
       sleep,
       shouldStop: () => stopRequested || externalShouldStop(),
-      scan: placeholderScan,
+      scan,
       runNextTask: runNext,
       shiftId,
       processId,
