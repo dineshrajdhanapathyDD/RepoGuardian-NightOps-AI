@@ -1,40 +1,37 @@
-# RepoGuardian NightOps AI
+﻿# RepoGuardian NightOps AI
 
-RepoGuardian NightOps AI runs overnight. It reads SonarQube Cloud findings on a target repository, has Tirion fix one finding group per task, checks the result locally, waits for SonarQube to analyze the pull request, and opens a pull request. It never merges. A person reviews and merges.
+RepoGuardian NightOps AI runs unattended. It reads SonarQube Cloud findings on a target repository, repairs them with Tirion inside Omega workflows, checks each result locally, waits for SonarQube to analyze the exact commit, and opens a draft pull request. It never merges. A person reviews and merges.
 
 Target repository in the evidence: `dineshrajdhanapathyDD/async` (SonarQube project `dineshrajdhanapathyDD_async`).
 
-## What a shift does
+## What the agents do
 
-1. Scan: fetch open SonarQube issues for the target, keep only the rules and paths the prefilter allows, and skip files that already have an open NightOps pull request.
-2. Enqueue: store one task per finding group in the local SQLite state. Each task has a durable checkpoint.
-3. Repair: create a git worktree from the base commit, let Tirion edit the code, and run the project's install and test commands with a sanitized environment.
-4. Verify locally: refuse changes outside the allowed scope, larger diffs than the limit, or new test failures.
-5. Publish: push a `nightops/...` branch and open a pull request. Publishing never force-pushes. If a remote branch exists with a different tree, the task stops with `BranchAlreadyPublishedError`.
-6. Gate: wait for the SonarQube quality gate on the exact head commit and record the result.
-7. Report: write a morning report and an append-only JSONL run log.
+One conductor starts each shift. It runs a scan, then hands each finding group to a repair task. Every step writes a checkpoint and a log event.
 
-## Safety rules
-
-- Pull requests are created as drafts or left for a person to review. The agent does not merge.
-- No force-push, no branch deletion, no direct commits to `main`.
-- Secrets come from `.env`, which is git-ignored, and are never written to logs. Tokens are redacted.
-- Install and test commands run with an allow-list of environment variables that contains no tokens.
-- Tirion is the only code-editing tool. NightOps runs the tests itself; Tirion is told not to run npm, npx, or test runners.
-- At most one NightOps pull request per file, so pull requests do not overlap.
-
-## Architecture
-
-| Part | Location | Role |
+| Agent | Role | Tools and models |
 | --- | --- | --- |
-| Conductor | `src/conductor/` | Shift loop, task dispatch, leases, crash recovery |
-| Omega workflows | `src/omega/` | Scan-triage, repair, and guardian workflows with durable checkpoints |
-| Tools | `src/tools/` | GitHub, SonarQube, git, prefilter, Tirion runner, test runner |
-| Guards | `src/guards/` | Branch policy, scope limits, redaction, glob matching |
-| Store | `src/store/` | SQLite schema, repositories, effect log |
-| Report and verify | `src/report/`, `src/verify-run/` | Morning report and run-log verification |
+| Conductor | Runs the shift loop, takes task leases, writes heartbeats, recovers after a crash | Node.js, SQLite state |
+| Scout | Reads SonarQube issues, applies the prefilter, enqueues tasks, prepares the git worktree, runs baseline tests | SonarQube Cloud API, git, the project's test command |
+| Triage | Ranks candidate findings by risk and priority | Amazon Nova Pro on Amazon Bedrock (`NIGHT_MODEL`) |
+| Fixer | Edits code to fix one finding group | Tirion |
+| Guardian | Runs local verification (tests, scope, diff limits). Then decides publish, retry, or abandon | Local rules, plus Amazon Nova Pro on Amazon Bedrock |
+| Publisher | Pushes the branch, opens the draft pull request, waits for the SonarQube gate on the head commit, posts the gate comment | GitHub REST and GraphQL, SonarQube Cloud API |
 
-The agent models run on Amazon Bedrock. The Omega triage and guardian agents use `NIGHT_MODEL`. Tirion uses its own configured profile.
+Hand-offs go through the SQLite store. Each agent reads the previous step's output from its checkpoint and does not share memory with other agents.
+
+Safety rules:
+- Pull requests are drafts. The agents never merge.
+- No force-push, no branch deletion, no direct commits to `main`.
+- At most one NightOps pull request per file, so pull requests do not overlap.
+- Secrets come from `.env`, which is git-ignored. Tokens are redacted from logs.
+- Install and test commands run with an allow-list of environment variables that contains no tokens.
+
+## AI tools used
+
+- **Tirion** (code editing): builds and modifies the code, and performs the repairs on the target repository. The Tirion session log is in `docs/tirion-evidence.md`.
+- **Omega** by Future AGI (agent workflows): durable workflows with checkpoints and resume.
+- **Amazon Bedrock, Amazon Nova Pro** (`us.amazon.nova-pro-v1:0`): the Triage and Guardian agents.
+- **Kiro** (specification-driven development): wrote the requirements, design, and task plan in `.kiro/specs/`.
 
 ## Setup
 
@@ -44,11 +41,11 @@ The agent models run on Amazon Bedrock. The Omega triage and guardian agents use
    ```bash
    npm ci
    ```
-4. Copy the template and fill in the values:
+4. Create the environment file:
    ```bash
    cp .env.example .env
    ```
-   Required values: `TARGET_REPO`, `GITHUB_TOKEN`, `SONAR_HOST`, `SONAR_TOKEN`, `SONAR_ORG`, `SONAR_PROJECT_KEY`, `NIGHT_MODEL`, `TIRION_BIN`, and `TEST_CMD`. Set `INSTALL_CMD` and `AWS_REGION` if your target needs them. Other keys have defaults in `.env.example`.
+   Fill in `TARGET_REPO`, `GITHUB_TOKEN`, `SONAR_HOST`, `SONAR_TOKEN`, `SONAR_ORG`, `SONAR_PROJECT_KEY`, `NIGHT_MODEL`, `TIRION_BIN`, and `TEST_CMD`. Set `INSTALL_CMD` if the target needs it. `SCAN_DIRECTORIES` limits the scan to folders such as `test,lib`. `NIGHT_MARK_READY` defaults to `false`, which keeps pull requests as drafts.
 5. Check the setup:
    ```bash
    node --disable-warning=ExperimentalWarning src/cli.ts doctor
@@ -62,7 +59,7 @@ One shift:
 node --disable-warning=ExperimentalWarning src/cli.ts shift
 ```
 
-Overnight, with a watchdog that restarts the shift when it exits with an error and logs each restart:
+Overnight, with a watchdog that restarts a crashed shift and logs each attempt:
 
 ```powershell
 powershell -File scripts/run-night.ps1 -Hours 7 -Tag night-run
@@ -75,22 +72,34 @@ node --disable-warning=ExperimentalWarning src/cli.ts report [shiftId]
 node --disable-warning=ExperimentalWarning src/cli.ts verify-run [shiftId]
 ```
 
-Remove tokens and private paths from run logs before committing them:
+Before committing run logs, remove private paths and tokens:
 
 ```powershell
 powershell -File scripts/sanitize-runs.ps1 -WhatIf
 powershell -File scripts/sanitize-runs.ps1
 ```
 
-## Plug-pull test
+## Plug-pull test and crash recovery
 
-The shift survives an abrupt stop. Recovery runs at the next start and resumes or requeues every task whose process is gone. To rehearse:
+The shift survives an abrupt stop. At the next start, recovery resumes each task whose process died, or requeues it if no checkpoint exists. A task that resumes continues from its last completed node, so a publish that already happened is not repeated.
+
+The 22 December shift contains a real example. Process 17588 died while a task was in its publish step. Recovery resumed the task at `publish` and completed with `resumed: 1`. The log is `runs/sh_20261222_2120.jsonl`.
+
+To rehearse a stop at a chosen stage:
 
 ```powershell
 powershell -File scripts/pull-the-plug.ps1 -At publish
 ```
 
-The `-At` stage can be `fix`, `publish`, `await_sonar`, `mark_ready`, or `prepare`. A written drill record with results does not exist yet; it is a remaining item.
+The `-At` stage can be `fix`, `publish`, `await_sonar`, `mark_ready`, or `prepare`.
+
+## Run evidence and limitations
+
+- Shift `sh_20261223_0421` ran from 09:51 to 17:04 IST, which is 7 hours 13 minutes of wall-clock time. It completed 15 scans and 10 repairs: 9 reached draft pull requests, and 1 failed.
+- The laptop went to sleep at 14:30 IST and woke at 17:04 IST. During that time the shift made no progress. This gap is about 2 hours 35 minutes. The cause was the Windows power plan, which put the laptop to sleep on battery after 10 minutes of idle time. Sleep is now disabled on both battery and AC power.
+- A second gap of about 11 minutes came from a manual stop by the operator at 10:26 IST, before recovery resumed the shift at 10:37 IST. The morning report labels this as a crash. It was not one.
+- Estimated awake execution time for this shift is about 4.5 hours.
+- **The six-hour unattended-run requirement is not met by this log.** No other shift in the repository meets it.
 
 ## Checks
 
@@ -102,13 +111,20 @@ npm run test:coverage
 npm run test:crash
 ```
 
+Unit tests: 592 pass. SonarQube Cloud reports 84.6% coverage on new code for main at commit 371b816.
+
+## Quality
+
+SonarQube Cloud analyzes this project on every push and pull request. The quality gate passes on `main` at commit `371b816`. The project key is `dineshrajdhanapathyDD_RepoGuardian-NightOps-AI`.
+
 ## Evidence
 
 - `docs/e2e-repair-evidence.md`: the first real repair, with its pull request and gate result.
 - `docs/verified-apis.md`: the GitHub and SonarQube endpoints this code calls, checked against live responses.
 - `docs/tirion-evidence.md`: Tirion session records.
 - `docs/final-readiness-audit.md`: the readiness audit. Its verdict predates later fixes.
+- `runs/`: shift logs and morning reports, sanitized.
 
 ## Attribution
 
-Built with Kiro (specs and steering), Tirion (code edits), and Omega by Future AGI (durable workflows). SonarQube Cloud provides the quality gate.
+Built with Kiro (specification and development assistance), Tirion (code editing), and Omega by Future AGI (durable agent workflows). SonarQube Cloud provides the quality gate. Amazon Bedrock provides the Nova Pro models for the Triage and Guardian agents.
