@@ -32,6 +32,54 @@ The agents work on a repository you choose. Two forms are used:
 
 The SonarQube project key for that repository goes in `SONAR_PROJECT_KEY`. For the evidence in this repository it is `dineshrajdhanapathyDD_async`.
 
+## Architecture diagram
+
+```mermaid
+flowchart TB
+  subgraph EXT["External services"]
+    SQ[("SonarQube Cloud")]
+    GH[("GitHub")]
+    BR[("Amazon Bedrock: Nova Pro")]
+    TI[["Tirion: Amazon Ergo"]]
+  end
+
+  subgraph NO["NightOps, runs on your machine"]
+    WD["Watchdog: run-night.ps1"]
+    CO["Conductor: shift loop, leases, heartbeats, recovery"]
+    SC["Scout: scan, prefilter, enqueue, worktree, local tests"]
+    TR["Triage: rank findings by risk"]
+    FX["Fixer: runs Tirion in a worktree"]
+    GU["Guardian: publish, retry, or abandon"]
+    PU["Publisher: push branch, draft PR, wait for gate"]
+    DB[("SQLite store: tasks, attempts, findings, effects")]
+    LG["runs/*.jsonl: timestamped run log"]
+  end
+
+  OUT["Outputs: draft PRs, morning report, static page"]
+
+  WD --> CO
+  CO -->|"next queued task"| DB
+  CO --> SC
+  SC -->|"open issues"| SQ
+  SC --> TR
+  TR -->|"model call"| BR
+  TR --> DB
+  CO --> FX
+  FX -->|"edits code"| TI
+  FX --> GU
+  GU -->|"model call"| BR
+  GU --> PU
+  PU -->|"push branch, open draft PR"| GH
+  PU -->|"read gate on head commit"| SQ
+  PU --> DB
+  CO --> LG
+  SC --> LG
+  PU --> LG
+  DB --> OUT
+```
+
+Pull requests are drafts. Nothing in this system merges. The detailed design is in [docs/architecture.md](docs/architecture.md).
+
 ## What the agents do
 
 One conductor runs each shift. It scans, then repairs one finding group per task. Every step writes a checkpoint and a timestamped log event.
