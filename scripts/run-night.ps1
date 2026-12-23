@@ -45,6 +45,7 @@ while ($true) {
         -NoNewWindow -PassThru `
         -RedirectStandardOutput $out -RedirectStandardError $err
     $p.WaitForExit()
+    $p.Refresh()
     $exit = $p.ExitCode
     $line = @{
         ts       = (Get-Date).ToUniversalTime().ToString('o')

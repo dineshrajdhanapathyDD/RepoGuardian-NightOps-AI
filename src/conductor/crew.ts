@@ -240,7 +240,13 @@ export function createCrew(deps: CrewDeps): Crew {
         onlyRules: deps.config.prefilterOnlyRules,
       },
       findingsLimit: deps.findingsLimit ?? defaultFindingsLimit(deps.config),
-      listIssues: (options) => sonar.listIssues(options),
+      listIssues: (options) => {
+        const directories = deps.config.scanDirectories ?? [];
+        return sonar.listIssues({
+          ...options,
+          ...(directories.length > 0 ? { directories } : {}),
+        });
+      },
       db: deps.db,
       ledger: deps.ledger,
       repo,

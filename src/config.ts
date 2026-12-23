@@ -40,6 +40,7 @@ const shiftEnvSchema = z.object({
   INSTALL_CMD: stringWithDefault('npm ci'),
   PREFILTER_ONLY_RULES: stringWithDefault(''),
   PREFILTER_DENIED_RULES: stringWithDefault(''),
+  SCAN_DIRECTORIES: stringWithDefault(''),
   SHIFT_DURATION_HOURS: numberWithDefault(7),
   SCAN_INTERVAL_MIN: numberWithDefault(15),
   MAX_TASKS_PER_SHIFT: numberWithDefault(40),
@@ -76,6 +77,8 @@ export interface ShiftConfig {
   installCmd: string;
   prefilterOnlyRules: string[];
   prefilterDeniedRules: string[];
+  /** Sonar directories to scan, e.g. test,lib. Empty scans the whole project. */
+  scanDirectories?: string[];
   shiftDurationHours: number;
   scanIntervalMin: number;
   maxTasksPerShift: number;
@@ -163,6 +166,7 @@ function toShiftConfig(env: ShiftEnv): ShiftConfig {
     installCmd: env.INSTALL_CMD,
     prefilterOnlyRules: splitRuleList(env.PREFILTER_ONLY_RULES),
     prefilterDeniedRules: splitRuleList(env.PREFILTER_DENIED_RULES),
+    scanDirectories: splitRuleList(env.SCAN_DIRECTORIES),
     shiftDurationHours: env.SHIFT_DURATION_HOURS,
     scanIntervalMin: env.SCAN_INTERVAL_MIN,
     maxTasksPerShift: env.MAX_TASKS_PER_SHIFT,
