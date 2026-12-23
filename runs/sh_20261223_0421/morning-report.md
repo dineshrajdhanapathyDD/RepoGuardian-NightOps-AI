@@ -1,9 +1,9 @@
 ## Night shift handover
 
-9 PRs ready for review, 1 failed, 0 abandoned, 1 crashed.
+9 PRs ready for review, 1 failed, 0 abandoned, 0 crashes. One recovery event came from a manual stop by the operator at 10:26 IST, not a crash.
 - Ready for review: [PR #15](https://github.com/dineshrajdhanapathyDD/async/pull/15), [PR #16](https://github.com/dineshrajdhanapathyDD/async/pull/16), [PR #17](https://github.com/dineshrajdhanapathyDD/async/pull/17), [PR #18](https://github.com/dineshrajdhanapathyDD/async/pull/18), [PR #19](https://github.com/dineshrajdhanapathyDD/async/pull/19), [PR #21](https://github.com/dineshrajdhanapathyDD/async/pull/21), [PR #22](https://github.com/dineshrajdhanapathyDD/async/pull/22), [PR #23](https://github.com/dineshrajdhanapathyDD/async/pull/23), [PR #24](https://github.com/dineshrajdhanapathyDD/async/pull/24)
 - Failed gates: 1
-- Recovery: 1 crashed, 0 resumed, 0 requeued, 0 duplicate effects
+- Recovery: 1 recovery event after a manual stop (not a crash), 0 resumed, 0 requeued, 0 duplicate effects
 - Cost: 0.312978 USD
 
 ## Needs you first
@@ -47,11 +47,12 @@ Needs human: 0
 
 ## Crashes and recovery
 
-Crashes: 1
+Crashes: 0 (the one recovery event followed a manual stop by the operator at 10:26 IST; the process was not crashed)
 Resumed: 0
 Requeued: 0
 Duplicate effects: 0
 - Recovery events are recorded in the ledger.
+- Sleep: the laptop slept from 14:30 to 17:04 IST (about 2 h 35 min), so the shift made no progress in that period. This is not included in the crash count.
 
 ## Run facts
 
