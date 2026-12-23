@@ -1,4 +1,4 @@
-﻿# RepoGuardian NightOps AI
+# RepoGuardian NightOps AI
 
 RepoGuardian NightOps AI runs unattended. It reads SonarQube Cloud findings on a target repository, repairs them with Tirion inside Omega workflows, checks each result locally, waits for SonarQube to analyze the exact commit, and opens a draft pull request. It never merges. A person reviews and merges.
 
@@ -29,6 +29,7 @@ Safety rules:
 ## AI tools used
 
 - **Tirion** (code editing): builds and modifies the code, and performs the repairs on the target repository. The Tirion session log is in `docs/tirion-evidence.md`.
+  - **Amazon Ergo** (`us.amazon.ergo-1.0` on Amazon Bedrock): the model Tirion used to build this project. Amazon Nova Pro failed on the build tasks, so Ergo completed them.
 - **Omega** by Future AGI (agent workflows): durable workflows with checkpoints and resume.
 - **Amazon Bedrock, Amazon Nova Pro** (`us.amazon.nova-pro-v1:0`): the Triage and Guardian agents.
 - **Kiro** (specification-driven development): wrote the requirements, design, and task plan in `.kiro/specs/`.
