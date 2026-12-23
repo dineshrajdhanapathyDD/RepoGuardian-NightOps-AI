@@ -37,6 +37,10 @@ const shiftEnvSchema = z.object({
   TIRION_VORTEX_ORGANIZATION: optionalString(),
   TIRION_VORTEX_PROJECT: optionalString(),
   TEST_CMD: stringWithDefault('npm test'),
+  INSTALL_CMD: stringWithDefault('npm ci'),
+  PREFILTER_ONLY_RULES: stringWithDefault(''),
+  PREFILTER_DENIED_RULES: stringWithDefault(''),
+  SCAN_DIRECTORIES: stringWithDefault(''),
   SHIFT_DURATION_HOURS: numberWithDefault(7),
   SCAN_INTERVAL_MIN: numberWithDefault(15),
   MAX_TASKS_PER_SHIFT: numberWithDefault(40),
@@ -70,6 +74,11 @@ export interface ShiftConfig {
   tirionVortexOrganization?: string;
   tirionVortexProject?: string;
   testCmd: string;
+  installCmd: string;
+  prefilterOnlyRules: string[];
+  prefilterDeniedRules: string[];
+  /** Sonar directories to scan, e.g. test,lib. Empty scans the whole project. */
+  scanDirectories?: string[];
   shiftDurationHours: number;
   scanIntervalMin: number;
   maxTasksPerShift: number;
@@ -107,6 +116,13 @@ export class ConfigError extends Error {
     this.name = 'ConfigError';
     this.variables = sorted;
   }
+}
+
+function splitRuleList(value: string): string[] {
+  return value
+    .split(',')
+    .map((rule) => rule.trim())
+    .filter((rule) => rule.length > 0);
 }
 
 function toConfigError(issues: readonly { path: readonly PropertyKey[] }[]): ConfigError {
@@ -147,6 +163,10 @@ function toShiftConfig(env: ShiftEnv): ShiftConfig {
     tirionVortexOrganization: env.TIRION_VORTEX_ORGANIZATION,
     tirionVortexProject: env.TIRION_VORTEX_PROJECT,
     testCmd: env.TEST_CMD,
+    installCmd: env.INSTALL_CMD,
+    prefilterOnlyRules: splitRuleList(env.PREFILTER_ONLY_RULES),
+    prefilterDeniedRules: splitRuleList(env.PREFILTER_DENIED_RULES),
+    scanDirectories: splitRuleList(env.SCAN_DIRECTORIES),
     shiftDurationHours: env.SHIFT_DURATION_HOURS,
     scanIntervalMin: env.SCAN_INTERVAL_MIN,
     maxTasksPerShift: env.MAX_TASKS_PER_SHIFT,

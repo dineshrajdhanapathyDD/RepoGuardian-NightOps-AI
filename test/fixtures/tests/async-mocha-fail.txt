@@ -1,0 +1,41 @@
+npm notice run async@3.2.6 npx
+npm notice run mocha test/zz-nightops-fixture-failing.js
+
+
+  nightops fixture
+    ΓêÜ passes
+    1) fails on purpose
+    2) also fails on purpose
+
+
+  1 passing (29ms)
+  2 failing
+
+  1) nightops fixture
+       fails on purpose:
+
+      AssertionError [ERR_ASSERTION] [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 2
+
+      + expected - actual
+
+      -1
+      +2
+      
+      at Context.<anonymous> (C:/Users/USER/AppData/Local/Temp/oss/async/test/zz-nightops-fixture-failing.js:4:47)
+      at processImmediate (node:internal/timers:484:21)
+
+  2) nightops fixture
+       also fails on purpose:
+     Error: boom
+      at Context.<anonymous> (C:/Users/USER/AppData/Local/Temp/oss/async/test/zz-nightops-fixture-failing.js:5:51)
+      at processImmediate (node:internal/timers:484:21)
+
+
+
+npm notice
+npm notice New patch version of npm available! 12.2.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

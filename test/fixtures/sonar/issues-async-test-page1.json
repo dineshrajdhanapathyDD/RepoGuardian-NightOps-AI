@@ -1,0 +1,324 @@
+{
+    "total":  129,
+    "p":  1,
+    "ps":  5,
+    "paging":  {
+                   "pageIndex":  1,
+                   "pageSize":  5,
+                   "total":  129
+               },
+    "effortTotal":  739,
+    "debtTotal":  739,
+    "issues":  [
+                   {
+                       "key":  "AaKdDMj_vdg4iIux-P9n",
+                       "rule":  "javascript:S9383",
+                       "severity":  "MAJOR",
+                       "component":  "dineshrajdhanapathyDD_async:test/autoInject.js",
+                       "project":  "dineshrajdhanapathyDD_async",
+                       "line":  238,
+                       "hash":  "249b1a98ef6b3aeab8e0f828c7eeae8e",
+                       "textRange":  {
+                                         "startLine":  238,
+                                         "endLine":  258,
+                                         "startOffset":  8,
+                                         "endOffset":  11
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "author":  "redacted@example.invalid",
+                       "tags":  [
+                                    "async",
+                                    "es2017",
+                                    "promise",
+                                    "type-dependent"
+                                ],
+                       "creationDate":  "2022-01-10T00:13:20+0000",
+                       "updateDate":  "2026-12-22T09:18:58+0000",
+                       "type":  "BUG",
+                       "organization":  "dineshrajdhanapathydd",
+                       "codeVariants":  [
+
+                                        ],
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "async",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "79e1aee9-c639-416d-b713-3311735aca47",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaKdDMl0vdg4iIux-P_L",
+                       "rule":  "javascript:S9383",
+                       "severity":  "MAJOR",
+                       "component":  "dineshrajdhanapathyDD_async:test/auto.js",
+                       "project":  "dineshrajdhanapathyDD_async",
+                       "line":  65,
+                       "hash":  "602be9f65dcfa29a4226616299dc550d",
+                       "textRange":  {
+                                         "startLine":  65,
+                                         "endLine":  77,
+                                         "startOffset":  8,
+                                         "endOffset":  11
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "author":  "redacted@example.invalid",
+                       "tags":  [
+                                    "async",
+                                    "es2017",
+                                    "promise",
+                                    "type-dependent"
+                                ],
+                       "creationDate":  "2021-12-02T18:30:07+0000",
+                       "updateDate":  "2026-12-22T09:18:58+0000",
+                       "type":  "BUG",
+                       "organization":  "dineshrajdhanapathydd",
+                       "codeVariants":  [
+
+                                        ],
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "async",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "79e1aee9-c639-416d-b713-3311735aca47",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaKdDMl0vdg4iIux-P_i",
+                       "rule":  "javascript:S9383",
+                       "severity":  "MAJOR",
+                       "component":  "dineshrajdhanapathyDD_async:test/auto.js",
+                       "project":  "dineshrajdhanapathyDD_async",
+                       "line":  455,
+                       "hash":  "602be9f65dcfa29a4226616299dc550d",
+                       "textRange":  {
+                                         "startLine":  455,
+                                         "endLine":  470,
+                                         "startOffset":  8,
+                                         "endOffset":  11
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "author":  "redacted@example.invalid",
+                       "tags":  [
+                                    "async",
+                                    "es2017",
+                                    "promise",
+                                    "type-dependent"
+                                ],
+                       "creationDate":  "2021-12-02T18:30:07+0000",
+                       "updateDate":  "2026-12-22T09:18:58+0000",
+                       "type":  "BUG",
+                       "organization":  "dineshrajdhanapathydd",
+                       "codeVariants":  [
+
+                                        ],
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "async",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "79e1aee9-c639-416d-b713-3311735aca47",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaKdDMl0vdg4iIux-P_j",
+                       "rule":  "javascript:S9383",
+                       "severity":  "MAJOR",
+                       "component":  "dineshrajdhanapathyDD_async:test/auto.js",
+                       "project":  "dineshrajdhanapathyDD_async",
+                       "line":  474,
+                       "hash":  "602be9f65dcfa29a4226616299dc550d",
+                       "textRange":  {
+                                         "startLine":  474,
+                                         "endLine":  489,
+                                         "startOffset":  8,
+                                         "endOffset":  11
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "author":  "redacted@example.invalid",
+                       "tags":  [
+                                    "async",
+                                    "es2017",
+                                    "promise",
+                                    "type-dependent"
+                                ],
+                       "creationDate":  "2021-12-02T18:30:07+0000",
+                       "updateDate":  "2026-12-22T09:18:58+0000",
+                       "type":  "BUG",
+                       "organization":  "dineshrajdhanapathydd",
+                       "codeVariants":  [
+
+                                        ],
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "async",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "79e1aee9-c639-416d-b713-3311735aca47",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaKdDMlqvdg4iIux-P-r",
+                       "rule":  "javascript:S9383",
+                       "severity":  "MAJOR",
+                       "component":  "dineshrajdhanapathyDD_async:test/mapValues.js",
+                       "project":  "dineshrajdhanapathyDD_async",
+                       "line":  67,
+                       "hash":  "499c50ce69405450b126a469ed946acd",
+                       "textRange":  {
+                                         "startLine":  67,
+                                         "endLine":  72,
+                                         "startOffset":  12,
+                                         "endOffset":  14
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "author":  "redacted@example.invalid",
+                       "tags":  [
+                                    "async",
+                                    "es2017",
+                                    "promise",
+                                    "type-dependent"
+                                ],
+                       "creationDate":  "2021-10-28T03:14:00+0000",
+                       "updateDate":  "2026-12-22T09:18:58+0000",
+                       "type":  "BUG",
+                       "organization":  "dineshrajdhanapathydd",
+                       "codeVariants":  [
+
+                                        ],
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "async",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "79e1aee9-c639-416d-b713-3311735aca47",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   }
+               ],
+    "components":  [
+                       {
+                           "organization":  "dineshrajdhanapathydd",
+                           "key":  "dineshrajdhanapathyDD_async:test/mapValues.js",
+                           "uuid":  "AaKdDMUmvdg4iIux-P5i",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "mapValues.js",
+                           "longName":  "test/mapValues.js",
+                           "path":  "test/mapValues.js"
+                       },
+                       {
+                           "organization":  "dineshrajdhanapathydd",
+                           "key":  "dineshrajdhanapathyDD_async:test/autoInject.js",
+                           "uuid":  "AaKdDMUmvdg4iIux-P5G",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "autoInject.js",
+                           "longName":  "test/autoInject.js",
+                           "path":  "test/autoInject.js"
+                       },
+                       {
+                           "organization":  "dineshrajdhanapathydd",
+                           "key":  "dineshrajdhanapathyDD_async:test/auto.js",
+                           "uuid":  "AaKdDMUmvdg4iIux-P5s",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "auto.js",
+                           "longName":  "test/auto.js",
+                           "path":  "test/auto.js"
+                       },
+                       {
+                           "organization":  "dineshrajdhanapathydd",
+                           "key":  "dineshrajdhanapathyDD_async",
+                           "uuid":  "AaKdCsHoefOcOpzr12RP",
+                           "enabled":  true,
+                           "qualifier":  "TRK",
+                           "name":  "async",
+                           "longName":  "async"
+                       }
+                   ],
+    "organizations":  [
+                          {
+                              "key":  "dineshrajdhanapathydd",
+                              "name":  "Dineshraj Dhanapathy"
+                          }
+                      ],
+    "facets":  [
+
+               ]
+}

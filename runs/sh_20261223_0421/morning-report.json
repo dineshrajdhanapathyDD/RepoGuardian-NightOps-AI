@@ -1,0 +1,685 @@
+{
+  "shift": {
+    "id": "sh_20261223_0421",
+    "startedAt": "2026-12-23T04:21:03.663Z",
+    "endsAt": "2026-12-23T11:21:03.663Z",
+    "status": "completed",
+    "repo": "dineshrajdhanapathyDD/async",
+    "baseBranch": "main"
+  },
+  "counts": {
+    "findingsScanned": 12,
+    "findingsTriaged": 10,
+    "tasksQueued": 0,
+    "attempts": 10,
+    "repairsReady": 9,
+    "repairsFailed": 1,
+    "abandoned": 0,
+    "needsHuman": 0,
+    "gateTimeout": 0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "taskId": "task_29828dbed1c98a7a507fea5c",
+      "outcome": "succeeded",
+      "tirionSession": "sess_231d35048a86d56f",
+      "costUsd": 0.090725,
+      "startedAt": "2026-12-23T05:07:09.152Z",
+      "endedAt": "2026-12-23T05:10:39.689Z"
+    },
+    {
+      "attempt": 1,
+      "taskId": "task_ae26a45ecbb8d720ae83f382",
+      "outcome": "succeeded",
+      "tirionSession": "sess_b71fb414d7b3a6db",
+      "costUsd": 0.017806,
+      "startedAt": "2026-12-23T05:10:39.696Z",
+      "endedAt": "2026-12-23T05:12:56.304Z"
+    },
+    {
+      "attempt": 1,
+      "taskId": "task_984f9d9052d7d8c6e664cc33",
+      "outcome": "succeeded",
+      "tirionSession": "sess_81c88cd7b9ee78a9",
+      "costUsd": 0.024581,
+      "startedAt": "2026-12-23T05:12:56.311Z",
+      "endedAt": "2026-12-23T05:15:16.905Z"
+    },
+    {
+      "attempt": 1,
+      "taskId": "task_8ec17ba59e985ee4658583e9",
+      "outcome": "succeeded",
+      "tirionSession": "sess_da29641bd4c52584",
+      "costUsd": 0.034335,
+      "startedAt": "2026-12-23T05:15:16.912Z",
+      "endedAt": "2026-12-23T05:17:49.106Z"
+    },
+    {
+      "attempt": 1,
+      "taskId": "task_7b8f2e78481282d29df56e01",
+      "outcome": "succeeded",
+      "tirionSession": "sess_6e0ff01390adce73",
+      "costUsd": 0.019652,
+      "startedAt": "2026-12-23T05:17:49.114Z",
+      "endedAt": "2026-12-23T05:20:05.121Z"
+    },
+    {
+      "attempt": 1,
+      "taskId": "task_6603a0c82abf61c2e1d62b8a",
+      "outcome": "failed",
+      "tirionSession": "sess_2f94753d40fd6e4f",
+      "costUsd": 0.016255,
+      "startedAt": "2026-12-23T05:20:05.128Z",
+      "endedAt": "2026-12-23T05:27:19.035Z"
+    },
+    {
+      "attempt": 1,
+      "taskId": "task_616550b84796e329bc88472c",
+      "outcome": "succeeded",
+      "tirionSession": "sess_1a525462e554e68f",
+      "costUsd": 0.051923,
+      "startedAt": "2026-12-23T05:27:25.870Z",
+      "endedAt": "2026-12-23T05:30:38.248Z"
+    },
+    {
+      "attempt": 1,
+      "taskId": "task_f5820092c183c37d03c0cafc",
+      "outcome": "succeeded",
+      "tirionSession": "sess_73ec9081df272c49",
+      "costUsd": 0.024385,
+      "startedAt": "2026-12-23T05:30:38.277Z",
+      "endedAt": "2026-12-23T05:33:06.485Z"
+    },
+    {
+      "attempt": 1,
+      "taskId": "task_29f17a4270722fb1ec35463e",
+      "outcome": "succeeded",
+      "tirionSession": "sess_a5f9cf44b674ecf5",
+      "costUsd": 0.019758,
+      "startedAt": "2026-12-23T05:33:06.514Z",
+      "endedAt": "2026-12-23T05:35:37.737Z"
+    },
+    {
+      "attempt": 1,
+      "taskId": "task_650d7317d6a15ed701cbc2f7",
+      "outcome": "succeeded",
+      "tirionSession": "sess_76763a6f3bd0661a",
+      "costUsd": 0.013558,
+      "startedAt": "2026-12-23T05:35:37.788Z",
+      "endedAt": "2026-12-23T05:38:04.779Z"
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "task_29828dbed1c98a7a507fea5c",
+      "state": "ready_for_review",
+      "branch": null,
+      "prNumber": 15,
+      "headSha": "5adcd9e58661de47605b58914fca664fe715bb2c",
+      "rules": [
+        "javascript:S8786"
+      ],
+      "files": [
+        "lib/autoInject.js"
+      ],
+      "gate": {
+        "status": "OK",
+        "revision": "5adcd9e58661de47605b58914fca664fe715bb2c"
+      },
+      "prUrl": "https://github.com/dineshrajdhanapathyDD/async/pull/15"
+    },
+    {
+      "taskId": "task_ae26a45ecbb8d720ae83f382",
+      "state": "ready_for_review",
+      "branch": null,
+      "prNumber": 16,
+      "headSha": "b46e06bf47810d749d1676f587e354e837f93a1f",
+      "rules": [
+        "javascript:S2137"
+      ],
+      "files": [
+        "test/asyncify.js"
+      ],
+      "gate": {
+        "status": "OK",
+        "revision": "b46e06bf47810d749d1676f587e354e837f93a1f"
+      },
+      "prUrl": "https://github.com/dineshrajdhanapathyDD/async/pull/16"
+    },
+    {
+      "taskId": "task_984f9d9052d7d8c6e664cc33",
+      "state": "ready_for_review",
+      "branch": null,
+      "prNumber": 17,
+      "headSha": "9fba3160934b90b4867996b01b1456140f3aa542",
+      "rules": [
+        "javascript:S2189"
+      ],
+      "files": [
+        "lib/auto.js"
+      ],
+      "gate": {
+        "status": "OK",
+        "revision": "9fba3160934b90b4867996b01b1456140f3aa542"
+      },
+      "prUrl": "https://github.com/dineshrajdhanapathyDD/async/pull/17"
+    },
+    {
+      "taskId": "task_8ec17ba59e985ee4658583e9",
+      "state": "ready_for_review",
+      "branch": null,
+      "prNumber": 18,
+      "headSha": "ccde040eec61ad9939bbeba7f2f00eb7fb6bb447",
+      "rules": [
+        "javascript:S9383"
+      ],
+      "files": [
+        "test/groupBy.js"
+      ],
+      "gate": {
+        "status": "OK",
+        "revision": "ccde040eec61ad9939bbeba7f2f00eb7fb6bb447"
+      },
+      "prUrl": "https://github.com/dineshrajdhanapathyDD/async/pull/18"
+    },
+    {
+      "taskId": "task_7b8f2e78481282d29df56e01",
+      "state": "ready_for_review",
+      "branch": null,
+      "prNumber": 19,
+      "headSha": "58e75e90b311b4bf07181977243c92a372ea5ad1",
+      "rules": [
+        "javascript:S9383"
+      ],
+      "files": [
+        "test/reduce.js"
+      ],
+      "gate": {
+        "status": "OK",
+        "revision": "58e75e90b311b4bf07181977243c92a372ea5ad1"
+      },
+      "prUrl": "https://github.com/dineshrajdhanapathyDD/async/pull/19"
+    },
+    {
+      "taskId": "task_6603a0c82abf61c2e1d62b8a",
+      "state": "failed",
+      "branch": null,
+      "prNumber": 20,
+      "headSha": "6005cedf596c8f87ea1295134461dc0dba978ed3",
+      "rules": [
+        "javascript:S9383"
+      ],
+      "files": [
+        "test/retryable.js"
+      ],
+      "gate": {
+        "status": "OK",
+        "revision": "6005cedf596c8f87ea1295134461dc0dba978ed3"
+      },
+      "prUrl": "https://github.com/dineshrajdhanapathyDD/async/pull/20"
+    },
+    {
+      "taskId": "task_616550b84796e329bc88472c",
+      "state": "ready_for_review",
+      "branch": null,
+      "prNumber": 21,
+      "headSha": "1360a628aa3eb018958614bad9e2a2e3735b907f",
+      "rules": [
+        "javascript:S9383"
+      ],
+      "files": [
+        "test/timeout.js"
+      ],
+      "gate": {
+        "status": "OK",
+        "revision": "1360a628aa3eb018958614bad9e2a2e3735b907f"
+      },
+      "prUrl": "https://github.com/dineshrajdhanapathyDD/async/pull/21"
+    },
+    {
+      "taskId": "task_f5820092c183c37d03c0cafc",
+      "state": "ready_for_review",
+      "branch": null,
+      "prNumber": 22,
+      "headSha": "75de73c9602856d286d6d69a421f862acd1cf7c4",
+      "rules": [
+        "javascript:S9383"
+      ],
+      "files": [
+        "test/transform.js"
+      ],
+      "gate": {
+        "status": "OK",
+        "revision": "75de73c9602856d286d6d69a421f862acd1cf7c4"
+      },
+      "prUrl": "https://github.com/dineshrajdhanapathyDD/async/pull/22"
+    },
+    {
+      "taskId": "task_29f17a4270722fb1ec35463e",
+      "state": "ready_for_review",
+      "branch": null,
+      "prNumber": 23,
+      "headSha": "f6988099a37e5efe51a313ad2f8c5f35a326e636",
+      "rules": [
+        "javascript:S9383"
+      ],
+      "files": [
+        "test/until.js"
+      ],
+      "gate": {
+        "status": "OK",
+        "revision": "f6988099a37e5efe51a313ad2f8c5f35a326e636"
+      },
+      "prUrl": "https://github.com/dineshrajdhanapathyDD/async/pull/23"
+    },
+    {
+      "taskId": "task_650d7317d6a15ed701cbc2f7",
+      "state": "ready_for_review",
+      "branch": null,
+      "prNumber": 24,
+      "headSha": "61f3425de808cfd9187767ba6b6d53ff18463079",
+      "rules": [
+        "javascript:S7773"
+      ],
+      "files": [
+        "test/eachOf.js"
+      ],
+      "gate": {
+        "status": "OK",
+        "revision": "61f3425de808cfd9187767ba6b6d53ff18463079"
+      },
+      "prUrl": "https://github.com/dineshrajdhanapathyDD/async/pull/24"
+    }
+  ],
+  "recovery": {
+    "crashed": 1,
+    "resumed": 0,
+    "requeued": 0,
+    "duplicateEffects": 0
+  },
+  "heartbeat": {
+    "count": 237,
+    "firstEventAt": "2026-12-23T04:21:03.649Z",
+    "lastEventAt": "2026-12-23T11:34:30.300Z"
+  },
+  "durationSeconds": 25200,
+  "costTotalUsd": 0.312978,
+  "evidence": {
+    "ledgerFile": "D:\\github work\\nightshift\\runs\\sh_20261223_0421.jsonl"
+  },
+  "gateConditions": {
+    "task_29828dbed1c98a7a507fea5c": [
+      {
+        "metric": "new_reliability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "level": "OK",
+        "op": "GT",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "level": "OK",
+        "op": "LT",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ],
+    "task_ae26a45ecbb8d720ae83f382": [
+      {
+        "metric": "new_reliability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "level": "OK",
+        "op": "GT",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "level": "OK",
+        "op": "LT",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ],
+    "task_984f9d9052d7d8c6e664cc33": [
+      {
+        "metric": "new_reliability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "level": "OK",
+        "op": "GT",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "level": "OK",
+        "op": "LT",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ],
+    "task_8ec17ba59e985ee4658583e9": [
+      {
+        "metric": "new_reliability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "level": "OK",
+        "op": "GT",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "level": "OK",
+        "op": "LT",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ],
+    "task_7b8f2e78481282d29df56e01": [
+      {
+        "metric": "new_reliability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "level": "OK",
+        "op": "GT",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "level": "OK",
+        "op": "LT",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ],
+    "task_6603a0c82abf61c2e1d62b8a": [
+      {
+        "metric": "new_reliability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "level": "OK",
+        "op": "GT",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "level": "OK",
+        "op": "LT",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ],
+    "task_616550b84796e329bc88472c": [
+      {
+        "metric": "new_reliability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "level": "OK",
+        "op": "GT",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "level": "OK",
+        "op": "LT",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ],
+    "task_f5820092c183c37d03c0cafc": [
+      {
+        "metric": "new_reliability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "level": "OK",
+        "op": "GT",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "level": "OK",
+        "op": "LT",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ],
+    "task_29f17a4270722fb1ec35463e": [
+      {
+        "metric": "new_reliability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "level": "OK",
+        "op": "GT",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "level": "OK",
+        "op": "LT",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ],
+    "task_650d7317d6a15ed701cbc2f7": [
+      {
+        "metric": "new_reliability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "level": "OK",
+        "op": "GT",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "level": "OK",
+        "op": "GT",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "level": "OK",
+        "op": "LT",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ]
+  },
+  "taskErrors": {},
+  "narrativeVerified": true
+}

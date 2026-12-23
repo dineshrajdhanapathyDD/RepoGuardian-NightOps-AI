@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_42cf48e159aece34",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "turn_ids": [
+    "turn-1"
+  ],
+  "final_text": "Created:\n\n- `docs/tirion-evidence.md`\n- `docs/verified-apis.md`\n\nNo network commands, npm installs, or Git commits were run.",
+  "stop_reason": "end_turn",
+  "tools": {
+    "calls": 2,
+    "successes": 2,
+    "errors": 0,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "allow-and-record",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "pricing_status": [
+      {
+        "provider": "bedrock",
+        "provider_profile": "bedrock",
+        "model": "us.amazon.ergo-1.0",
+        "pricing": {
+          "origin": "models_dev_reference",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        },
+        "reference_input_usd_micros_per_mtok": 1100000,
+        "reference_output_usd_micros_per_mtok": 3300000,
+        "usd_origin": "local_estimate",
+        "accounting_available": true,
+        "pin_rate_config_path": [
+          "base_model_facts",
+          "bedrock:us.amazon.ergo-1.0"
+        ]
+      }
+    ],
+    "turn": {
+      "input_tokens": 27210,
+      "output_tokens": 5634,
+      "reasoning_output_tokens": null,
+      "cached_input_tokens": 16975,
+      "cache_write_input_tokens": 10227,
+      "estimated_usd_micros": 33219,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "models_dev_reference",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        }
+      ],
+      "applied_pricing": [
+        {
+          "provider": "amazon-bedrock",
+          "model": "us.amazon.ergo-1.0",
+          "metadata": {
+            "reference_source": {
+              "store": "disk_cache",
+              "url": "https://models.dev/api.json",
+              "captured_at": 1797920842
+            },
+            "provider_fetched_at": 1797920845,
+            "rates": {
+              "input": 1100000,
+              "output": 3300000,
+              "cache_read": 33000,
+              "cache_write": 1375000,
+              "cache_write_1h": null,
+              "context_overflow": []
+            },
+            "field_sources": {
+              "cache_read": "models_dev",
+              "cache_write": "models_dev",
+              "input": "models_dev",
+              "output": "models_dev"
+            },
+            "source_models": {
+              "provider": {
+                "provider": "bedrock",
+                "model": "us.amazon.ergo-1.0"
+              },
+              "models_dev": {
+                "provider": "amazon-bedrock",
+                "model": "us.amazon.ergo-1.0"
+              }
+            },
+            "legacy_replacement": false,
+            "adjustments": [],
+            "accounting_unavailable": false,
+            "estimate_only": false
+          }
+        }
+      ],
+      "priced_provider_calls": 2,
+      "provider_request_attempts": 2,
+      "provider_tool_items_raw": 2,
+      "provider_tool_calls_effective": 2,
+      "provider_requests": [
+        {
+          "process_scope_id": "95bef4a81c4104bec00ec5033c88a9b2",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "bedrock",
+          "provider_profile": "bedrock",
+          "requested_model": "us.amazon.ergo-1.0",
+          "wire_protocol": "bedrock_converse",
+          "requested_service_tier": "standard",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "locally_estimated",
+          "input_tokens": 10898,
+          "cached_input_tokens": 6081,
+          "cache_write_input_tokens": 4813,
+          "output_tokens": 5382,
+          "estimated_input_tokens": 5334,
+          "gate_input_tokens": 4523,
+          "raw_context_window_tokens": 1048576,
+          "effective_input_window_tokens": 984147,
+          "context_limit_source": "models.dev",
+          "context_limit_confidence": "medium",
+          "requested_output_tokens": 32000,
+          "estimated_context_utilization_millionths": 35604,
+          "actual_context_utilization_millionths": 15525,
+          "estimated_usd_micros": 24581,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 2
+        },
+        {
+          "process_scope_id": "95bef4a81c4104bec00ec5033c88a9b2",
+          "sequence": 2,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "bedrock",
+          "provider_profile": "bedrock",
+          "requested_model": "us.amazon.ergo-1.0",
+          "wire_protocol": "bedrock_converse",
+          "requested_service_tier": "standard",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "locally_estimated",
+          "input_tokens": 16312,
+          "cached_input_tokens": 10894,
+          "cache_write_input_tokens": 5414,
+          "output_tokens": 252,
+          "estimated_input_tokens": 18696,
+          "gate_input_tokens": 35378,
+          "raw_context_window_tokens": 1048576,
+          "effective_input_window_tokens": 984147,
+          "context_limit_source": "models.dev",
+          "context_limit_confidence": "medium",
+          "requested_output_tokens": 32000,
+          "estimated_context_utilization_millionths": 48347,
+          "actual_context_utilization_millionths": 15796,
+          "estimated_usd_micros": 8638,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ],
+      "provider_inference_ms": 17704
+    },
+    "session": {
+      "input_tokens": 27210,
+      "output_tokens": 5634,
+      "reasoning_output_tokens": null,
+      "cached_input_tokens": 16975,
+      "cache_write_input_tokens": 10227,
+      "estimated_usd_micros": 33219,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "models_dev_reference",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        }
+      ],
+      "applied_pricing": [
+        {
+          "provider": "amazon-bedrock",
+          "model": "us.amazon.ergo-1.0",
+          "metadata": {
+            "reference_source": {
+              "store": "disk_cache",
+              "url": "https://models.dev/api.json",
+              "captured_at": 1797920842
+            },
+            "provider_fetched_at": 1797920845,
+            "rates": {
+              "input": 1100000,
+              "output": 3300000,
+              "cache_read": 33000,
+              "cache_write": 1375000,
+              "cache_write_1h": null,
+              "context_overflow": []
+            },
+            "field_sources": {
+              "cache_read": "models_dev",
+              "cache_write": "models_dev",
+              "input": "models_dev",
+              "output": "models_dev"
+            },
+            "source_models": {
+              "provider": {
+                "provider": "bedrock",
+                "model": "us.amazon.ergo-1.0"
+              },
+              "models_dev": {
+                "provider": "amazon-bedrock",
+                "model": "us.amazon.ergo-1.0"
+              }
+            },
+            "legacy_replacement": false,
+            "adjustments": [],
+            "accounting_unavailable": false,
+            "estimate_only": false
+          }
+        }
+      ],
+      "priced_provider_calls": 2,
+      "provider_request_attempts": 2,
+      "provider_tool_items_raw": 2,
+      "provider_tool_calls_effective": 2,
+      "provider_requests": [
+        {
+          "process_scope_id": "95bef4a81c4104bec00ec5033c88a9b2",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "bedrock",
+          "provider_profile": "bedrock",
+          "requested_model": "us.amazon.ergo-1.0",
+          "wire_protocol": "bedrock_converse",
+          "requested_service_tier": "standard",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "locally_estimated",
+          "input_tokens": 10898,
+          "cached_input_tokens": 6081,
+          "cache_write_input_tokens": 4813,
+          "output_tokens": 5382,
+          "estimated_input_tokens": 5334,
+          "gate_input_tokens": 4523,
+          "raw_context_window_tokens": 1048576,
+          "effective_input_window_tokens": 984147,
+          "context_limit_source": "models.dev",
+          "context_limit_confidence": "medium",
+          "requested_output_tokens": 32000,
+          "estimated_context_utilization_millionths": 35604,
+          "actual_context_utilization_millionths": 15525,
+          "estimated_usd_micros": 24581,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 2
+        },
+        {
+          "process_scope_id": "95bef4a81c4104bec00ec5033c88a9b2",
+          "sequence": 2,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "bedrock",
+          "provider_profile": "bedrock",
+          "requested_model": "us.amazon.ergo-1.0",
+          "wire_protocol": "bedrock_converse",
+          "requested_service_tier": "standard",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "locally_estimated",
+          "input_tokens": 16312,
+          "cached_input_tokens": 10894,
+          "cache_write_input_tokens": 5414,
+          "output_tokens": 252,
+          "estimated_input_tokens": 18696,
+          "gate_input_tokens": 35378,
+          "raw_context_window_tokens": 1048576,
+          "effective_input_window_tokens": 984147,
+          "context_limit_source": "models.dev",
+          "context_limit_confidence": "medium",
+          "requested_output_tokens": 32000,
+          "estimated_context_utilization_millionths": 48347,
+          "actual_context_utilization_millionths": 15796,
+          "estimated_usd_micros": 8638,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ],
+      "provider_inference_ms": 17704
+    }
+  },
+  "provider": "bedrock",
+  "configured_model": "us.amazon.ergo-1.0",
+  "effective_model": "us.amazon.ergo-1.0",
+  "model_steps": 2,
+  "sandbox_degraded": false,
+  "approval_bypass": false,
+  "effective_restrictions": {
+    "max_model_requests": 40,
+    "no_memory_auto_save": true
+  }
+}

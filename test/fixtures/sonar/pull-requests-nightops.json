@@ -1,0 +1,38 @@
+{
+    "pullRequests":  [
+                         {
+                             "key":  "1",
+                             "title":  "PR-A: scaffold, config, store, Omega wrapper, recovery, SonarQube CI (M0 + M1)",
+                             "branch":  "feat/m0-scaffold",
+                             "base":  "main",
+                             "status":  {
+                                            "qualityGateStatus":  "OK",
+                                            "bugs":  0,
+                                            "vulnerabilities":  0,
+                                            "codeSmells":  0
+                                        },
+                             "analysisDate":  "2026-12-22T11:08:24+0000",
+                             "url":  "https://github.com/dineshrajdhanapathyDD/RepoGuardian-NightOps-AI/pull/1",
+                             "target":  "main",
+                             "commit":  {
+                                            "sha":  "badb0b0f7018c184750ebbd05ca83e6be3c03ba3",
+                                            "author":  {
+                                                           "name":  "Dineshraj Dhanapathy",
+                                                           "login":  "dineshrajdhanapathyDD-KuIev@github",
+                                                           "avatar":  "31916432b98114c9c6f5830af242a83e"
+                                                       },
+                                            "date":  "2026-12-22T11:07:44+0000",
+                                            "message":  "docs: record PR #1 Quality Gate results (ERROR at 2c1ed8e, OK at a47ca36)"
+                                        },
+                             "contributors":  [
+                                                  {
+                                                      "name":  "Dineshraj Dhanapathy",
+                                                      "login":  "dineshrajdhanapathyDD-KuIev@github",
+                                                      "avatar":  "31916432b98114c9c6f5830af242a83e"
+                                                  }
+                                              ],
+                             "pullRequestUuidV1":  "AaKdPyGrqgBbS30DbOqY",
+                             "pullRequestId":  "6550f98e-62d5-4668-9e36-877f01c3e78d"
+                         }
+                     ]
+}

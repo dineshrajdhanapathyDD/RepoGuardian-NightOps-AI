@@ -13,6 +13,20 @@ Every code task is built with Tirion (model: Bedrock us.amazon.ergo-1.0). Eviden
 | 1.4 | sess_fa9c791073fb0843 | 2026-12-22 | 60ff1d8 | PR #1 gate OK at a47ca36 | conductor, lock, heartbeat, CLI; Tirion stopped early on a bad vitest flag, work verified by hand |
 | 1.5 | sess_0f46f0e48f82e5d1 | 2026-12-22 | see git log | PR #1 gate OK at a47ca36 | recovery core and crash test; crash test failed once in 10 runs (not reproduced), harden in 5.4 |
 | gate-fix | sess_99dd4042014fe1e0 | 2026-12-22 | a47ca36 | OK at a47ca36 | S2871 comparator and cli.ts coverage; 111 tests, 91.16 percent |
+| 0.5 | sess_43afdf9d499348db | 2026-12-22 | 0d688a6 | PR #1 gate OK at a47ca36 | SonarQube CI workflow; project key case corrected by hand |
+| 2.1 | sess_b3a366b31ad19079 | 2026-12-22 | see git log | not yet analysed (feat/m2-offline, no PR yet) | git.ts; ran in parallel with 2.4, 3.2, 2.7 and reported incomplete because of cross-session churn; verified together |
+| 2.4 | sess_f509ae08264a6b0e | 2026-12-22 | see git log | not yet analysed (feat/m2-offline, no PR yet) | prefilter |
+| 3.2 | sess_5d8e9da155766a72 | 2026-12-22 | see git log | not yet analysed (feat/m2-offline, no PR yet) | guards |
+| 2.7 | sess_58ca442937756eb7 | 2026-12-22 | see git log | not yet analysed (feat/m2-offline, no PR yet) | tirion.ts |
+| S-4 | sess_ab4ce036718b3149 | 2026-12-22 | see git log | not yet analysed (feat/m2-core, no PR yet) | GitHub spike scripts; run by hand, real draft PR on the async fork, closed and cleaned up |
+| 2.2 + 3.3 | sess_e03b8cef27584778 | 2026-12-22 | see git log | not yet analysed (feat/m2-core, no PR yet) | github.ts and github-body.ts; Tirion session tools-github |
+| 2.3 + 3.4 | sess_cbb523af66bd573a | 2026-12-22 | see git log | not yet analysed (feat/m2-core, no PR yet) | sonar.ts and sonar-gate.ts; Tirion session tools-sonar |
+| 3.1 + 2.8 | sess_8c767a6786d093d9 | 2026-12-22 | see git log | pending | tests.ts runner with baseline cache and safe-command guard; prompt.ts fenced Tirion prompt builder |
+| 2.5 + 3.5 | sess_2b1f3ff201e868b1 | 2026-12-22 | see git log | pending | triage.ts and guardian.ts agent specs with zod validation, deterministic fallbacks and the applyGuardianRule truth table |
+| 2.6 + 3.6 | sess_2cf25eeb635ab3dd | 2026-12-22 | see git log | pending | scan-triage and repair-task production workflows, crew builder, full CLI wiring replacing placeholder callbacks; session hit its time wall during final verification, completed checks run by hand (527 tests, 90.03 percent, crash green) |
+| 4.x attempt | sess_022db8febb74a5ba | 2026-12-22 | none | n/a | report/verify-run session aborted: model stopped at max_tokens before writing any file; superseded by split sessions |
+| 4.1-4.3 | sess_361ff8bf7de75819 | 2026-12-23 | see git log | pending | morning report facts, verified template narrative, renderer with honest zero handling, atomic writes and the guarded conductor hook |
+| 5.2 | sess_e427470e2cd7c273 | 2026-12-23 | see git log | pending | verify-run module plus report and verify-run CLI commands; session flagged incomplete only because an ad-hoc two-file coverage command tripped the global threshold; hand verification: 562 tests, both commands exercised on real shift data |
 
 ## Failed or superseded sessions
 

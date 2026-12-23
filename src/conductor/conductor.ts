@@ -14,6 +14,13 @@ import {
 } from '../store/repos.ts';
 import type { ShiftRow } from '../store/repos.ts';
 import type { Db } from '../store/sqlite.ts';
+import { createRedactor } from '../guards/redact.ts';
+import type { Redact } from '../guards/redact.ts';
+import { generateMorningReport } from '../report/index.ts';
+import type {
+  GeneratedMorningReport,
+  GenerateMorningReportOptions,
+} from '../report/index.ts';
 
 export interface RunShiftConfig {
   shiftDurationHours: number;
@@ -28,12 +35,28 @@ export type RunNextTaskDeps = Omit<AttemptDeps, 'task'>;
  * queue is empty or the task lease is held by another live owner.
  */
 export async function runNextTask(deps: RunNextTaskDeps): Promise<boolean> {
-  const task = tasks.nextQueued(deps.db);
-  if (!task) {
-    return false;
+  for (;;) {
+    const task = tasks.nextQueued(deps.db);
+    if (!task) {
+      return false;
+    }
+    const busy = tasks.busyFiles(deps.db, { exceptTaskId: task.id });
+    const clash = [...tasks.files(deps.db, task)].find((file) => busy.has(file));
+    if (clash === undefined) {
+      const result = await runAttempt({ ...deps, task });
+      return result.status !== 'skipped';
+    }
+    // One NightOps PR per file: overlapping edits would conflict on review.
+    tasks.setState(deps.db, task.id, 'deferred', deps.clock().toISOString(), `file_in_open_pr: ${clash}`);
+    deps.ledger.write({
+      agent: 'Conductor',
+      step: 'dispatch',
+      event: 'task.deferred',
+      level: 'info',
+      taskId: task.id,
+      data: { reason: 'file_in_open_pr', file: clash },
+    });
   }
-  const result = await runAttempt({ ...deps, task });
-  return result.status !== 'skipped';
 }
 
 export interface RunShiftDeps {
@@ -53,6 +76,9 @@ export interface RunShiftDeps {
   gitSha?: string;
   host?: string;
   idleSleepMs?: number;
+  runsFile?: string;
+  redact?: Redact;
+  reportGenerator?: ShiftReportGenerator;
 }
 
 export interface ShiftSummary {
@@ -65,12 +91,84 @@ export interface ShiftSummary {
   endedAt: string;
   scans: number;
   tasksRun: number;
+  taskStates: Record<string, number>;
 }
 
 const DEFAULT_IDLE_SLEEP_MS = 5_000;
 
 function describeError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+export type ShiftReportGenerator = (
+  options: GenerateMorningReportOptions,
+) => GeneratedMorningReport | Promise<GeneratedMorningReport>;
+
+function safeRedact(redact: Redact, value: string): string {
+  try {
+    return redact(value);
+  } catch {
+    return '[redaction failed]';
+  }
+}
+
+function reportFailure(
+  ledger: Pick<Ledger, 'write'>,
+  redact: Redact,
+  error: unknown,
+): void {
+  const message = safeRedact(redact, describeError(error));
+  try {
+    ledger.write({
+      agent: 'Conductor',
+      step: 'report',
+      event: 'report.failed',
+      level: 'error',
+      data: { error: message },
+    });
+  } catch (logError) {
+    console.error(
+      `[report.failed] ${safeRedact(redact, describeError(logError))}`,
+    );
+  }
+}
+
+async function generateShiftReport(
+  deps: RunShiftDeps,
+  shiftId: string,
+  reportGenerator: ShiftReportGenerator,
+  redact: Redact,
+): Promise<void> {
+  if (deps.runsFile === undefined) return;
+  try {
+    const result = await reportGenerator({
+      db: deps.db,
+      shiftId,
+      runsFile: deps.runsFile,
+    });
+    deps.ledger.write({
+      agent: 'Conductor',
+      step: 'report',
+      event: 'report.generated',
+      level: 'info',
+      data: { markdownPath: result.markdownPath },
+    });
+  } catch (error) {
+    reportFailure(deps.ledger, redact, error);
+  }
+}
+
+function countTaskStates(db: Db, shiftId: string): Record<string, number> {
+  const rows = db
+    .prepare(
+      "SELECT state, COUNT(*) AS count FROM tasks WHERE shift_id = ? GROUP BY state",
+    )
+    .all(shiftId) as { state: string | null; count: number }[];
+  const counts: Record<string, number> = {};
+  for (const row of rows) {
+    counts[row.state ?? "unknown"] = row.count;
+  }
+  return counts;
 }
 
 export function formatShiftId(now: Date): string {
@@ -240,21 +338,9 @@ export async function runShift(deps: RunShiftDeps): Promise<ShiftSummary> {
   }
 
   const endedAt = clock().toISOString();
+  const taskStates = countTaskStates(db, shiftId);
   const finalEvent = status === 'completed' ? 'shift.completed' : 'shift.stopped';
-  try {
-    ledger.write({
-      agent: 'Conductor',
-      step: 'shift',
-      event: finalEvent,
-      level: 'info',
-      data: { shiftId, status, scans, tasksRun },
-    });
-  } finally {
-    markProcessExited(db, processId, status === 'stopped' ? 'stopped' : null);
-    setShiftStatus(db, shiftId, status);
-  }
-
-  return {
+  const summary: ShiftSummary = {
     shiftId,
     processId,
     status,
@@ -264,5 +350,27 @@ export async function runShift(deps: RunShiftDeps): Promise<ShiftSummary> {
     endedAt,
     scans,
     tasksRun,
+    taskStates,
   };
+  const reportGenerator = deps.reportGenerator ?? generateMorningReport;
+  const redact = deps.redact ?? createRedactor([]);
+
+  try {
+    setShiftStatus(db, shiftId, status);
+    if (deps.runsFile !== undefined) {
+      await generateShiftReport(deps, shiftId, reportGenerator, redact);
+    }
+    ledger.write({
+      agent: 'Conductor',
+      step: 'shift',
+      event: finalEvent,
+      level: 'info',
+      data: { shiftId, status, scans, tasksRun, taskStates },
+    });
+  } finally {
+    markProcessExited(db, processId, status === 'stopped' ? 'stopped' : null);
+    setShiftStatus(db, shiftId, status);
+  }
+
+  return summary;
 }

@@ -412,6 +412,59 @@ export function setTaskState(
   );
 }
 
+function findingKeysOf(value: string | null): string[] {
+  if (value === null || value.trim() === "") return [];
+  try {
+    const parsed = JSON.parse(value) as unknown;
+    return Array.isArray(parsed)
+      ? parsed.filter((entry): entry is string => typeof entry === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function filesForKeys(db: Db, keys: readonly string[]): Set<string> {
+  const files = new Set<string>();
+  if (keys.length === 0) return files;
+  const rows = all<{ file: string }>(
+    db,
+    `SELECT DISTINCT file FROM findings WHERE file IS NOT NULL AND key IN (${keys
+      .map(() => "?")
+      .join(",")})`,
+    [...keys],
+  );
+  for (const row of rows) files.add(row.file);
+  return files;
+}
+
+/** Files changed by the findings of one task. */
+export function taskFiles(db: Db, task: Pick<TaskRow, "finding_keys">): Set<string> {
+  return filesForKeys(db, findingKeysOf(task.finding_keys));
+}
+
+/**
+ * Files held by other tasks: a published PR that was not abandoned, or work in
+ * flight. With `includeQueued`, queued tasks hold their files too. One task
+ * per file keeps NightOps PRs from overlapping.
+ */
+export function busyTaskFiles(
+  db: Db,
+  options: { includeQueued?: boolean; exceptTaskId?: string } = {},
+): Set<string> {
+  const states = options.includeQueued === true
+    ? "'running', 'awaiting_gate', 'queued'"
+    : "'running', 'awaiting_gate'";
+  const rows = all<{ finding_keys: string | null }>(
+    db,
+    `SELECT finding_keys FROM tasks
+     WHERE id IS NOT ?
+       AND ((pr_number IS NOT NULL AND state <> 'abandoned') OR state IN (${states}))`,
+    [options.exceptTaskId ?? null],
+  );
+  return filesForKeys(db, rows.flatMap((row) => findingKeysOf(row.finding_keys)));
+}
+
 export function nextQueuedTask(db: Db): TaskRow | undefined {
   return one<TaskRow>(
     db,
@@ -663,6 +716,8 @@ export const tasks = {
   listByState: listTasksByState,
   setState: setTaskState,
   nextQueued: nextQueuedTask,
+  files: taskFiles,
+  busyFiles: busyTaskFiles,
   acquireLease: acquireTaskLease,
   renewLease: renewTaskLease,
   releaseLease: releaseTaskLease,
