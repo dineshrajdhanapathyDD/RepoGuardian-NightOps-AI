@@ -459,9 +459,24 @@ describe("repair-task workflow", () => {
     expect(output.feedbackForFixer).toBeNull();
   });
 
-  it("marks ready and posts the gate comment", async () => {
+  it("keeps the PR a draft by default and posts the gate comment", async () => {
     const { clients, github } = fakeClients();
     const deps = makeDeps({ clients });
+    const bundle = buildRepairTaskWorkflow(deps);
+    const output = await runTool<unknown>(toolNamed(bundle.tools, "mark_ready"), {
+      prNumber: 7,
+      headSha: "head-sha",
+      gateStatus: "OK",
+      conditionsJson: "[]",
+      newIssuesCount: 0,
+    });
+    expect(commandUpdate(output)).toMatchObject({ taskState: "ready_for_review", prNumber: 7 });
+    expect(github.markReady).not.toHaveBeenCalled();
+    expect(github.ensureComment).toHaveBeenCalled();
+  });
+  it("marks ready and posts the gate comment when markReadyEnabled is set", async () => {
+    const { clients, github } = fakeClients();
+    const deps = makeDeps({ clients, markReadyEnabled: true });
     const bundle = buildRepairTaskWorkflow(deps);
     const output = await runTool<unknown>(toolNamed(bundle.tools, "mark_ready"), {
       prNumber: 7,

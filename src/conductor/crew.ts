@@ -273,6 +273,7 @@ export function createCrew(deps: CrewDeps): Crew {
       tirionMaxRequests: deps.config.tirionMaxRequests,
       testCommand: deps.config.testCmd,
       installCommand: deps.config.installCmd,
+      markReadyEnabled: (deps.env ?? process.env).NIGHT_MARK_READY === "true",
       ...(deps.testTimeoutMs !== undefined ? { testTimeoutMs: deps.testTimeoutMs } : {}),
       ...(deps.baseBranch !== undefined ? { baseBranch: deps.baseBranch } : {}),
       clients: {

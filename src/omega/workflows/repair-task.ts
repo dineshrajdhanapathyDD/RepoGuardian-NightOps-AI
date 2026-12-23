@@ -130,6 +130,11 @@ export interface RepairTaskDeps {
   testCommand: string;
   /** Dependency install run once in a fresh worktree, e.g. `npm ci`. Skipped when empty. */
   installCommand?: string;
+  /**
+   * Off by default: NightOps PRs stay drafts for a person to review. When
+   * false, mark_ready still posts the gate comment but does not flip the PR.
+   */
+  markReadyEnabled?: boolean;
   testTimeoutMs?: number;
   gitAuthorName?: string;
   gitAuthorEmail?: string;
@@ -1146,10 +1151,12 @@ export function buildRepairTaskWorkflow(deps: RepairTaskDeps): RepairTaskBundle 
         headSha: input.headSha,
       });
       if (claimed.status !== "already_done") {
-        await deps.clients.github.markReady({
-          number: input.prNumber,
-          expectedHeadSha: input.headSha,
-        });
+        if (deps.markReadyEnabled === true) {
+          await deps.clients.github.markReady({
+            number: input.prNumber,
+            expectedHeadSha: input.headSha,
+          });
+        }
         await deps.clients.github.ensureComment({
           number: input.prNumber,
           kind: "gate",
