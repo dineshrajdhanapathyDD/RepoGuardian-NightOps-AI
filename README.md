@@ -1,12 +1,40 @@
 # RepoGuardian NightOps AI
 
-RepoGuardian NightOps AI runs unattended. It reads SonarQube Cloud findings on a target repository, repairs them with Tirion inside Omega workflows, checks each result locally, waits for SonarQube to analyze the exact commit, and opens a draft pull request. It never merges. A person reviews and merges.
+RepoGuardian NightOps AI is a set of AI agents that fixes code-quality findings in another repository while you sleep. It reads SonarQube Cloud issues, repairs them with Tirion, checks each repair locally, waits for SonarQube to analyze the exact commit, and opens a **draft** pull request. It never merges. A person reviews and merges.
 
-Target repository in the evidence: `dineshrajdhanapathyDD/async` (SonarQube project `dineshrajdhanapathyDD_async`).
+## Start here
+
+If you are new to this project, read in this order:
+
+1. This page, for what the project does and how to run it.
+2. [Architecture](docs/architecture.md), for how the parts fit together.
+3. The [morning report](#links), for what one night's run produced and what went wrong.
+
+## Links
+
+| What | Link |
+| --- | --- |
+| This repository | https://github.com/dineshrajdhanapathyDD/RepoGuardian-NightOps-AI |
+| Target repository used in the evidence | https://github.com/dineshrajdhanapathyDD/async |
+| Architecture | https://github.com/dineshrajdhanapathyDD/RepoGuardian-NightOps-AI/blob/main/docs/architecture.md |
+| Morning report (file) | https://github.com/dineshrajdhanapathyDD/RepoGuardian-NightOps-AI/blob/main/runs/sh_20261223_0421/morning-report.md |
+| Morning report (static page) | https://d3i99msurgcv89.cloudfront.net/index.html |
+| Run log for that morning report | https://github.com/dineshrajdhanapathyDD/RepoGuardian-NightOps-AI/blob/main/runs/sh_20261223_0421.jsonl |
+| SonarQube Cloud project (main) | https://sonarcloud.io/project/overview?id=dineshrajdhanapathyDD_RepoGuardian-NightOps-AI&branch=main |
+| Demo video | Added after upload |
+
+### Target repository link format
+
+The agents work on a repository you choose. Two forms are used:
+
+- In the browser: `https://github.com/OWNER/REPO`, for example `https://github.com/dineshrajdhanapathyDD/async`
+- In `.env`: `TARGET_REPO=OWNER/REPO`, for example `TARGET_REPO=dineshrajdhanapathyDD/async`
+
+The SonarQube project key for that repository goes in `SONAR_PROJECT_KEY`. For the evidence in this repository it is `dineshrajdhanapathyDD_async`.
 
 ## What the agents do
 
-One conductor starts each shift. It runs a scan, then hands each finding group to a repair task. Every step writes a checkpoint and a log event.
+One conductor runs each shift. It scans, then repairs one finding group per task. Every step writes a checkpoint and a timestamped log event.
 
 | Agent | Role | Tools and models |
 | --- | --- | --- |
@@ -14,10 +42,10 @@ One conductor starts each shift. It runs a scan, then hands each finding group t
 | Scout | Reads SonarQube issues, applies the prefilter, enqueues tasks, prepares the git worktree, runs baseline tests | SonarQube Cloud API, git, the project's test command |
 | Triage | Ranks candidate findings by risk and priority | Amazon Nova Pro on Amazon Bedrock (`NIGHT_MODEL`) |
 | Fixer | Edits code to fix one finding group | Tirion |
-| Guardian | Runs local verification (tests, scope, diff limits). Then decides publish, retry, or abandon | Local rules, plus Amazon Nova Pro on Amazon Bedrock |
+| Guardian | Runs local verification (tests, scope, diff limits), then decides publish, retry, or abandon | Local rules, plus Amazon Nova Pro on Amazon Bedrock |
 | Publisher | Pushes the branch, opens the draft pull request, waits for the SonarQube gate on the head commit, posts the gate comment | GitHub REST and GraphQL, SonarQube Cloud API |
 
-Hand-offs go through the SQLite store. Each agent reads the previous step's output from its checkpoint and does not share memory with other agents.
+Agents pass work through the SQLite store and checkpoints. They do not share memory. The details are in [docs/architecture.md](docs/architecture.md).
 
 Safety rules:
 - Pull requests are drafts. The agents never merge.
@@ -28,7 +56,7 @@ Safety rules:
 
 ## AI tools used
 
-- **Tirion** (code editing): builds and modifies the code, and performs the repairs on the target repository. The Tirion session log is in `docs/tirion-evidence.md`.
+- **Tirion** (code editing): builds and modifies the code, and performs the repairs on the target repository. The session log is in `docs/tirion-evidence.md`.
   - **Amazon Ergo** (`us.amazon.ergo-1.0` on Amazon Bedrock): the model Tirion used to build this project. Amazon Nova Pro failed on the build tasks, so Ergo completed them.
 - **Omega** by Future AGI (agent workflows): durable workflows with checkpoints and resume.
 - **Amazon Bedrock, Amazon Nova Pro** (`us.amazon.nova-pro-v1:0`): the Triage and Guardian agents.
@@ -84,7 +112,7 @@ powershell -File scripts/sanitize-runs.ps1
 
 The shift survives an abrupt stop. At the next start, recovery resumes each task whose process died, or requeues it if no checkpoint exists. A task that resumes continues from its last completed node, so a publish that already happened is not repeated.
 
-The 22 December shift contains a real example. Process 17588 died while a task was in its publish step. Recovery resumed the task at `publish` and completed with `resumed: 1`. The log is `runs/sh_20261222_2120.jsonl`.
+The 22 December shift contains a real example. Process 17588 died while a task was in progress. Recovery resumed the task at `publish` and completed with `resumed: 1`. The log is `runs/sh_20261222_2120.jsonl`.
 
 To rehearse a stop at a chosen stage:
 
@@ -92,13 +120,13 @@ To rehearse a stop at a chosen stage:
 powershell -File scripts/pull-the-plug.ps1 -At publish
 ```
 
-The `-At` stage can be `fix`, `publish`, `await_sonar`, `mark_ready`, or `prepare`.
+The `-At` stage can be `fix`, `publish`, `await_sonar`, `mark_ready`, or `prepare`. A written drill record with results does not exist yet.
 
 ## Run evidence and limitations
 
 - Shift `sh_20261223_0421` ran from 09:51 to 17:04 IST, which is 7 hours 13 minutes of wall-clock time. It completed 15 scans and 10 repairs: 9 reached draft pull requests, and 1 failed.
 - The laptop went to sleep at 14:30 IST and woke at 17:04 IST. During that time the shift made no progress. This gap is about 2 hours 35 minutes. The cause was the Windows power plan, which put the laptop to sleep on battery after 10 minutes of idle time. Sleep is now disabled on both battery and AC power.
-- A second gap of about 11 minutes came from a manual stop by the operator at 10:26 IST, before recovery resumed the shift at 10:37 IST. The morning report labels this as a crash. It was not one.
+- A second gap of about 11 minutes came from a manual stop by the operator at 10:26 IST, before recovery resumed the shift at 10:37 IST. The morning report originally labelled this as a crash. It is now labelled as a manual stop.
 - Estimated awake execution time for this shift is about 4.5 hours.
 - **The six-hour unattended-run requirement is not met by this log.** No other shift in the repository meets it.
 
@@ -120,6 +148,7 @@ SonarQube Cloud analyzes this project on every push and pull request. The qualit
 
 ## Evidence
 
+- `docs/architecture.md`: components, data flow, hand-offs, safety boundaries, crash recovery.
 - `docs/e2e-repair-evidence.md`: the first real repair, with its pull request and gate result.
 - `docs/verified-apis.md`: the GitHub and SonarQube endpoints this code calls, checked against live responses.
 - `docs/tirion-evidence.md`: Tirion session records.
