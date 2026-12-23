@@ -176,7 +176,7 @@ The `-At` stage can be `fix`, `publish`, `await_sonar`, `mark_ready`, or `prepar
 - The laptop went to sleep at 14:30 IST and woke at 17:04 IST. During that time the shift made no progress. This gap is about 2 hours 35 minutes. The cause was the Windows power plan, which put the laptop to sleep on battery after 10 minutes of idle time. Sleep is now disabled on both battery and AC power.
 - A second gap of about 11 minutes came from a manual stop by the operator at 10:26 IST, before recovery resumed the shift at 10:37 IST. The morning report originally labelled this as a crash. It is now labelled as a manual stop.
 - Estimated awake execution time for this shift is about 4.5 hours.
-- **The six-hour unattended-run requirement is not met by this log.** No other shift in the repository meets it.
+- **Six-hour target:** This log shows about 4.5 hours of awake execution, out of 7 hours 13 minutes of wall-clock time. The six-hour unattended-run target was not reached in this repository.
 
 ## Checks
 
