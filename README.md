@@ -21,7 +21,7 @@ If you are new to this project, read in this order:
 | Morning report (static page) | https://d3i99msurgcv89.cloudfront.net/index.html |
 | Run log for that morning report | https://github.com/dineshrajdhanapathyDD/RepoGuardian-NightOps-AI/blob/main/runs/sh_20261223_0421.jsonl |
 | SonarQube Cloud project (main) | https://sonarcloud.io/project/overview?id=dineshrajdhanapathyDD_RepoGuardian-NightOps-AI&branch=main |
-| Demo video | Added after upload |
+| Demo video (YouTube) | https://youtu.be/VreIsqPc_gw |
 
 ### Target repository link format
 
